@@ -406,12 +406,12 @@ export const Component = () => {
       window.removeEventListener('resize', handleResize);
 
       // Dispose Three.js resources
-      refs.stars.forEach(starField => {
+      refs.stars.forEach((starField: any) => {
         starField.geometry.dispose();
         starField.material.dispose();
       });
 
-      refs.mountains.forEach(mountain => {
+      refs.mountains.forEach((mountain: any) => {
         mountain.geometry.dispose();
         mountain.material.dispose();
       });
