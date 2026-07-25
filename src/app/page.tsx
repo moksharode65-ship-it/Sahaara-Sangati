@@ -61,10 +61,10 @@ export default function Home() {
             alt="Sahaara Sangati — Community Work"
             fill
             priority
-            className="object-cover opacity-30"
+            className="object-cover opacity-60"
             onError={(e) => { e.currentTarget.src = "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=2000"; }}
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-zinc-950 via-zinc-950/85 to-orange-950/40" />
+          <div className="absolute inset-0 bg-gradient-to-br from-zinc-950/90 via-zinc-950/60 to-orange-950/40" />
           <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />
         </div>
         <div className="absolute top-20 left-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
