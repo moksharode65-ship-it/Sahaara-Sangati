@@ -429,8 +429,8 @@ export const Component = () => {
 
   const getLocation = () => {
     const { current: refs } = threeRefs;
-    const locations = [];
-    refs.mountains.forEach( (mountain, i) => {
+    const locations: number[] = [];
+    refs.mountains.forEach( (mountain: any, i: number) => {
       locations[i] = mountain.position.z
     })
     refs.locations = locations
@@ -531,7 +531,7 @@ export const Component = () => {
       refs.targetCameraY = currentPos.y + (nextPos.y - currentPos.y) * sectionProgress;
       refs.targetCameraZ = currentPos.z + (nextPos.z - currentPos.z) * sectionProgress;
       // Smooth parallax for mountains
-      refs.mountains.forEach((mountain, i) => {
+      refs.mountains.forEach((mountain: any, i: number) => {
         const speed = 1 + i * 0.9;
         const targetZ = mountain.userData.baseZ + scrollY * speed * 0.5;
         refs.nebula.position.z = (targetZ + progress * speed * 0.01) - 100
@@ -556,8 +556,8 @@ export const Component = () => {
   }, [totalSections]);
 
 
-  const splitTitle = (text) => {
-    return text.split('').map((char, i) => (
+  const splitTitle = (text: string) => {
+    return text.split('').map((char: string, i: number) => (
       <span key={i} className="title-char">
         {char}
       </span>
@@ -611,13 +611,13 @@ export const Component = () => {
       {/* Additional sections for scrolling */}
       <div className="scroll-sections mt-[100vh]">
        {[...Array(2)].map((_, i) => {
-          const titles = {
+          const titles: Record<number, string> = {
             0: 'SAHAARA',
             1: 'VISION',
             2: 'PROJECTS'
           };
           
-          const subtitles = {
+          const subtitles: Record<number, { line1: string; line2: string }> = {
             0: {
               line1: 'Where vision meets reality,',
               line2: 'we shape the future of tomorrow'
