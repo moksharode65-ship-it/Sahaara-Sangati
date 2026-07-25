@@ -369,7 +369,7 @@ export const Component = () => {
       }
 
       // Parallax mountains with subtle animation
-      refs.mountains.forEach((mountain, i) => {
+      refs.mountains.forEach((mountain: any, i: number) => {
         const parallaxFactor = 1 + i * 0.5;
         mountain.position.x = Math.sin(time * 0.1) * 2 * parallaxFactor;
         mountain.position.y = 50 + (Math.cos(time * 0.15) * 1 * parallaxFactor);
