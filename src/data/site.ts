@@ -23,12 +23,22 @@ export const ORG = {
 } as const;
 
 /**
- * Set NEXT_PUBLIC_SITE_URL in production so canonical, social and
- * structured-data URLs point at the live domain. The fallback keeps local
- * development and previews working without inventing a domain.
+ * Canonical base for metadata, social previews and structured data.
+ *
+ * 1. NEXT_PUBLIC_SITE_URL wins, for a custom domain.
+ * 2. Vercel builds fall back to their production domain automatically.
+ * 3. Local development falls back to localhost.
  */
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const vercelSiteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+const fallbackSiteUrl = vercelSiteUrl
+  ? `https://${vercelSiteUrl}`
+  : "http://localhost:3000";
+
+export const SITE_URL = (configuredSiteUrl || fallbackSiteUrl).replace(
+  /\/+$/,
+  "",
+);
 
 export const NAV_LINKS = [
   { href: "/about", label: "About" },
