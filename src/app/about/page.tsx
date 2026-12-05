@@ -1,86 +1,328 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import Image from "next/image";
-import { Users, History, Target, Heart } from "lucide-react";
+import { ArrowLink } from "@/components/arrow-link";
+import { PageHero } from "@/components/page-hero";
+import { Photo } from "@/components/photo";
+import { SectionHeading } from "@/components/section-heading";
+import { ORG } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "The story of Sahaara Sangati: founded in 2002, registered as a trust in 2011, and working alongside families in the Vasai–Virar region ever since.",
+};
+
+const FACTS = [
+  { label: "Founded", value: "2002" },
+  { label: "Trust registered", value: "2011" },
+  { label: "80G certified", value: "2016" },
+  { label: "Registration", value: ORG.registration },
+];
+
+const STORY = [
+  {
+    year: "2002",
+    title: "A hospital visit, then another.",
+    paragraphs: [
+      "Sahaara Sangati’s origin was initiated by Mr. Vinny Varghese and Mrs. Mini Varghese. During their social meetings, they thought about the problems in and around their neighbourhood: people living with HIV, and elderly or sick people abandoned by their families, living in nearby slums without medical care.",
+      "They started by taking people to hospital and collecting medicines from government hospitals. It became clear that many families were financially very weak and often had no food at home. Sahaara Sangati began supplying monthly ration.",
+    ],
+  },
+  {
+    year: "The first turn",
+    title: "Support that made itself unnecessary.",
+    paragraphs: [
+      "The counsel and timely help in kind supported whole families. Slowly, elder family members started working and earning. They were able to fight the disease, the stigma and the poverty, and to educate their children.",
+      "As families became independent, the monthly ration moved to other people who needed it. That has remained the pattern: support is meant to be outgrown.",
+    ],
+  },
+  {
+    year: "2011",
+    title: "A trust, and a wider circle.",
+    paragraphs: [
+      "Street children and runaways referred by other organisations found their way to Sahaara Sangati. Many of the people the organisation had walked with grew in wisdom and stature; some now hold positions as trustees on the board.",
+      "In 2011, the members — with the help of other like-minded friends — registered the trust.",
+    ],
+  },
+  {
+    year: "2016",
+    title: "80G certification.",
+    paragraphs: [
+      "In 2016 the trust received 80G certification, allowing donors to claim deduction under Section 80G of the Income Tax Act. The organisation remains a registered public trust, Reg. No. E-7295.",
+    ],
+  },
+  {
+    year: "Why here",
+    title: "Beyond the boundary line.",
+    paragraphs: [
+      "In Mumbai there are many organisations working for many purposes. Beyond Bhayander, the boundary line of Mumbai, there is a lack of NGOs and organisations. Sahaara Sangati works among the dwellers of Naigaon, Vasai, Nallasopara and Virar.",
+      "The people we work alongside are street children, the old and destitute, and HIV-affected families — mostly children and women who lost their sole bread earner.",
+    ],
+  },
+  {
+    year: "Today",
+    title: "The same work, at a larger scale.",
+    paragraphs: [
+      "Sahaara Sangati runs Balwadis, tuition classes, adult literacy, women’s empowerment, teenager’s life-skills sessions, job placements, medical support and awareness programmes.",
+      "Our dream is to provide shelter, education, strength and a family atmosphere; to teach dignity and develop skills so that people can stand on their own feet. We are reaching a generation that has lost hope and challenging it to start afresh.",
+    ],
+  },
+];
+
+const VALUES = [
+  { name: "Compassion", note: "Begin with the person in front of you." },
+  { name: "Human dignity", note: "No one is reduced to a diagnosis or a circumstance." },
+  { name: "Community empowerment", note: "Families set the direction; we support it." },
+  { name: "Education", note: "Learning is the most reliable route out." },
+  { name: "Healthcare access", note: "Navigation, medicine and follow-up." },
+  { name: "Self-reliance", note: "The goal is to no longer be needed." },
+  { name: "Inclusion", note: "Secular, and open regardless of background." },
+  { name: "Social justice", note: "The right to live with dignity." },
+];
 
 export default function AboutPage() {
   return (
-    <div className="flex flex-col w-full min-h-screen bg-background">
-      {/* Header */}
-      <section className="pt-32 pb-16 px-4 relative overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          <h1 className="text-4xl md:text-6xl font-black">Our Story</h1>
-          <p className="text-xl text-muted-foreground font-light max-w-2xl mx-auto">
-            From a humble beginning to a sustainable community development model.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageHero
+        index="01"
+        label="About"
+        title="Twenty years of showing up."
+        intro="Sahaara Sangati is a secular, non-governmental organisation working in the Vasai–Virar region. We began with hospital visits and monthly ration. We stayed for the years that followed."
+      />
 
-      {/* Origin Story */}
-      <section className="py-16 px-4">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-stretch">
-          <div className="relative h-full min-h-[500px] rounded-3xl overflow-hidden border border-border">
-            <Image 
-              src="/IDK.jpg" 
-              alt="Sahaara Sangati Works" 
-              fill 
-              className="object-cover"
-              onError={(e) => {
-                e.currentTarget.src = "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800";
-              }}
-            />
-          </div>
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 text-primary border border-primary/30">
-              <History className="w-5 h-5" />
-              <span className="font-semibold uppercase tracking-wider text-sm">Founded in 2002</span>
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold">How It All Began</h2>
-            <p className="text-muted-foreground leading-relaxed text-lg">
-              Sahaara Sangati, a social secular NGO working in Vasai Virar Mahanagar Palika region. Its origination was initiated by members Mr. Vinny Varghese and Mrs. Mini Varghese in the year 2002. During their social meetings they pondered over the problems in and around their residency. They found problems like HIV affected and infected people, old and sick, abandoned by their families living in nearby slums without medical care. Initially they started helping by taking them to hospital and getting medicines from government hospitals. It was found that they were financially very weak and there is no food in their house. Sahaara Sangati started supplying monthly ration.
-            </p>
-            <p className="text-muted-foreground leading-relaxed text-lg">
-              The wise counsel and timely help in kind was very supportive to the family members and slowly the elder family members started working and earning. They were able to fight the disease, the stigma & the poverty, and provide children education. Slowly they became independent and Sahaara Sangati diverted the monthly ration to other needy and infected people. Today, directly or indirectly Sahaara Sangati reaches out to around 150 members of HIV infected and affected people, and have 50 members registered for counseling and care. Thus solving this social problem from the root cause.
-            </p>
-            <p className="text-muted-foreground leading-relaxed text-lg">
-              Also street children and runaways from homes were referred by other organizations found their way into Sahaara Sangati and found a place to grow and enrich their lives. Now many of the beneficiaries have grown in wisdom and stature and also hold positions as trustees in the Board. In 2011 the members with help of other like-minded friends registered the trust and in year 2016 received 80G certification also.
-            </p>
-            <p className="text-muted-foreground leading-relaxed text-lg">
-              In Mumbai, there are many organizations working for various purposes but beyond Bhayander, the boundary line of Mumbai there is a lack of NGOs and organizations. Sahaara Sangati works among the dwellers of this region of Naigaon, Vasai, Nallasopara and Virar. We are working here to save and guide street children, old and destitute, HIV infected and affected families mostly children and women who lost their sole bread earner.
-            </p>
-            <p className="text-muted-foreground leading-relaxed text-lg">
-              Our dream is to provide shelter, education, strengthen them and give them a family atmosphere. To teach dignity and develop skills so that they can stand on their own feet. We are reaching to a generation who has lost hope and challenging them to start afresh.
-            </p>
-            <p className="text-zinc-400 leading-relaxed text-lg font-semibold text-primary">
-              Sahaara Sangati is running Balwadis, tuition classes, Adult Literacy, Women's empowerment, Teenager’s Life skill Sessions, Provides Job Placements, Medical Support and Conducts Different Awareness Programs.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Core Values */}
-      <section className="py-24 px-4 bg-muted border-y border-border">
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="text-center">
-            <h2 className="text-4xl font-bold">Our Core Values</h2>
-            <p className="text-muted-foreground mt-4">The foundation of Sahaara Sangati is built on these principles.</p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              "Compassion", "Human Dignity", "Community Empowerment", 
-              "Education", "Healthcare Accessibility", "Self-Reliance",
-              "Inclusion", "Social Justice"
-            ].map((value, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-card border border-border shadow-sm flex flex-col items-center text-center gap-4 hover:border-primary/50 transition-colors">
-                <Heart className="w-8 h-8 text-secondary" />
-                <h3 className="font-bold text-lg">{value}</h3>
+      <section className="border-b border-rule bg-paper-deep/40">
+        <div className="container-page">
+          <dl className="grid grid-cols-2 md:grid-cols-4">
+            {FACTS.map((fact, index) => (
+              <div
+                key={fact.label}
+                className={`py-5 md:px-6 md:py-6 ${
+                  index % 2 === 0 ? "pr-4" : "pl-4"
+                } ${index < 2 ? "border-b border-rule md:border-b-0" : ""} ${
+                  index !== 3 ? "md:border-r md:border-rule" : ""
+                } ${index === 0 ? "md:pl-0" : ""}`}
+              >
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.15em] text-ink-soft">
+                  {fact.label}
+                </dt>
+                <dd className="mt-1 font-display text-2xl tracking-[-0.02em] sm:text-3xl">
+                  {fact.value}
+                </dd>
               </div>
             ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="border-b border-rule">
+        <div className="container-page py-16 md:py-24">
+          <SectionHeading index="02" label="The story" />
+
+          <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-32">
+                <Photo
+                  src="/images/founders.jpg"
+                  alt="Vinny and Mini Varghese standing together beside a lake and green hills"
+                  caption="Vinny and Mini Varghese, who began the work in 2002."
+                  index="Fig. 01"
+                  aspect="aspect-[4/5]"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  priority
+                />
+                <div className="mt-8 border-l-2 border-saffron pl-5">
+                  <p className="font-display text-2xl leading-snug tracking-[-0.02em]">
+                    The work began with a visit, not a plan.
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                    Two neighbours, a hospital, and a family that had been left
+                    to manage alone.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="space-y-12">
+                {STORY.map((chapter, index) => (
+                  <article
+                    key={chapter.title}
+                    className={index === 0 ? "border-t border-rule pt-6" : ""}
+                  >
+                    <div className="flex items-baseline gap-4">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-saffron">
+                        {chapter.year}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="h-px flex-1 bg-rule"
+                      />
+                    </div>
+                    <h2 className="mt-4 font-display text-3xl tracking-[-0.025em] sm:text-[2.1rem]">
+                      {chapter.title}
+                    </h2>
+                    <div
+                      className={`mt-4 space-y-4 text-[15px] leading-[1.75] text-ink-soft ${
+                        index === 0 ? "drop-cap" : ""
+                      }`}
+                    >
+                      {chapter.paragraphs.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
+      <section className="border-b border-rule">
+        <div className="container-page py-16 md:py-24">
+          <SectionHeading index="03" label="Mission and vision" />
 
-    </div>
+          <div className="mt-10 grid lg:grid-cols-2">
+            <div className="bg-forest p-8 text-paper md:p-12">
+              <div className="flex items-baseline justify-between gap-4">
+                <p className="eyebrow text-saffron-light">Mission</p>
+                <span className="text-[10px] uppercase tracking-[0.16em] text-paper/70">
+                  Why we are here
+                </span>
+              </div>
+              <p className="mt-8 font-display text-3xl leading-[1.15] tracking-[-0.025em] sm:text-4xl">
+                To restore, rebuild and nurture individuals and families who
+                have lost hope — empowering them to become self-reliant and
+                live with dignity.
+              </p>
+            </div>
+
+            <div className="border border-rule p-8 md:p-12">
+              <div className="flex items-baseline justify-between gap-4">
+                <p className="eyebrow text-saffron">Vision</p>
+                <span className="text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+                  What we work toward
+                </span>
+              </div>
+              <p className="mt-8 font-display text-3xl leading-[1.15] tracking-[-0.025em] sm:text-4xl">
+                A society where no human being suffers on the streets because
+                of illness, poverty or a lack of resources — and where dignity
+                is not a privilege.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-rule">
+        <div className="container-page py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-3">
+              <SectionHeading index="04" label="What we hold to" />
+            </div>
+            <div className="lg:col-span-8 lg:col-start-5">
+              <h2 className="display-md">
+                Eight principles, in plain language.
+              </h2>
+              <div className="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+                {VALUES.map((value, index) => (
+                  <div
+                    key={value.name}
+                    className="border-t border-rule pt-4"
+                  >
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="font-display text-xl tracking-[-0.02em]">
+                        {value.name}
+                      </h3>
+                      <span className="text-[10px] font-semibold tabular-nums text-saffron">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                      {value.note}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-rule bg-paper-deep/40">
+        <div className="container-page py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-4">
+              <SectionHeading index="05" label="Where we work" />
+              <h2 className="display-md mt-6">
+                Five places we know by name.
+              </h2>
+              <p className="lede mt-4 max-w-sm">
+                Our work is place-based. These are the communities where
+                families, balwadis and field teams meet us.
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 lg:col-start-6">
+              <ol className="border-t border-rule">
+                {ORG.areas.map((area, index) => (
+                  <li
+                    key={area}
+                    className="flex items-baseline justify-between gap-4 border-b border-rule py-5"
+                  >
+                    <div className="flex items-baseline gap-5">
+                      <span className="text-[10px] font-semibold tabular-nums text-saffron">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-display text-2xl tracking-[-0.02em] sm:text-3xl">
+                        {area}
+                      </span>
+                    </div>
+                    <span className="text-[10px] uppercase tracking-[0.14em] text-ink-soft">
+                      Maharashtra
+                    </span>
+                  </li>
+                ))}
+              </ol>
+
+              <p className="mt-6 max-w-xl text-sm leading-relaxed text-ink-soft">
+                Write to us before planning a visit. Much of the work happens in
+                community spaces and people’s homes, not at a public office.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <ArrowLink href="/contact">Contact the team</ArrowLink>
+                <Link
+                  href="/board"
+                  className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                >
+                  Meet the board
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="container-page py-16 md:py-20">
+          <div className="flex flex-col items-start justify-between gap-6 border-t border-rule pt-8 sm:flex-row sm:items-end">
+            <div>
+              <p className="eyebrow text-ink-soft">Next</p>
+              <h2 className="display-md mt-3">See what that looks like.</h2>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/programs" className="btn btn-solid">
+                Our programmes
+              </Link>
+              <Link href="/impact" className="btn btn-outline">
+                The record
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,101 +1,341 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import Image from "next/image";
-import { TrendingUp, Award, Activity, Heart, BookOpen, Baby } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
+import { Photo } from "@/components/photo";
+import { SectionHeading } from "@/components/section-heading";
+import { FIELD_RECORD } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Impact",
+  description:
+    "The verified record of Sahaara Sangati's work: 20+ years, 150+ people reached, 50 registered for counselling and care, and the January 2023 field report from Nallasopara.",
+};
+
+const NUMBERS = [
+  {
+    value: "20+",
+    label: "years of work",
+    note: "Founded in 2002",
+  },
+  {
+    value: "150+",
+    label: "people reached",
+    note: "Directly or indirectly",
+  },
+  {
+    value: "50",
+    label: "registered for care",
+    note: "Counselling and support",
+  },
+  {
+    value: "5",
+    label: "service areas",
+    note: "Naigaon to Virar",
+  },
+  {
+    value: "10",
+    label: "board members",
+    note: "Guiding the trust",
+  },
+  {
+    value: "2011",
+    label: "trust registered",
+    note: "80G since 2016",
+  },
+];
+
+const ARC = [
+  {
+    number: "01",
+    title: "Emergency",
+    body: "A hospital visit, medicine, food, and someone who does not disappear after the first week.",
+  },
+  {
+    number: "02",
+    title: "Stability",
+    body: "Monthly ration and counselling while a family finds work, treats illness, and keeps children in school.",
+  },
+  {
+    number: "03",
+    title: "Independence",
+    body: "The household can plan again. Support moves on to another family who needs it more.",
+  },
+  {
+    number: "04",
+    title: "Leadership",
+    body: "Some of the people we walked with now serve as trustees of the trust that once helped them.",
+  },
+];
 
 export default function ImpactPage() {
-  const stats = [
-    { icon: Heart, count: "150+", label: "HIV-Affected Supported", color: "text-red-500" },
-    { icon: BookOpen, count: "500+", label: "Children Educated", color: "text-blue-500" },
-    { icon: Baby, count: "50+", label: "Street Children Sheltered", color: "text-amber-500" },
-    { icon: Activity, count: "1000+", label: "Medical Assistance Provided", color: "text-green-500" },
-  ];
-
   return (
-    <div className="flex flex-col w-full min-h-screen bg-background">
-      <section className="pt-32 pb-16 px-4 bg-zinc-950 relative overflow-hidden border-b border-white/10">
-        <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
-          <TrendingUp className="w-16 h-16 text-primary mx-auto mb-6" />
-          <h1 className="text-4xl md:text-6xl font-black text-white">Our Impact</h1>
-          <p className="text-xl text-zinc-400 font-light">
-            Real stories, real numbers, real change. See how your support transforms lives.
+    <>
+      <PageHero
+        index="03"
+        label="Impact"
+        title="The record."
+        intro="We would rather report a small number accurately than a large number loosely. These are the figures the organisation can explain."
+      />
+
+      <section className="border-b border-rule">
+        <div className="container-page py-12 md:py-16">
+          <dl className="grid grid-cols-2 border-t border-rule md:grid-cols-3 lg:grid-cols-6">
+            {NUMBERS.map((item, index) => (
+              <div
+                key={item.label}
+                className={`border-b border-rule py-6 md:px-5 md:py-7 lg:border-b-0 ${
+                  index % 2 === 0 ? "pr-4" : "pl-4"
+                } ${index % 2 === 0 ? "md:border-r md:border-rule" : ""} ${
+                  index % 3 !== 2 ? "md:border-r md:border-rule" : ""
+                } ${index !== 5 ? "lg:border-r lg:border-rule" : ""} ${
+                  index === 0 ? "md:pl-0 lg:pl-0" : ""
+                } ${index === 5 ? "lg:pr-0" : ""}`}
+              >
+                <dt className="sr-only">{item.label}</dt>
+                <dd className="font-display text-4xl leading-none tracking-[-0.04em] sm:text-5xl">
+                  {item.value}
+                </dd>
+                <dd className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em]">
+                  {item.label}
+                </dd>
+                <dd className="mt-1 text-[11px] text-ink-soft">{item.note}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <p className="mt-5 max-w-2xl text-xs leading-relaxed text-ink-soft">
+            The 150+ figure refers to people reached directly or indirectly
+            through the organisation’s work. The 50 refers to people currently
+            registered for counselling and care. Both come from Sahaara
+            Sangati’s own account of its work.
           </p>
         </div>
       </section>
 
-      {/* Numbers Section */}
-      <section className="py-20 px-4 border-b border-white/10">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
-          {stats.map((stat, idx) => (
-            <div key={idx} className="p-8 rounded-3xl bg-white/5 border border-white/10 text-center flex flex-col items-center justify-center space-y-4 hover:bg-white/10 transition-colors">
-              <stat.icon className={`w-10 h-10 ${stat.color}`} />
-              <h3 className="text-4xl font-black text-white">{stat.count}</h3>
-              <p className="text-sm font-semibold text-zinc-400 uppercase tracking-wider">{stat.label}</p>
+      <section className="bg-forest text-paper">
+        <div className="container-page py-14 md:py-20">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-4">
+              <SectionHeading
+                index="—"
+                label="What we count"
+                tone="dark"
+              />
+              <h2 className="mt-6 font-display text-3xl leading-[1.1] tracking-[-0.025em] sm:text-4xl">
+                A number should survive a question.
+              </h2>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Success Stories */}
-      <section className="py-24 px-4 bg-zinc-950">
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="text-center">
-            <h2 className="text-4xl font-bold">Success Stories</h2>
-            <p className="text-zinc-400 mt-4">Voices of those who have overcome adversity with Sahaara Sangati.</p>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {[1, 2, 3].map((item) => (
-              <div key={item} className="p-8 rounded-3xl bg-background border border-white/10 relative">
-                <Award className="absolute top-8 right-8 w-8 h-8 text-primary/20" />
-                <div className="space-y-6">
-                  <p className="text-zinc-400 italic leading-relaxed">
-                    "Before Sahaara Sangati, I had lost all hope. Their medical support and counseling gave me the strength to stand on my own feet again. Today, I am financially independent and actively help others in my community."
-                  </p>
-                  <div className="flex items-center gap-4 pt-4 border-t border-white/10">
-                    <div className="w-12 h-12 rounded-full bg-zinc-800 relative overflow-hidden">
-                       <Image src={`/story-${item}.jpg`} alt="Beneficiary" fill className="object-cover" onError={(e) => { e.currentTarget.src = "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200"; }} />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-white">Beneficiary Name</h4>
-                      <p className="text-sm text-zinc-500">Sahaara Kushal Graduate</p>
-                    </div>
-                  </div>
-                </div>
+            <div className="lg:col-span-7 lg:col-start-6">
+              <div className="space-y-5 text-sm leading-relaxed text-paper/65">
+                <p>
+                  We count years of work, people reached, people registered for
+                  care, service areas, board members and governance milestones.
+                  Each has a definition we can explain.
+                </p>
+                <p>
+                  We do not publish counts for awareness sessions, one-off
+                  events, or “lives touched”. Not because those moments do not
+                  matter, but because we cannot defend the arithmetic. A precise
+                  small number is more useful than an impressive vague one.
+                </p>
               </div>
-            ))}
+              <div className="mt-8 border-t border-paper/15 pt-5">
+                <p className="text-[10px] uppercase tracking-[0.16em] text-paper/70">
+                  Registration {`E-7295`} · Trust registered 2011 · 80G since
+                  2016
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Gallery Placeholder */}
-      <section className="py-24 px-4">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center">
-            <h2 className="text-4xl font-bold">Photo Gallery</h2>
-            <p className="text-zinc-400 mt-4">Glimpses of our activities and programs.</p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((img) => (
-              <div key={img} className="relative aspect-square rounded-xl overflow-hidden border border-white/10 group cursor-pointer">
-                <Image 
-                  src={`/gallery-${img}.jpg`} 
-                  alt={`Gallery Image ${img}`} 
-                  fill 
-                  className="object-cover group-hover:scale-110 transition-transform duration-500 opacity-60 group-hover:opacity-100"
-                  onError={(e) => {
-                    e.currentTarget.src = "https://images.unsplash.com/photo-1593113563332-e147ce3edca5?auto=format&fit=crop&q=80&w=400";
-                  }}
+      <section
+        id="field-record"
+        className="scroll-mt-32 border-b border-rule bg-paper-deep/35"
+      >
+        <div className="container-page py-16 md:py-24">
+          <SectionHeading index="04" label="Field record" />
+
+          <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7">
+              <Photo
+                src="/images/field/balwadi.jpg"
+                alt="Children writing in notebooks on a mat during an outdoor balwadi session"
+                caption="Balwadi session at Dumping Ground, with the Sahaara Sangati banner behind."
+                index="Fig. 01"
+                aspect="aspect-[3/2]"
+                sizes="(min-width: 1024px) 55vw, 100vw"
+              />
+              <div className="mt-7 grid gap-7 sm:grid-cols-2">
+                <Photo
+                  src="/images/field/kites.jpg"
+                  alt="Children holding coloured paper kites made for Makar Sankranti"
+                  caption="Makar Sankranti kites, made and held up by the children."
+                  index="Fig. 02"
+                  aspect="aspect-[4/3]"
+                  sizes="(min-width: 640px) 27vw, 100vw"
                 />
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
-                  <span className="text-white font-semibold">View</span>
-                </div>
+                <Photo
+                  src="/images/field/skills.jpg"
+                  alt="Adolescent girls gathered in a circle during a life-skills session"
+                  caption="A life-skills session with adolescent girls from the community."
+                  index="Fig. 03"
+                  aspect="aspect-[4/3]"
+                  sizes="(min-width: 640px) 27vw, 100vw"
+                />
               </div>
-            ))}
+            </div>
+
+            <div className="lg:col-span-5">
+              <p className="eyebrow text-saffron">January 2023</p>
+              <h2 className="display-md mt-4">
+                Community Development Program, Nallasopara.
+              </h2>
+              <p className="lede mt-4">
+                A month from the organisation’s field report. The work is
+                ordinary and specific: a class on a mat, a kite, a meeting, a
+                bag of ration.
+              </p>
+
+              <ol className="mt-8 border-t border-rule">
+                {FIELD_RECORD.map((item) => (
+                  <li
+                    key={item.number}
+                    className="border-b border-rule py-4"
+                  >
+                    <div className="flex items-baseline gap-4">
+                      <span className="shrink-0 text-[10px] font-semibold tabular-nums text-saffron">
+                        {item.number}
+                      </span>
+                      <div>
+                        <h3 className="font-display text-lg tracking-[-0.015em]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-7 md:grid-cols-3">
+            <Photo
+              src="/images/field/ration.jpg"
+              alt="Women holding ration packets at a distribution supported by Rise Against Hunger India"
+              caption="Monthly ration distribution, supported by Rise Against Hunger India."
+              index="Fig. 04"
+              aspect="aspect-[4/3]"
+              sizes="(min-width: 768px) 30vw, 100vw"
+            />
+            <Photo
+              src="/images/field/awareness.jpg"
+              alt="A large community gathering addressed by a volunteer with a microphone"
+              caption="A community awareness gathering addressed by a Sahaara Sangati volunteer."
+              index="Fig. 05"
+              aspect="aspect-[4/3]"
+              sizes="(min-width: 768px) 30vw, 100vw"
+            />
+            <Photo
+              src="/images/field/women-safety.jpg"
+              alt="Participants at a women's safety stakeholders' meeting in Vasai"
+              caption="Women’s safety stakeholders’ meeting, Vasai, 31 January 2023."
+              index="Fig. 06"
+              aspect="aspect-[4/3]"
+              sizes="(min-width: 768px) 30vw, 100vw"
+            />
+          </div>
+
+          <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-rule pt-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="eyebrow text-ink-soft">Source document</p>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">
+                Community Development Program, Nallasopara — report for January
+                2023. The photographs on this page are taken from that public
+                report.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="/documents/community-report-2023.pdf"
+                download
+                className="btn btn-outline"
+              >
+                Download the report (PDF)
+              </a>
+              <Link href="/resources" className="btn btn-outline">
+                Governance and documents
+              </Link>
+            </div>
           </div>
         </div>
       </section>
-    </div>
+
+      <section className="border-b border-rule">
+        <div className="container-page py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-4 lg:pr-8">
+              <SectionHeading index="05" label="The long arc" />
+              <h2 className="display-md mt-6">
+                From emergency to independence.
+              </h2>
+              <p className="lede mt-4">
+                The monthly ration was never meant to be permanent. As families
+                became independent, it moved to other families who needed it.
+              </p>
+            </div>
+
+            <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-8">
+              {ARC.map((stage) => (
+                <div
+                  key={stage.number}
+                  className="border-t border-rule pt-5"
+                >
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="font-display text-2xl tracking-[-0.02em]">
+                      {stage.title}
+                    </h3>
+                    <span className="text-[10px] font-semibold tabular-nums text-saffron">
+                      {stage.number}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                    {stage.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="container-page py-16 md:py-20">
+          <div className="flex flex-col items-start justify-between gap-6 border-t border-rule pt-8 sm:flex-row sm:items-end">
+            <div>
+              <p className="eyebrow text-ink-soft">Next</p>
+              <h2 className="display-md mt-3">The work continues.</h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">
+                You can support a programme directly, or write to us with a
+                question about any figure on this page.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/donate" className="btn btn-solid">
+                Give
+              </Link>
+              <Link href="/contact" className="btn btn-outline">
+                Ask a question
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

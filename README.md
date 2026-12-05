@@ -1,36 +1,143 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sahaara Sangati
 
-## Getting Started
+A complete redesign of the Sahaara Sangati website — a secular, non-governmental organisation working alongside families in the Vasai–Virar region since 2002.
 
-First, run the development server:
+The design is built as a **field journal**: warm paper, ink green, saffron and leaf, with editorial typography, numbered sections, hairline rules and the organisation's own photographs. No stock imagery, no invented statistics, no placeholder payment details.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Run it locally (Windows)
+
+**The easy way:** double-click `start.cmd`.
+
+It checks for Node.js, installs dependencies the first time, starts the development server, and opens `http://localhost:3000` in your browser.
+
+**The manual way:**
+
+```bat
+npm.cmd install
+npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> On this machine PowerShell blocks `npm.ps1`, which is why the commands and the launcher use `npm.cmd`. You do not need to change any system policy.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Requirements
 
-## Learn More
+- Node.js 20.9 or newer (tested on Node 26)
+- npm 10 or newer
 
-To learn more about Next.js, take a look at the following resources:
+## Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Route | Purpose |
+| --- | --- |
+| `/` | Home: the record, who we are, programmes, field note, ways to help |
+| `/about` | The full origin story, mission, vision, values and service area |
+| `/programs` | Four programmes in detail, including a privacy-first panel for HIV care |
+| `/programs/community` | Community Development: balwadis, school support, family support |
+| `/programs/gaurav` | Sahaara Gaurav: HIV counselling, medical support and privacy-first care |
+| `/programs/jagruti` | Sahaara Jagruti: health, rights and community awareness |
+| `/programs/kushal` | Sahaara Kushal: training, literacy and livelihood support |
+| `/impact` | Verified numbers, a transparency note and the January 2023 field record |
+| `/get-involved` | Hub for volunteering, partnership and giving |
+| `/get-involved/volunteer` | Dedicated volunteer page with its own application form |
+| `/get-involved/partner` | Dedicated CSR and sponsorship page with its own enquiry form |
+| `/get-support` | How families can ask for counselling, medical help, ration or school support |
+| `/donate` | Honest giving page with a donation enquiry form and 80G note |
+| `/contact` | Contact details and a dedicated message form |
+| `/board` | The ten board members, governance facts and the field report |
+| `/faq` | Practical answers about volunteering, giving, privacy and the website |
+| `/resources` | The January 2023 report download, governance facts and document requests |
+| `/accessibility` | What is in place, known limitations and how to report a barrier |
+| `/privacy` | Plain-language privacy policy |
+| `/site-index` | Every page in one place, grouped by purpose |
+| any unknown route | Custom 404 page |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How the forms work
 
-## Deploy on Vercel
+The forms do **not** post to a server. They validate your input and open your own email app with a pre-filled message addressed to `sahaarasangati@gmail.com`. Nothing typed into a form is stored by the website.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Each form also includes a `<noscript>` fallback: if JavaScript is off, the page shows the email address and asks the visitor to write directly.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This is deliberate: the site has no backend, no database and no third-party form service. If you later add a form endpoint (Formspree, Google Forms, a server action), update the submit handler in:
+
+- `src/components/forms/volunteer-form.tsx`
+- `src/components/forms/partner-form.tsx`
+- `src/components/forms/donation-form.tsx`
+- `src/components/forms/contact-form.tsx`
+
+## Content and imagery
+
+- All figures come from the organisation's own account: founded 2002, 150+ people reached directly or indirectly, 50 registered for counselling and care, 5 service areas, 10 board members, trust registered 2011, 80G since 2016, Reg. No. E-7295.
+- The field photographs are taken from the organisation's public **Community Development Program, Nallasopara — January 2023** report, which is included at `public/documents/community-report-2023.pdf`.
+- The HIV care programme deliberately has no photograph, to protect the privacy of families.
+- The Hindi tagline is kept exactly as written: **साथ संवरना, सपने साकार करना**.
+- No phone number, bank account, UPI ID or QR code is shown because those details were not verified. The donate page requests them by email instead.
+
+### Editing content
+
+- Organisation details, programmes, service areas and field-record items: `src/data/site.ts`
+- Long-form programme page copy: `src/data/programContent.ts`
+- Board names and portraits: `src/data/boardMembers.ts`
+- Page copy: the relevant `src/app/**/page.tsx` file
+
+## Build and production
+
+```bat
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run build
+npm.cmd start
+```
+
+The production build uses `sharp` for image optimisation. No environment variables are required to run the site locally.
+
+### Production URL
+
+Set one optional variable when deploying:
+
+```bat
+set NEXT_PUBLIC_SITE_URL=https://your-domain.example
+```
+
+It is used for self-referencing canonical URLs, Open Graph metadata, breadcrumb structured data and the generated social preview image. If it is unset, the site falls back to `http://localhost:3000` so local development still works. Do not publish with the fallback: social previews and structured-data URLs would point at localhost.
+
+The build also generates `/manifest.webmanifest` with 192px and 512px icons and a 180px Apple touch icon, `/robots.txt` and a 1200×630 Open Graph image. Every page sets its own title, description, canonical URL and Open Graph/Twitter text. The layout also includes a styled error boundary, breadcrumbs on deep pages and a print stylesheet.
+
+## Structure
+
+```
+src/
+  app/                 routes, layout, global styles, 404
+    manifest.ts        web app manifest with 192px and 512px icons
+    robots.ts          robots policy
+    opengraph-image.tsx generated 1200×630 social preview
+    icon.png           512px favicon and install icon
+    apple-icon.png     180px Apple touch icon
+  components/
+    forms/             four dedicated client-side forms
+    breadcrumbs.tsx    visible trail plus BreadcrumbList structured data
+    site-header.tsx    sticky navigation and mobile menu
+    site-footer.tsx
+    page-hero.tsx      shared editorial page opener
+    section-heading.tsx
+    photo.tsx          matted, captioned field photographs
+    arrow-link.tsx
+  data/
+    site.ts            organisation facts, programmes, field record
+    programContent.ts  long-form copy for the four programme pages
+    boardMembers.ts
+  lib/
+    forms.ts           mailto builder shared by the forms
+public/
+  documents/           January 2023 field report
+  images/              archive and field photographs, board portraits
+```
+
+## Notes
+
+- No analytics, advertising cookies or tracking scripts.
+- The site respects `prefers-reduced-motion`.
+- All photography is local; there are no remote image dependencies.
+- Typography is self-hosted through `next/font` (Fraunces, Public Sans, Tiro Devanagari Hindi).
+- The interface is built to WCAG 2.2 AA: visible focus rings, a skip link, labelled forms, keyboard-trapped mobile menu, 4.5:1 text contrast, 3:1 field boundaries and reduced-motion support.
+- Every page has a print stylesheet that removes navigation, flattens dark panels, prevents stranded headings and shows external link URLs.

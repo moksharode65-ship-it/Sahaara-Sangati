@@ -1,119 +1,141 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import { Mail, MapPin, Phone, Send } from "lucide-react";
-import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
+import { ContactForm } from "@/components/forms/contact-form";
+import { PageHero } from "@/components/page-hero";
+import { SectionHeading } from "@/components/section-heading";
+import { ORG } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Write to Sahaara Sangati about programmes, volunteering, partnerships, donations or a privacy concern. Based in the Vasai–Virar region, Maharashtra.",
+};
 
 export default function ContactPage() {
   return (
-    <div className="flex flex-col w-full min-h-screen bg-background">
-      {/* Header */}
-      <section className="pt-32 pb-16 px-4 relative overflow-hidden border-b border-border bg-primary/10">
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          <h1 className="text-4xl md:text-6xl font-black text-foreground">Contact Us</h1>
-          <p className="text-xl text-muted-foreground font-light max-w-2xl mx-auto">
-            We'd love to hear from you. Reach out to us for inquiries, partnerships, or support.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageHero
+        index="05"
+        label="Contact"
+        title="Write to us."
+        intro="One email address reaches the team. Use the form for a general message, or the dedicated pages if you already know what you need."
+      />
 
-      <section className="py-24 px-4">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
-          
-          {/* Contact Information */}
-          <div className="space-y-12">
-            <div>
-              <h2 className="text-3xl font-bold mb-8">Get In Touch</h2>
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
-                    <MapPin className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-bold text-foreground mb-1">Our Location</h4>
-                    <p className="text-muted-foreground">Naigaon, Vasai, Nallasopara, Chandansar, and Virar regions.</p>
-                  </div>
-                </div>
+      <section className="border-b border-rule">
+        <div className="container-page py-14 md:py-20">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-5">
+              <SectionHeading index="—" label="The fastest way" />
 
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
-                    <Mail className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-bold text-foreground mb-1">Email Address</h4>
-                    <a href="mailto:sahaarasangati@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
-                      sahaarasangati@gmail.com
+              <a
+                href={`mailto:${ORG.email}`}
+                className="mt-6 block break-words font-display text-[clamp(1.35rem,6.2vw,2.25rem)] tracking-[-0.03em] transition-colors hover:text-saffron"
+              >
+                {ORG.email}
+              </a>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">
+                We reply by email. Please include enough detail for us to
+                understand your question, and tell us if it is time-sensitive.
+              </p>
+
+              <div className="mt-9 border-t border-rule pt-5">
+                <p className="eyebrow text-ink-soft">Where we work</p>
+                <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
+                  {ORG.areas.map((area) => (
+                    <li
+                      key={area}
+                      className="border-b border-rule py-2 text-sm text-ink-soft"
+                    >
+                      {area}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs leading-relaxed text-ink-soft">
+                  We do not publish a street address because much of the work
+                  happens in community spaces and people’s homes. Write before
+                  planning a visit.
+                </p>
+                <a
+                  href="https://www.openstreetmap.org/search?query=Vasai-Virar%2C%20Maharashtra"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-block text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                >
+                  Vasai–Virar on OpenStreetMap ↗
+                </a>
+              </div>
+
+              <div className="mt-9 border-t border-rule pt-5">
+                <p className="eyebrow text-ink-soft">Specific enquiries</p>
+                <ul className="mt-4 space-y-2.5">
+                  <li>
+                    <Link
+                      href="/get-support"
+                      className="text-sm text-ink-soft underline decoration-rule underline-offset-4 transition-colors hover:text-saffron"
+                    >
+                      Support for you or your family
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/get-involved/volunteer"
+                      className="text-sm text-ink-soft underline decoration-rule underline-offset-4 transition-colors hover:text-saffron"
+                    >
+                      Volunteering
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/get-involved/partner"
+                      className="text-sm text-ink-soft underline decoration-rule underline-offset-4 transition-colors hover:text-saffron"
+                    >
+                      Partnerships and CSR
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/donate"
+                      className="text-sm text-ink-soft underline decoration-rule underline-offset-4 transition-colors hover:text-saffron"
+                    >
+                      Donations and 80G receipts
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/privacy"
+                      className="text-sm text-ink-soft underline decoration-rule underline-offset-4 transition-colors hover:text-saffron"
+                    >
+                      Privacy or a photo concern
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="mt-9 border-t border-rule pt-5">
+                <p className="eyebrow text-ink-soft">Elsewhere</p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                  {ORG.socials.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-rule underline-offset-4 transition-colors hover:text-saffron"
+                    >
+                      {social.label} ↗
                     </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
-                    <Phone className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-bold text-foreground mb-1">Phone Number</h4>
-                    <p className="text-muted-foreground">+91 XXXXX XXXXX</p>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
 
-            <div className="pt-8 border-t border-border">
-              <h4 className="text-lg font-bold text-foreground mb-4">Follow Us</h4>
-              <div className="flex gap-4">
-                <a href="https://www.facebook.com/people/Sahaara-Sangati/100077592638100/" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-muted border border-border flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-all">
-                  <FaFacebook className="w-5 h-5" />
-                </a>
-                <a href="https://www.instagram.com/sahaara_sangati?igshid=YmMyMTA2M2Y%3D" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-muted border border-border flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-all">
-                  <FaInstagram className="w-5 h-5" />
-                </a>
-                <a href="https://www.youtube.com/channel/UCGp3QNReCsv_RimtPnMc0Iw/" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-muted border border-border flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-all">
-                  <FaYoutube className="w-5 h-5" />
-                </a>
-              </div>
-            </div>
-            
-            <div className="w-full h-64 bg-muted border border-border rounded-2xl flex items-center justify-center text-muted-foreground overflow-hidden relative">
-               <div className="absolute inset-0 bg-white/5 flex items-center justify-center">
-                  <span className="font-semibold">Map Placeholder</span>
-               </div>
+            <div className="lg:col-span-7 lg:pl-4">
+              <ContactForm />
             </div>
           </div>
-
-          {/* Contact Form */}
-          <div className="p-8 md:p-12 rounded-3xl bg-card border border-border shadow-sm">
-            <h2 className="text-3xl font-bold mb-2">Send us a Message</h2>
-            <p className="text-muted-foreground mb-8">Fill out the form below and we'll get back to you shortly.</p>
-            
-            <form className="space-y-6">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-foreground">Your Name</label>
-                <input type="text" className="w-full bg-background border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors" placeholder="John Doe" />
-              </div>
-              
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-foreground">Email Address</label>
-                <input type="email" className="w-full bg-background border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors" placeholder="john@example.com" />
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-foreground">Subject</label>
-                <input type="text" className="w-full bg-background border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors" placeholder="How can we help you?" />
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-foreground">Message</label>
-                <textarea rows={5} className="w-full bg-background border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors resize-none" placeholder="Your message here..."></textarea>
-              </div>
-
-              <button type="button" className="w-full inline-flex justify-center items-center gap-2 bg-primary text-primary-foreground font-bold rounded-xl px-4 py-4 hover:bg-primary/90 transition-colors mt-4">
-                Send Message <Send className="w-5 h-5" />
-              </button>
-            </form>
-          </div>
-
         </div>
       </section>
-    </div>
+    </>
   );
 }

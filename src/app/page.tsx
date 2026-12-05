@@ -1,365 +1,497 @@
-"use client";
-
-import { ArrowRight, HeartHandshake, BookOpen, Shield, Target, Heart, Users, Star, Quote, ChevronRight, Mail } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 
-/* ---------- Animated counter hook ---------- */
-function useCounter(end: number, duration = 2000) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const started = useRef(false);
+import { ArrowLink } from "@/components/arrow-link";
+import { Photo } from "@/components/photo";
+import { SectionHeading } from "@/components/section-heading";
+import { ORG, PROGRAMS } from "@/data/site";
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !started.current) {
-          started.current = true;
-          const step = end / (duration / 16);
-          let cur = 0;
-          const timer = setInterval(() => {
-            cur = Math.min(cur + step, end);
-            setCount(Math.floor(cur));
-            if (cur >= end) clearInterval(timer);
-          }, 16);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [end, duration]);
+const LEDGER = [
+  {
+    value: "20+",
+    label: "years of work",
+    note: "Since 2002",
+  },
+  {
+    value: "150+",
+    label: "people reached",
+    note: "Directly or indirectly",
+  },
+  {
+    value: "50",
+    label: "registered for care",
+    note: "Counselling and support",
+  },
+  {
+    value: "5",
+    label: "service areas",
+    note: "Naigaon to Virar",
+  },
+];
 
-  return { count, ref };
-}
+const MOVEMENTS = [
+  {
+    number: "01",
+    title: "Listen",
+    body: "We start with what a family says it needs — not with a programme we have already decided to run.",
+  },
+  {
+    number: "02",
+    title: "Walk alongside",
+    body: "Hospital visits, medicine, monthly ration, school materials: the ordinary costs that keep a household steady.",
+  },
+  {
+    number: "03",
+    title: "Equip",
+    body: "Balwadis, tuition, adult literacy, life-skills and training, so that the next step does not depend on us.",
+  },
+  {
+    number: "04",
+    title: "Step back",
+    body: "The aim is independence. When a family is ready, the support moves to someone else who needs it.",
+  },
+];
 
-/* ---------- Stat item ---------- */
-function StatItem({ value, suffix, label, color }: { value: number; suffix: string; label: string; color: string }) {
-  const { count, ref } = useCounter(value);
+export default function HomePage() {
   return (
-    <div ref={ref} className="text-center space-y-3 px-4 py-8 rounded-3xl hover:bg-white/5 transition-all duration-300">
-      <div className={`text-6xl md:text-7xl font-black ${color} tabular-nums`}>
-        {count}{suffix}
-      </div>
-      <p className="text-zinc-400 font-medium uppercase tracking-widest text-xs">{label}</p>
-    </div>
-  );
-}
-
-export default function Home() {
-  return (
-    <div className="flex flex-col w-full overflow-x-hidden">
-
-      {/* HERO */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/WORKS.jpg"
-            alt="Sahaara Sangati — Community Work"
-            fill
-            priority
-            className="object-cover opacity-60"
-            onError={(e) => { e.currentTarget.src = "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=2000"; }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-zinc-950/90 via-zinc-950/60 to-orange-950/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />
-        </div>
-        <div className="absolute top-20 left-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-20 right-10 w-80 h-80 bg-secondary/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 text-center px-4 max-w-5xl mx-auto space-y-7 pt-16">
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary/15 border border-primary/30 text-primary text-sm font-semibold uppercase tracking-widest backdrop-blur-sm">
-            <Heart className="w-4 h-4 fill-primary" />
-            Vasai-Virar · Est. 2002
-          </div>
-
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-white drop-shadow-2xl leading-tight">
-            WE DREAM WE CARE{" "}
-            <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">
-              WE SHARE
-            </span>
-          </h1>
-
-          <h2 className="text-2xl md:text-3xl font-semibold text-zinc-300">
-            साथ संवरना — सपने साकार करना
-          </h2>
-
-          <p className="text-lg md:text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed">
-            Restoring hope, building futures, and empowering marginalized communities
-            across the Vasai-Virar region since 2002.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-            <Link
-              href="/donate"
-              className="group inline-flex items-center gap-2 px-10 py-4 bg-primary text-white font-bold rounded-full text-lg shadow-[0_0_40px_rgba(251,146,60,0.45)] hover:shadow-[0_0_60px_rgba(251,146,60,0.65)] hover:scale-105 transition-all duration-300"
-            >
-              Donate Now
-              <Heart className="w-5 h-5 fill-white group-hover:scale-110 transition-transform" />
-            </Link>
-            <Link
-              href="/get-involved"
-              className="inline-flex items-center gap-2 px-10 py-4 bg-white/10 backdrop-blur-md border border-white/25 text-white font-bold rounded-full text-lg hover:bg-white/20 transition-all duration-300"
-            >
-              Become a Volunteer
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-          </div>
-        </div>
-
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-50">
-          <span className="text-xs text-zinc-400 uppercase tracking-widest">Scroll</span>
-          <div className="w-px h-12 bg-gradient-to-b from-zinc-400 to-transparent" />
-        </div>
-      </section>
-
-      {/* ANIMATED IMPACT STATS */}
-      <section className="py-6 bg-gradient-to-r from-muted via-accent to-muted border-y border-border">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
-            <StatItem value={20} suffix="+" label="Years of Service" color="text-orange-400" />
-            <StatItem value={5} suffix="+" label="Working Areas" color="text-green-400" />
-            <StatItem value={150} suffix="+" label="Families Supported" color="text-white" />
-            <StatItem value={50} suffix="+" label="Active Counselors" color="text-orange-400" />
-          </div>
-        </div>
-      </section>
-
-      {/* MISSION & VISION */}
-      <section className="py-28 px-4 bg-background relative">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8 order-2 md:order-1">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/15 text-secondary border border-secondary/30 text-sm font-semibold uppercase tracking-wider">
-              <Target className="w-4 h-4" />
-              Our Purpose
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold leading-tight">
-              Empowering Communities,<br />
-              <span className="text-primary">Transforming Generations.</span>
-            </h2>
-
-            <div className="space-y-5">
-              <div className="relative p-6 pt-8 rounded-2xl bg-gradient-to-br from-orange-500/10 to-transparent border border-orange-500/20 hover:border-orange-500/50 transition-colors">
-                <div className="absolute -top-3 left-6 px-3 py-1 bg-primary text-white text-xs font-bold rounded-full uppercase tracking-widest">Vision</div>
-                <p className="text-zinc-300 leading-relaxed">
-                  To ensure that no human being suffers on the streets due to illness, poverty, or lack of resources, while preserving dignity and quality of life for all.
+    <>
+      {/* ── HERO ─────────────────────────────────────────────── */}
+      <section className="border-b border-rule">
+        <div className="container-page pb-14 pt-10 md:pb-20 md:pt-14 lg:pb-24">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-7 lg:pr-10">
+              <div className="flex items-center gap-4">
+                <span aria-hidden="true" className="h-px w-10 bg-saffron" />
+                <p className="eyebrow text-ink-soft">
+                  Vasai–Virar · Since 2002
                 </p>
               </div>
-              <div className="relative p-6 pt-8 rounded-2xl bg-gradient-to-br from-green-500/10 to-transparent border border-green-500/20 hover:border-green-500/50 transition-colors">
-                <div className="absolute -top-3 left-6 px-3 py-1 bg-secondary text-white text-xs font-bold rounded-full uppercase tracking-widest">Mission</div>
-                <p className="text-zinc-300 leading-relaxed">
-                  To restore, rebuild, and nurture individuals and families who have lost hope, empowering them to become self-reliant and live with dignity.
-                </p>
+
+              <h1 className="display-xl mt-9">
+                The road back is easier with company.
+              </h1>
+
+              <p
+                className="mt-7 font-hindi text-xl leading-relaxed text-saffron sm:text-2xl"
+                lang="hi"
+              >
+                {ORG.tagline}
+              </p>
+
+              <p className="lede mt-5 max-w-xl">
+                Sahaara Sangati walks alongside families in Naigaon, Vasai,
+                Nallasopara, Chandansar and Virar — through illness, stigma,
+                poverty, and the slow work of becoming independent again.
+              </p>
+
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <Link href="/donate" className="btn btn-solid">
+                  Support the work <span aria-hidden="true">→</span>
+                </Link>
+                <Link href="/about" className="btn btn-outline">
+                  Read our story
+                </Link>
+              </div>
+
+              <p className="mt-5 text-sm leading-relaxed text-ink-soft">
+                Need support for yourself or your family?{" "}
+                <Link
+                  href="/get-support"
+                  className="text-saffron underline decoration-saffron/35 underline-offset-4 transition-colors hover:text-ink"
+                >
+                  Start here
+                </Link>
+                .
+              </p>
+
+              <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-rule pt-5 text-[10px] uppercase tracking-[0.14em] text-ink-soft">
+                <span>Reg. No. {ORG.registration}</span>
+                <span>Trust registered 2011</span>
+                <span>80G since 2016</span>
               </div>
             </div>
 
-            <Link href="/about" className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-4 transition-all duration-300">
-              Learn More About Us <ChevronRight className="w-5 h-5" />
-            </Link>
-          </div>
-
-          <div className="relative h-[540px] rounded-3xl overflow-hidden order-1 md:order-2 shadow-2xl shadow-black/50">
-            <Image
-              src="/WORKS.jpg"
-              alt="Our Mission in Action"
-              fill
-              className="object-cover"
-              onError={(e) => { e.currentTarget.src = "https://images.unsplash.com/photo-1593113563332-e147ce3edca5?auto=format&fit=crop&q=80&w=800"; }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 to-transparent" />
-            <div className="absolute bottom-6 left-6 bg-zinc-900/90 backdrop-blur-sm border border-white/15 rounded-2xl px-5 py-3">
-              <p className="text-white font-bold text-lg">Reg. No. E-7295</p>
-              <p className="text-zinc-400 text-sm">Serving since 2002</p>
+            <div className="lg:col-span-5 lg:pt-14">
+              <Photo
+                src="/images/school-bags.jpg"
+                alt="Children and volunteers holding new school bags distributed by Sahaara Sangati in Nallasopara"
+                caption="School bags for children at Nallasopara, before the academic year. From the organisation’s archive."
+                index="Fig. 01"
+                aspect="aspect-[4/3]"
+                sizes="(min-width: 1024px) 38vw, 100vw"
+                priority
+              />
+              <div className="mt-7 flex items-start gap-4 border-t border-rule pt-5">
+                <span className="font-display text-4xl leading-none text-saffron">
+                  SS
+                </span>
+                <p className="max-w-xs text-xs leading-relaxed text-ink-soft">
+                  A secular, non-governmental organisation. Registered as a
+                  public trust in 2011, with 80G certification since 2016.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-28 px-4 bg-muted">
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="text-center space-y-4 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/15 text-primary border border-primary/30 text-sm font-semibold uppercase tracking-wider">
-              <Star className="w-4 h-4" />
-              What We Do
-            </div>
-            <h2 className="text-4xl md:text-6xl font-bold text-zinc-900">Core Initiatives</h2>
-            <p className="text-zinc-600 text-lg font-light">
-              Our comprehensive approach addresses healthcare, education, awareness, and skill development.
+      {/* ── LEDGER ───────────────────────────────────────────── */}
+      <section className="border-b border-rule bg-paper">
+        <div className="container-page py-8 md:py-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <p className="eyebrow text-ink-soft">The record, in brief</p>
+            <p className="text-[10px] uppercase tracking-[0.13em] text-ink-soft">
+              Taken from the organisation’s own account
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: HeartHandshake,
-                title: "Sahaara Gaurav",
-                subtitle: "HIV Care & Counselling",
-                desc: "Providing compassionate medical support, counseling sessions, and monthly rations to HIV-affected families living in dignity.",
-                color: "text-orange-400",
-                bg: "from-orange-500/15",
-                border: "border-orange-500/20 hover:border-orange-500/50",
-                img: "project-gaurav.jpg",
-              },
-              {
-                icon: Shield,
-                title: "Sahaara Jagruti",
-                subtitle: "Awareness Programs",
-                desc: "Conducting impactful programs on health literacy, social issues, gender equality, and women's rights across communities.",
-                color: "text-green-400",
-                bg: "from-green-500/15",
-                border: "border-green-500/20 hover:border-green-500/50",
-                img: "project-jagruti.jpg",
-              },
-              {
-                icon: BookOpen,
-                title: "Sahaara Kushal",
-                subtitle: "Training Programs",
-                desc: "Empowering through skill development, vocational training, adult literacy, and livelihood programs for self-reliance.",
-                color: "text-amber-400",
-                bg: "from-amber-500/15",
-                border: "border-amber-500/20 hover:border-amber-500/50",
-                img: "project-kushal.jpg",
-              },
-            ].map((p, i) => (
-              <div key={i} className={`group relative rounded-3xl overflow-hidden border bg-gradient-to-b ${p.bg} to-white ${p.border} hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 shadow-sm`}>
-                <div className="h-56 relative overflow-hidden">
-                  <Image
-                    src={`/${p.img}`}
-                    alt={p.title}
-                    fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-700"
-                    onError={(e) => { e.currentTarget.src = "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800"; }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                </div>
-                <div className="relative p-8 -mt-16">
-                  <div className="w-14 h-14 rounded-2xl bg-white border border-border flex items-center justify-center mb-5 shadow-xl group-hover:scale-110 transition-transform duration-300">
-                    <p.icon className={`w-7 h-7 ${p.color}`} />
-                  </div>
-                  <h3 className="text-2xl font-bold text-foreground mb-1">{p.title}</h3>
-                  <p className={`text-sm font-semibold ${p.color} mb-4 uppercase tracking-widest`}>{p.subtitle}</p>
-                  <p className="text-muted-foreground mb-6 leading-relaxed">{p.desc}</p>
-                  <Link href="/programs" className={`inline-flex items-center gap-2 font-semibold ${p.color} hover:gap-4 transition-all duration-300`}>
-                    Learn More <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
+          <dl className="mt-6 grid grid-cols-2 border-t border-rule md:grid-cols-4">
+            {LEDGER.map((item, index) => (
+              <div
+                key={item.label}
+                className={`py-5 md:px-7 md:py-6 ${
+                  index % 2 === 0 ? "pr-4" : "pl-4"
+                } ${index < 2 ? "border-b border-rule md:border-b-0" : ""} ${
+                  index !== 3 ? "md:border-r md:border-rule" : ""
+                } ${index === 0 ? "md:pl-0" : ""}`}
+              >
+                <dt className="font-display text-4xl leading-none tracking-[-0.04em] sm:text-5xl">
+                  {item.value}
+                </dt>
+                <dd className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em]">
+                  {item.label}
+                </dd>
+                <dd className="mt-1 text-[11px] text-ink-soft">{item.note}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* TESTIMONIAL */}
-      <section className="py-28 px-4 bg-background relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="max-w-4xl mx-auto text-center space-y-8 relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/15 text-primary border border-primary/30 text-sm font-semibold uppercase tracking-wider">
-            <Quote className="w-4 h-4" />
-            Stories of Change
-          </div>
-          <Quote className="w-12 h-12 text-primary/30 mx-auto" />
-          <blockquote className="text-2xl md:text-3xl font-medium text-foreground leading-relaxed italic">
-            &ldquo;Sahaara Sangati did not just help our family survive &mdash; they helped us believe in ourselves again. Today my children go to school and I run a small business.&rdquo;
-          </blockquote>
-          <div className="flex items-center justify-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-orange-600 flex items-center justify-center text-white font-bold text-xl">S</div>
-            <div className="text-left">
-              <p className="text-foreground font-bold">Sunita Jadhav</p>
-              <p className="text-muted-foreground text-sm">Beneficiary — Naigaon Community</p>
+      {/* ── WHO WE ARE ───────────────────────────────────────── */}
+      <section className="border-b border-rule">
+        <div className="container-page py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-3">
+              <SectionHeading index="01" label="Who we are" />
+              <div className="mt-10 hidden lg:block">
+                <p className="font-display text-7xl leading-none tracking-[-0.05em] text-saffron/25">
+                  2002
+                </p>
+                <p className="mt-3 max-w-[10rem] text-[10px] uppercase leading-relaxed tracking-[0.14em] text-ink-soft">
+                  The year two neighbours began visiting families in the slums
+                  nearby
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8 lg:col-start-5">
+              <h2 className="display-md">
+                We began with hospital visits. We stayed for the long recovery.
+              </h2>
+
+              <div className="mt-8 grid gap-7 sm:grid-cols-2">
+                <p className="text-[15px] leading-relaxed text-ink-soft">
+                  In 2002, Vinny and Mini Varghese began visiting people in
+                  nearby slums who were ill, abandoned by their families, and
+                  living without food or medicine. They took them to government
+                  hospitals, collected prescriptions, and delivered monthly
+                  ration.
+                </p>
+                <p className="text-[15px] leading-relaxed text-ink-soft">
+                  More than two decades later, the work reaches around 150
+                  people directly or indirectly, with 50 registered for
+                  counselling and care. Many who first came for help now sit on
+                  the organisation’s board.
+                </p>
+              </div>
+
+              <div className="mt-9">
+                <ArrowLink href="/about">The full story</ArrowLink>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* DONATE CTA BANNER */}
-      <section className="relative py-24 px-4 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-orange-600 via-amber-500 to-orange-700" />
-        <div className="absolute inset-0 opacity-15" style={{ backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)", backgroundSize: "36px 36px" }} />
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-7">
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/20 text-white border border-white/30 text-sm font-semibold uppercase tracking-widest">
-            <Heart className="w-4 h-4 fill-white" />
-            Make an Impact Today
+      {/* ── PROGRAMS INDEX ───────────────────────────────────── */}
+      <section className="border-b border-rule">
+        <div className="container-page py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-4 lg:pr-8">
+              <SectionHeading index="02" label="What we do" />
+              <h2 className="display-md mt-6">
+                Four ways we stay alongside.
+              </h2>
+              <p className="lede mt-4 max-w-sm">
+                Each programme answers a different part of the same problem:
+                health, learning, confidence and income.
+              </p>
+              <div className="mt-7">
+                <ArrowLink href="/programs">See the programmes</ArrowLink>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <ol className="border-t border-rule">
+                {PROGRAMS.map((program) => (
+                  <li key={program.slug} className="border-b border-rule">
+                    <Link
+                      href={`/programs/${program.slug}`}
+                      className="group grid gap-2 py-6 transition-colors hover:text-saffron sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:py-7"
+                    >
+                      <span className="text-[11px] font-semibold tabular-nums text-saffron sm:col-span-1">
+                        {program.number}
+                      </span>
+                      <div className="sm:col-span-5">
+                        <h3 className="font-display text-2xl tracking-[-0.02em] transition-colors group-hover:text-saffron sm:text-[1.7rem]">
+                          {program.name}
+                        </h3>
+                        <p className="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-ink-soft">
+                          {program.location}
+                        </p>
+                      </div>
+                      <p className="text-sm leading-relaxed text-ink-soft sm:col-span-5">
+                        {program.subtitle}. {program.description}
+                      </p>
+                      <span
+                        aria-hidden="true"
+                        className="hidden text-right text-lg text-ink-soft transition-transform group-hover:translate-x-1 group-hover:text-saffron sm:col-span-1 sm:block"
+                      >
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
-          <h2 className="text-4xl md:text-6xl font-black text-white leading-tight">
-            Your Donation Changes<br />Lives Forever
-          </h2>
-          <p className="text-white/85 text-xl max-w-2xl mx-auto leading-relaxed">
-            Every rupee you contribute reaches families who need it the most — providing food, healthcare, education and hope.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-            <Link
-              href="/donate"
-              className="inline-flex items-center gap-2 px-12 py-5 bg-white text-orange-600 font-black rounded-full text-xl shadow-2xl hover:scale-105 transition-all duration-300"
-            >
-              Donate Now <Heart className="w-6 h-6 fill-orange-500" />
-            </Link>
-            <Link
-              href="/get-involved"
-              className="inline-flex items-center gap-2 px-12 py-5 bg-white/20 border border-white/40 text-white font-bold rounded-full text-xl hover:bg-white/30 transition-all duration-300"
-            >
-              Volunteer With Us <Users className="w-6 h-6" />
-            </Link>
+
+          <div className="mt-14 grid gap-6 sm:grid-cols-12">
+            <Photo
+              className="sm:col-span-5"
+              src="/images/field/balwadi.jpg"
+              alt="Children writing in notebooks during an outdoor balwadi session"
+              caption="A balwadi session on a mat beside the community, with the Sahaara Sangati banner behind."
+              index="Fig. 02"
+              aspect="aspect-[4/3]"
+              sizes="(min-width: 640px) 40vw, 100vw"
+            />
+            <Photo
+              className="sm:col-span-4 sm:mt-12"
+              src="/images/field/kites.jpg"
+              alt="Children holding up coloured paper kites made for Makar Sankranti"
+              caption="Makar Sankranti kites made by children, January 2023."
+              index="Fig. 03"
+              aspect="aspect-[4/3]"
+              sizes="(min-width: 640px) 30vw, 100vw"
+            />
+            <Photo
+              className="sm:col-span-3 sm:mt-24"
+              src="/images/field/ration.jpg"
+              alt="Women holding ration packets at a distribution supported by Rise Against Hunger India"
+              caption="Monthly ration distribution, supported by Rise Against Hunger India."
+              index="Fig. 04"
+              aspect="aspect-[4/3]"
+              sizes="(min-width: 640px) 24vw, 100vw"
+            />
           </div>
         </div>
       </section>
 
-      {/* HOW WE HELP */}
-      <section className="py-28 px-4 bg-muted">
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="text-center space-y-4 max-w-2xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold">How We Create Change</h2>
-            <p className="text-muted-foreground text-lg">A holistic approach to community empowerment across every stage of life.</p>
+      {/* ── PULL QUOTE ───────────────────────────────────────── */}
+      <section className="bg-forest text-paper">
+        <div className="container-page py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-3">
+              <SectionHeading
+                index="—"
+                label="From the founding story"
+                tone="dark"
+              />
+              <p className="mt-6 max-w-[11rem] text-xs leading-relaxed text-paper/70">
+                Paraphrased from the organisation’s own account of its history.
+              </p>
+            </div>
+
+            <div className="lg:col-span-8 lg:col-start-5">
+              <p className="font-display text-3xl leading-[1.12] tracking-[-0.03em] sm:text-4xl lg:text-5xl">
+                Many who first came for help now sit on the board.
+              </p>
+              <p className="mt-8 max-w-xl text-sm leading-relaxed text-paper/70">
+                Families once supported with ration and medicine became
+                independent, educated their children, and in some cases took on
+                the responsibility of governing the trust that helped them.
+              </p>
+            </div>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: HeartHandshake, label: "Medical Support", desc: "Free healthcare access and counseling for vulnerable families.", color: "text-rose-400", iconBg: "bg-rose-500/10 border-rose-500/20" },
-              { icon: BookOpen, label: "Education & Literacy", desc: "Adult literacy and child education programs for lasting change.", color: "text-blue-400", iconBg: "bg-blue-500/10 border-blue-500/20" },
-              { icon: Shield, label: "Awareness Campaigns", desc: "Health, gender and social awareness across communities.", color: "text-green-400", iconBg: "bg-green-500/10 border-green-500/20" },
-              { icon: Users, label: "Skill Development", desc: "Vocational training and livelihood programs for self-reliance.", color: "text-amber-400", iconBg: "bg-amber-500/10 border-amber-500/20" },
-            ].map((item, i) => (
-              <div key={i} className="group p-7 rounded-3xl bg-card border border-border shadow-sm hover:border-primary/30 hover:shadow-md hover:-translate-y-1 transition-all duration-300 space-y-4">
-                <div className={`w-14 h-14 rounded-2xl ${item.iconBg} border flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                  <item.icon className={`w-7 h-7 ${item.color}`} />
+        </div>
+      </section>
+
+      {/* ── APPROACH ─────────────────────────────────────────── */}
+      <section className="border-b border-rule">
+        <div className="container-page py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-4 lg:pr-10">
+              <SectionHeading index="03" label="How change happens" />
+              <h2 className="display-md mt-6">
+                Four movements, repeated for as long as it takes.
+              </h2>
+            </div>
+
+            <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:col-span-8 lg:pl-4">
+              {MOVEMENTS.map((movement) => (
+                <div
+                  key={movement.number}
+                  className="border-t border-rule pt-5"
+                >
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="font-display text-2xl tracking-[-0.02em]">
+                      {movement.title}
+                    </h3>
+                    <span className="text-[10px] font-semibold tabular-nums text-saffron">
+                      {movement.number}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                    {movement.body}
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold text-foreground">{item.label}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FIELD RECORD ─────────────────────────────────────── */}
+      <section className="border-b border-rule bg-paper-deep/45">
+        <div className="container-page py-16 md:py-24">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-8">
+            <div className="lg:col-span-6">
+              <Photo
+                src="/images/field/women-safety.jpg"
+                alt="Participants at a women's safety stakeholders' meeting in Vasai, January 2023"
+                caption="Stakeholders’ meeting on women’s safety, Vasai, 31 January 2023."
+                index="Fig. 05"
+                aspect="aspect-[4/3]"
+                sizes="(min-width: 1024px) 48vw, 100vw"
+              />
+            </div>
+
+            <div className="lg:col-span-5 lg:col-start-8">
+              <SectionHeading index="04" label="From the field" />
+              <h2 className="display-md mt-6">
+                January 2023, Nallasopara.
+              </h2>
+              <p className="lede mt-4">
+                A month from the Community Development Program report: classes
+                under a tarpaulin, kites on the ground, a meeting about safety,
+                and ration for families who needed it.
+              </p>
+
+              <ul className="mt-7 border-t border-rule">
+                {[
+                  "Balwadi sessions at Dumping Ground and Ekta Nagar",
+                  "Life-skills sessions with adolescent girls",
+                  "Women’s safety stakeholders’ meeting, Vasai",
+                  "Republic Day, Makar Sankranti and the Gujarat mission",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="border-b border-rule py-3 text-sm text-ink-soft"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <ArrowLink href="/impact#field-record">
+                  Read the field record
+                </ArrowLink>
+                <a
+                  href="/documents/community-report-2023.pdf"
+                  download
+                  className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                >
+                  Download the report (PDF)
+                </a>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── GET INVOLVED ─────────────────────────────────────── */}
+      <section>
+        <div className="container-page py-16 md:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-6 border-b border-rule pb-6">
+            <div>
+              <SectionHeading index="05" label="Take part" />
+              <h2 className="display-md mt-5">
+                There is a place for you here.
+              </h2>
+            </div>
+            <ArrowLink href="/get-involved">All ways to help</ArrowLink>
+          </div>
+
+          <div className="grid md:grid-cols-3">
+            {[
+              {
+                number: "01",
+                title: "Volunteer",
+                body: "Teach, tutor, help at a balwadi, or bring a professional skill to the office.",
+                href: "/get-involved/volunteer",
+                cta: "Apply to volunteer",
+              },
+              {
+                number: "02",
+                title: "Partner",
+                body: "Support a programme through CSR, sponsor a balwadi, or organise employee volunteering.",
+                href: "/get-involved/partner",
+                cta: "Start a partnership",
+              },
+              {
+                number: "03",
+                title: "Give",
+                body: "Fund the ordinary costs: ration, medicine, school materials and training.",
+                href: "/donate",
+                cta: "Request giving details",
+              },
+            ].map((item, index) => (
+              <Link
+                key={item.number}
+                href={item.href}
+                className={`group border-b border-rule py-7 transition-colors hover:bg-paper-deep/50 md:border-b-0 md:px-7 md:py-8 ${
+                  index < 2 ? "md:border-r" : ""
+                } ${index === 0 ? "md:pl-0" : ""} ${
+                  index === 2 ? "md:pr-0" : ""
+                }`}
+              >
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="text-[10px] font-semibold tabular-nums text-saffron">
+                    {item.number}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-ink-soft transition-transform group-hover:translate-x-1 group-hover:text-saffron"
+                  >
+                    →
+                  </span>
+                </div>
+                <h3 className="mt-4 font-display text-2xl tracking-[-0.02em] group-hover:text-saffron">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                  {item.body}
+                </p>
+                <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.15em] text-ink-soft">
+                  {item.cta}
+                </p>
+              </Link>
             ))}
           </div>
         </div>
       </section>
-
-      {/* NEWSLETTER */}
-      <section className="py-24 px-4 bg-background border-t border-border">
-        <div className="max-w-2xl mx-auto text-center space-y-8">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/15 text-secondary border border-secondary/30 text-sm font-semibold uppercase tracking-wider">
-            <Mail className="w-4 h-4" />
-            Stay Connected
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold">Join Our Community</h2>
-          <p className="text-muted-foreground text-lg">
-            Get updates on our work, impact stories, and ways you can help transform lives.
-          </p>
-          <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="flex-1 px-5 py-4 rounded-full bg-muted border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary/60 transition-colors"
-            />
-            <button
-              type="submit"
-              className="px-8 py-4 bg-primary text-white font-bold rounded-full hover:scale-105 transition-transform shrink-0"
-            >
-              Subscribe
-            </button>
-          </form>
-          <p className="text-zinc-600 text-sm">No spam, ever. Unsubscribe anytime.</p>
-        </div>
-      </section>
-
-    </div>
+    </>
   );
 }

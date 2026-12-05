@@ -1,119 +1,181 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import { Hand, Briefcase, HandshakeIcon, Send } from "lucide-react";
-import Image from "next/image";
+import { ArrowLink } from "@/components/arrow-link";
+import { PageHero } from "@/components/page-hero";
+import { SectionHeading } from "@/components/section-heading";
+
+export const metadata: Metadata = {
+  title: "Get involved",
+  description:
+    "Volunteer your time, partner with Sahaara Sangati through CSR or sponsorship, or give towards ration, medicine, education and training.",
+};
+
+const PATHWAYS = [
+  {
+    number: "01",
+    title: "Volunteer",
+    subtitle: "Give time and skill",
+    description:
+      "Teach a subject, help at a balwadi, organise an event day, or bring a professional skill to the team. We will find a use for what you are good at.",
+    details: [
+      "Teaching and tuition",
+      "Balwadi support",
+      "Event days",
+      "Communications and design",
+    ],
+    href: "/get-involved/volunteer",
+    cta: "See volunteer roles",
+  },
+  {
+    number: "02",
+    title: "Partner",
+    subtitle: "Bring your organisation",
+    description:
+      "Support a programme through CSR, sponsor a balwadi or a month of ration, or organise employee volunteering with a clear scope.",
+    details: [
+      "CSR programme support",
+      "Sponsor a balwadi",
+      "Monthly ration",
+      "Employee volunteering",
+    ],
+    href: "/get-involved/partner",
+    cta: "Start a partnership",
+  },
+  {
+    number: "03",
+    title: "Give",
+    subtitle: "Fund the ordinary costs",
+    description:
+      "Ration, medicine, school materials and training are not glamorous. They are what keeps a family steady long enough to become independent.",
+    details: [
+      "Monthly ration",
+      "Medical support",
+      "School materials",
+      "Training and stipends",
+    ],
+    href: "/donate",
+    cta: "Request giving details",
+  },
+];
 
 export default function GetInvolvedPage() {
   return (
-    <div className="flex flex-col w-full min-h-screen bg-background">
-      <section className="pt-32 pb-16 px-4 bg-zinc-950 relative overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 z-0">
-          <Image 
-            src="/get-involved-bg.jpg" 
-            alt="Volunteers" 
-            fill 
-            className="object-cover opacity-20"
-            onError={(e) => {
-              e.currentTarget.src = "https://images.unsplash.com/photo-1593113563332-e147ce3edca5?auto=format&fit=crop&q=80&w=2000";
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-zinc-950" />
-        </div>
-        <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
-          <h1 className="text-4xl md:text-6xl font-black text-white">Get Involved</h1>
-          <p className="text-xl text-zinc-400 font-light">
-            Become a part of our mission. Your time, skills, and resources can make a lasting difference.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageHero
+        index="04"
+        label="Get involved"
+        title="There is a place for you here."
+        intro="Time, skills, resources, or a relationship with an institution — each one has a use. Choose the route that fits, and we will take it from there."
+      />
 
-      <section className="py-24 px-4">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
-          
-          {/* Volunteer Application Form */}
-          <div className="space-y-8 p-8 md:p-12 rounded-3xl bg-white/5 border border-white/10 relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-8 opacity-10">
-              <Hand className="w-32 h-32 text-white" />
-            </div>
-            
-            <div className="relative z-10">
-              <h2 className="text-3xl font-bold mb-2">Volunteer With Us</h2>
-              <p className="text-zinc-400 mb-8">Join our active community of volunteers.</p>
-              
-              <form className="space-y-6">
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-zinc-300">First Name</label>
-                    <input type="text" className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors" placeholder="John" />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-zinc-300">Last Name</label>
-                    <input type="text" className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors" placeholder="Doe" />
-                  </div>
-                </div>
-                
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-zinc-300">Email Address</label>
-                  <input type="email" className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors" placeholder="john@example.com" />
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-zinc-300">Phone Number</label>
-                  <input type="tel" className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors" placeholder="+91 XXXXX XXXXX" />
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-zinc-300">Area of Interest</label>
-                  <select className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors appearance-none">
-                    <option>Education & Teaching</option>
-                    <option>Healthcare & Medical Camp</option>
-                    <option>Event Management</option>
-                    <option>Fundraising</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-
-                <button type="button" className="w-full inline-flex justify-center items-center gap-2 bg-primary text-primary-foreground font-bold rounded-xl px-4 py-4 hover:bg-primary/90 transition-colors mt-4">
-                  Submit Application <Send className="w-5 h-5" />
-                </button>
-              </form>
-            </div>
-          </div>
-
-          {/* Other Ways to Help */}
-          <div className="space-y-12">
-            <div>
-              <h2 className="text-3xl font-bold mb-6">Other Ways to Help</h2>
-              <div className="space-y-6">
-                <div className="flex gap-6 p-6 rounded-2xl bg-zinc-900 border border-white/10 hover:border-secondary/50 transition-colors">
-                  <Briefcase className="w-10 h-10 text-secondary shrink-0" />
-                  <div>
-                    <h3 className="text-xl font-bold text-white mb-2">Corporate Partnerships</h3>
-                    <p className="text-zinc-400">Partner with us for your CSR initiatives. We offer tailored programs that align with your corporate values and make a significant social impact.</p>
-                  </div>
-                </div>
-                
-                <div className="flex gap-6 p-6 rounded-2xl bg-zinc-900 border border-white/10 hover:border-primary/50 transition-colors">
-                  <HandshakeIcon className="w-10 h-10 text-primary shrink-0" />
-                  <div>
-                    <h3 className="text-xl font-bold text-white mb-2">Sponsorship Opportunities</h3>
-                    <p className="text-zinc-400">Sponsor a child's education, an adult's vocational training, or a family's monthly ration. Direct sponsorships create one-to-one impact.</p>
-                  </div>
-                </div>
+      <section className="border-b border-rule">
+        <div className="container-page">
+          {PATHWAYS.map((pathway, index) => (
+            <article
+              key={pathway.number}
+              className={`grid gap-6 border-rule py-9 md:py-11 lg:grid-cols-12 lg:gap-8 ${
+                index > 0 ? "border-t" : ""
+              }`}
+            >
+              <div className="lg:col-span-1">
+                <span className="text-[11px] font-semibold tabular-nums text-saffron">
+                  {pathway.number}
+                </span>
               </div>
-            </div>
 
-            <div className="p-8 rounded-3xl bg-gradient-to-br from-primary/20 to-zinc-950 border border-primary/20 text-center space-y-6">
-              <h3 className="text-2xl font-bold text-white">Make a Donation</h3>
-              <p className="text-zinc-300">Monetary contributions are crucial to sustaining our programs. Every rupee helps.</p>
-              <a href="/donate" className="inline-block px-8 py-3 bg-white text-black font-bold rounded-full hover:scale-105 transition-transform">
-                View Donation Options
-              </a>
-            </div>
-          </div>
-          
+              <div className="lg:col-span-5">
+                <p className="eyebrow text-ink-soft">{pathway.subtitle}</p>
+                <h2 className="mt-3 font-display text-4xl tracking-[-0.03em] sm:text-5xl">
+                  {pathway.title}
+                </h2>
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-soft">
+                  {pathway.description}
+                </p>
+              </div>
+
+              <div className="lg:col-span-4 lg:pt-1">
+                <ul className="border-t border-rule">
+                  {pathway.details.map((detail) => (
+                    <li
+                      key={detail}
+                      className="border-b border-rule py-2.5 text-sm text-ink-soft"
+                    >
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex items-start justify-start lg:col-span-2 lg:justify-end lg:pt-1">
+                <Link href={pathway.href} className="btn btn-outline">
+                  {pathway.cta}
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
-    </div>
+
+      <section className="border-b border-rule bg-paper-deep/40">
+        <div className="container-page py-16 md:py-20">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-4">
+              <SectionHeading index="—" label="Before you begin" />
+              <h2 className="display-md mt-6">
+                We work with people, not case studies.
+              </h2>
+            </div>
+
+            <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+              {[
+                {
+                  title: "Privacy is part of the work",
+                  body: "Our programmes include families living with HIV and children. Volunteers are asked not to photograph beneficiaries or share names without consent.",
+                },
+                {
+                  title: "Reliability matters more than scale",
+                  body: "A weekly tuition hour kept for a year is worth more than a one-off event. Tell us what you can sustain.",
+                },
+                {
+                  title: "Local knowledge is welcome",
+                  body: "If you live in Naigaon, Vasai, Nallasopara, Chandansar or Virar, you already know something useful about the place.",
+                },
+                {
+                  title: "There is no fee to help",
+                  body: "Volunteering is free. If a request ever feels wrong, write to us directly and tell us.",
+                },
+              ].map((item, index) => (
+                <div key={item.title} className="border-t border-rule pt-4">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="font-display text-xl tracking-[-0.02em]">
+                      {item.title}
+                    </h3>
+                    <span className="text-[10px] font-semibold tabular-nums text-saffron">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="container-page py-16 md:py-20">
+          <div className="flex flex-col items-start justify-between gap-6 border-t border-rule pt-8 sm:flex-row sm:items-end">
+            <div>
+              <p className="eyebrow text-ink-soft">Not sure where you fit?</p>
+              <h2 className="display-md mt-3">Write to us anyway.</h2>
+            </div>
+            <ArrowLink href="/contact">Contact the team</ArrowLink>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
