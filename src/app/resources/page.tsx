@@ -4,12 +4,13 @@ import Link from "next/link";
 import { ArrowLink } from "@/components/arrow-link";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
+import { CHANDANSAR } from "@/data/chandansar";
 import { ORG } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Resources",
   description:
-    "Download the January 2023 field report, check Sahaara Sangati's registration and 80G facts, or request a document from the team.",
+    "Download the January 2023 Nallasopara field report and the Chandansar 2022–23 year report, check Sahaara Sangati's registration and 80G facts, or request a document from the team.",
 };
 
 const REPORT_CONTENTS = [
@@ -19,6 +20,15 @@ const REPORT_CONTENTS = [
   "Women’s safety stakeholders’ meeting, Vasai",
   "Grocery support, including Rise Against Hunger India",
   "Gujarat mission, 5–8 January 2023",
+];
+
+const CHANDANSAR_CONTENTS = [
+  "Preschool and study class, with 25 and 50 children",
+  "Ayushman and eShram camp, 91 and 32 people",
+  "Independence Day, Diwali and Republic Day",
+  "Parents’ meetings and one-to-one counselling",
+  "World AIDS Day rally and street play",
+  "Jivdani Pada survey and khichadi distribution",
 ];
 
 const GOVERNANCE = [
@@ -58,78 +68,114 @@ export default function ResourcesPage() {
         index="09"
         label="Resources"
         title="The paper trail."
-        intro="The field report, the registration facts, and how to ask for anything else. We would rather send you the document than describe it from memory."
+        intro="Two source reports, the registration facts, and how to ask for anything else. We would rather send you the document than describe it from memory."
       />
 
-      <section className="border-b border-rule bg-paper-deep/40">
+      <section className="border-b-2 border-ink bg-paper-deep/40">
         <div className="container-page py-14 md:py-20">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-4">
-              <SectionHeading index="01" label="Source document" />
-              <p className="mt-6 font-display text-5xl leading-none tracking-[-0.04em] text-saffron sm:text-6xl">
-                January
-                <br />
-                2023
-              </p>
-              <h2 className="display-md mt-5">
-                Community Development Program, Nallasopara.
-              </h2>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">
-                The organisation&rsquo;s public report for the month: a balwadi,
-                a kite, a meeting, a bag of ration. The photographs on this site
-                come from it.
-              </p>
-            </div>
+          <SectionHeading index="01" label="Source documents" />
 
-            <div className="lg:col-span-7 lg:col-start-6">
-              <div className="border border-rule bg-cream p-6 sm:p-8">
-                <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-5">
-                  <p className="font-display text-4xl tracking-[-0.03em]">
-                    PDF
-                  </p>
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-ink-soft">
-                    12 pages · 2.5 MB · English
-                  </p>
-                </div>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <article className="flex flex-col border-2 border-ink bg-cream shadow-[6px_6px_0_var(--color-ink)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink bg-flame px-5 py-3">
+                <p className="font-display text-2xl tracking-[-0.03em]">
+                  January 2023
+                </p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em]">
+                  12 pages · 2.5 MB
+                </p>
+              </div>
 
-                <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h2 className="font-display text-2xl leading-tight tracking-[-0.025em] sm:text-3xl">
+                  Community Development Program, Nallasopara.
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                  The organisation’s public report for the month: a balwadi, a
+                  kite, a meeting, a bag of ration. Several photographs on this
+                  site come from it.
+                </p>
+
+                <ul className="mt-5 grid flex-1 gap-x-6 gap-y-2 border-t border-rule pt-4 sm:grid-cols-2">
                   {REPORT_CONTENTS.map((item) => (
                     <li
                       key={item}
-                      className="border-t border-rule pt-3 text-sm leading-relaxed text-ink-soft"
+                      className="text-xs leading-relaxed text-ink-soft"
                     >
                       {item}
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-7 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-wrap gap-3">
                   <a
                     href="/documents/community-report-2023.pdf"
                     download
                     className="btn btn-solid"
                   >
-                    Download the report
+                    Download
                   </a>
                   <Link href="/impact#field-record" className="btn btn-outline">
-                    Read the web record
+                    Read the record
                   </Link>
                 </div>
               </div>
+            </article>
 
-              <p className="mt-4 max-w-2xl text-xs leading-relaxed text-ink-soft">
-                The PDF is the source document. The{" "}
-                <Link
-                  href="/impact#field-record"
-                  className="text-saffron underline decoration-saffron/35 underline-offset-4"
-                >
-                  Impact page
-                </Link>{" "}
-                carries the same record in text, with the photographs and
-                captions.
-              </p>
-            </div>
+            <article className="flex flex-col border-2 border-ink bg-cream shadow-[6px_6px_0_var(--color-ink)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink bg-grass px-5 py-3">
+                <p className="font-display text-2xl tracking-[-0.03em]">
+                  {CHANDANSAR.year}
+                </p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em]">
+                  15 pages · 3.7 MB
+                </p>
+              </div>
+
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h2 className="font-display text-2xl leading-tight tracking-[-0.025em] sm:text-3xl">
+                  Chandansar yearly report.
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                  A full year at the second centre: the preschool and study
+                  class, the Ayushman and eShram camp, celebrations, parents’
+                  meetings, a World AIDS Day rally, and the survey of Jivdani
+                  Pada.
+                </p>
+
+                <ul className="mt-5 grid flex-1 gap-x-6 gap-y-2 border-t border-rule pt-4 sm:grid-cols-2">
+                  {CHANDANSAR_CONTENTS.map((item) => (
+                    <li
+                      key={item}
+                      className="text-xs leading-relaxed text-ink-soft"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href="/documents/chandansar-report-2022-23.pdf"
+                    download
+                    className="btn btn-solid"
+                  >
+                    Download
+                  </a>
+                  <Link href="/impact#chandansar" className="btn btn-outline">
+                    Read the record
+                  </Link>
+                </div>
+              </div>
+            </article>
           </div>
+
+          <p className="mt-6 max-w-3xl text-xs leading-relaxed text-ink-soft">
+            Both PDFs are the source documents. The Impact page carries the same
+            records in text, with photographs and captions. The Chandansar web
+            edition leaves out the report’s final contact and bank-details page,
+            and its figures describe 2022–23 only.
+          </p>
         </div>
       </section>
 

@@ -2,7 +2,7 @@
 
 A complete redesign of the Sahaara Sangati website — a secular, non-governmental organisation working alongside families in the Vasai–Virar region since 2002.
 
-The design is built as a **field journal**: warm paper, ink green, saffron and leaf, with editorial typography, numbered sections, hairline rules and the organisation's own photographs. No stock imagery, no invented statistics, no placeholder payment details.
+The design is built as a **field journal** using the official logo palette — cream paper, near-black ink, vivid orange, leaf green and a blue-violet accent — with editorial typography, numbered sections, hairline rules, flat colour panels, outlined offset-shadow buttons and the organisation's own photographs. No stock imagery, no invented statistics, no placeholder payment details.
 
 ## Run it locally (Windows)
 
@@ -37,7 +37,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `/programs/gaurav` | Sahaara Gaurav: HIV counselling, medical support and privacy-first care |
 | `/programs/jagruti` | Sahaara Jagruti: health, rights and community awareness |
 | `/programs/kushal` | Sahaara Kushal: training, literacy and livelihood support |
-| `/impact` | Verified numbers, a transparency note and the January 2023 field record |
+| `/impact` | Verified numbers, a transparency note, the January 2023 Nallasopara record and the Chandansar 2022–23 year record |
 | `/get-involved` | Hub for volunteering, partnership and giving |
 | `/get-involved/volunteer` | Dedicated volunteer page with its own application form |
 | `/get-involved/partner` | Dedicated CSR and sponsorship page with its own enquiry form |
@@ -46,7 +46,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `/contact` | Contact details and a dedicated message form |
 | `/board` | The ten board members, governance facts and the field report |
 | `/faq` | Practical answers about volunteering, giving, privacy and the website |
-| `/resources` | The January 2023 report download, governance facts and document requests |
+| `/resources` | Both report downloads, governance facts and document requests |
 | `/accessibility` | What is in place, known limitations and how to report a barrier |
 | `/privacy` | Plain-language privacy policy |
 | `/site-index` | Every page in one place, grouped by purpose |
@@ -68,7 +68,9 @@ This is deliberate: the site has no backend, no database and no third-party form
 ## Content and imagery
 
 - All figures come from the organisation's own account: founded 2002, 150+ people reached directly or indirectly, 50 registered for counselling and care, 5 service areas, 10 board members, trust registered 2011, 80G since 2016, Reg. No. E-7295.
-- The field photographs are taken from the organisation's public **Community Development Program, Nallasopara — January 2023** report, which is included at `public/documents/community-report-2023.pdf`.
+- The field photographs are taken from the organisation's public **Community Development Program, Nallasopara — January 2023** report and the **Chandansar yearly report, 2022–23**. Both PDFs are included under `public/documents/`.
+- The official logo is redrawn from the supplied `Photo.pdf`: the web mark is `public/images/logo-mark.png` and the full lockup is `public/images/logo-full.png`.
+- The Chandansar material is presented as a **2022–23** centre report, not as current organisation-wide statistics. It covers 25 preschool children, 50 study-class children, 91 Ayushman cards, 32 eShram cards, 6 adolescent girls at Dahisar, 50 students at Independence Day, 50 students at Diwali, 75 children at Republic Day, parents' meetings of 23 then 30, and khichadi packets for 40 families in Jivdani Pada. The web edition of the report is 15 pages and omits the final contact and bank-details page.
 - The HIV care programme deliberately has no photograph, to protect the privacy of families.
 - The Hindi tagline is kept exactly as written: **साथ संवरना, सपने साकार करना**.
 - No phone number, bank account, UPI ID or QR code is shown because those details were not verified. The donate page requests them by email instead.
@@ -76,6 +78,7 @@ This is deliberate: the site has no backend, no database and no third-party form
 ### Editing content
 
 - Organisation details, programmes, service areas and field-record items: `src/data/site.ts`
+- Chandansar 2022–23 facts, story and image metadata: `src/data/chandansar.ts`
 - Long-form programme page copy: `src/data/programContent.ts`
 - Board names and portraits: `src/data/boardMembers.ts`
 - Page copy: the relevant `src/app/**/page.tsx` file
@@ -129,7 +132,7 @@ src/
   lib/
     forms.ts           mailto builder shared by the forms
 public/
-  documents/           January 2023 field report
+  documents/           January 2023 and Chandansar 2022–23 field reports
   images/              archive and field photographs, board portraits
 ```
 

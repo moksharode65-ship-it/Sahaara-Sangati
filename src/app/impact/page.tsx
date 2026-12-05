@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PageHero } from "@/components/page-hero";
 import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
+import { CHANDANSAR } from "@/data/chandansar";
 import { FIELD_RECORD } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Impact",
   description:
-    "The verified record of Sahaara Sangati's work: 20+ years, 150+ people reached, 50 registered for counselling and care, and the January 2023 field report from Nallasopara.",
+    "The verified record of Sahaara Sangati's work: 20+ years, 150+ people reached, 50 registered for counselling and care, the January 2023 Nallasopara field report, and the Chandansar 2022–23 year report.",
 };
 
 const NUMBERS = [
@@ -129,15 +130,17 @@ export default function ImpactPage() {
             <div className="lg:col-span-7 lg:col-start-6">
               <div className="space-y-5 text-sm leading-relaxed text-paper/65">
                 <p>
-                  We count years of work, people reached, people registered for
-                  care, service areas, board members and governance milestones.
-                  Each has a definition we can explain.
+                  The organisation-wide figures at the top of this page use
+                  definitions we can explain: years of work, people reached,
+                  people registered for care, service areas, board members and
+                  governance milestones.
                 </p>
                 <p>
-                  We do not publish counts for awareness sessions, one-off
-                  events, or “lives touched”. Not because those moments do not
-                  matter, but because we cannot defend the arithmetic. A precise
-                  small number is more useful than an impressive vague one.
+                  The Chandansar year report below is different. It records one
+                  centre, one year, including event participation — so we
+                  publish it as a separate 2022–23 record and do not add it to
+                  the organisation-wide totals. A precise small number is more
+                  useful than an impressive vague one.
                 </p>
               </div>
               <div className="mt-8 border-t border-paper/15 pt-5">
@@ -270,6 +273,134 @@ export default function ImpactPage() {
               </a>
               <Link href="/resources" className="btn btn-outline">
                 Governance and documents
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="chandansar"
+        className="on-color scroll-mt-32 border-b-2 border-ink bg-grass text-ink"
+      >
+        <div className="container-page py-16 md:py-24">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="eyebrow">Programme report</p>
+            <span className="tag">2022–23</span>
+            <span className="tag">Chandansar</span>
+          </div>
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <h2 className="display-lg lg:col-span-7">
+              A full year at the second centre.
+            </h2>
+            <p className="text-[15px] leading-relaxed text-ink lg:col-span-5">
+              {CHANDANSAR.standfirst}
+            </p>
+          </div>
+
+          <dl className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {CHANDANSAR.facts.map((fact) => (
+              <div
+                key={fact.label}
+                className="border-2 border-ink bg-paper p-4 shadow-[4px_4px_0_var(--color-ink)] sm:p-5"
+              >
+                <dt className="sr-only">{fact.label}</dt>
+                <dd className="font-display text-3xl leading-none tracking-[-0.04em] sm:text-5xl">
+                  {fact.value}
+                </dd>
+                <dd className="mt-2 text-[10px] font-bold uppercase leading-snug tracking-[0.12em]">
+                  {fact.label}
+                </dd>
+                <dd className="mt-1 text-[11px] leading-snug text-ink-soft">
+                  {fact.note}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <p className="mt-5 max-w-3xl text-xs leading-relaxed text-ink">
+            Every figure above describes the 2022–23 year at Chandansar, as
+            recorded by the centre. These are not current counts and are not
+            added to the organisation-wide figures at the top of this page.
+          </p>
+
+          <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7">
+              <Photo
+                src={CHANDANSAR.images.study.src}
+                alt={CHANDANSAR.images.study.alt}
+                caption={CHANDANSAR.images.study.caption}
+                index="Fig. 07"
+                aspect="aspect-[3/2]"
+                sizes="(min-width: 1024px) 55vw, 100vw"
+              />
+              <div className="mt-7 grid gap-7 sm:grid-cols-2">
+                <Photo
+                  src={CHANDANSAR.images.health.src}
+                  alt={CHANDANSAR.images.health.alt}
+                  caption={CHANDANSAR.images.health.caption}
+                  index="Fig. 08"
+                  aspect="aspect-[4/3]"
+                  sizes="(min-width: 640px) 27vw, 100vw"
+                />
+                <Photo
+                  src={CHANDANSAR.images.independence.src}
+                  alt={CHANDANSAR.images.independence.alt}
+                  caption={CHANDANSAR.images.independence.caption}
+                  index="Fig. 09"
+                  aspect="aspect-[4/3]"
+                  sizes="(min-width: 640px) 27vw, 100vw"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <h3 className="font-display text-3xl tracking-[-0.03em]">
+                What the year contained.
+              </h3>
+              <ol className="mt-6 border-t-2 border-ink">
+                {CHANDANSAR.story.map((item, index) => (
+                  <li
+                    key={item.title}
+                    className="border-b border-ink/30 py-4"
+                  >
+                    <div className="flex items-baseline gap-3">
+                      <span className="text-[10px] font-bold tabular-nums text-ink">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h4 className="font-display text-xl tracking-[-0.02em]">
+                        {item.title}
+                      </h4>
+                    </div>
+                    <p className="mt-2 pl-7 text-[13px] leading-relaxed text-ink">
+                      {item.body}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          <div className="mt-12 flex flex-col items-start justify-between gap-5 border-t-2 border-ink pt-6 sm:flex-row sm:items-end">
+            <p className="max-w-xl text-xs leading-relaxed text-ink">
+              Source:{" "}
+              <cite className="not-italic">
+                Sahaara Sangati — Chandansar yearly report, 2022–2023
+              </cite>
+              . The web edition excludes the report’s final contact and bank
+              details page.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="/documents/chandansar-report-2022-23.pdf"
+                download
+                className="btn btn-dark"
+              >
+                Download the report
+              </a>
+              <Link href="/resources" className="btn btn-outline">
+                Documents
               </Link>
             </div>
           </div>

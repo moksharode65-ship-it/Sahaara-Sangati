@@ -1,8 +1,9 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 import { ArrowLink } from "@/components/arrow-link";
 import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
+import { CHANDANSAR } from "@/data/chandansar";
 import { ORG, PROGRAMS } from "@/data/site";
 
 const LEDGER = [
@@ -85,7 +86,7 @@ export default function HomePage() {
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Link href="/donate" className="btn btn-solid">
-                  Support the work <span aria-hidden="true">→</span>
+                  Support the work
                 </Link>
                 <Link href="/about" className="btn btn-outline">
                   Read our story
@@ -174,7 +175,7 @@ export default function HomePage() {
             <div className="lg:col-span-3">
               <SectionHeading index="01" label="Who we are" />
               <div className="mt-10 hidden lg:block">
-                <p className="font-display text-7xl leading-none tracking-[-0.05em] text-saffron/25">
+                <p className="font-display text-7xl leading-none tracking-[-0.05em] text-saffron/75">
                   2002
                 </p>
                 <p className="mt-3 max-w-[10rem] text-[10px] uppercase leading-relaxed tracking-[0.14em] text-ink-soft">
@@ -415,6 +416,91 @@ export default function HomePage() {
                 >
                   Download the report (PDF)
                 </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CHANDANSAR 2022–23 ───────────────────────────────── */}
+      <section id="chandansar" className="on-color scroll-mt-32 bg-flame text-ink">
+        <div className="container-page py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="eyebrow">Second centre</p>
+                <span className="tag">2022–23</span>
+              </div>
+              <h2 className="display-lg mt-5">
+                A year at Chandansar.
+              </h2>
+              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink/90">
+                Twenty-five preschool children and fifty study-class children.
+                A health camp that helped ninety-one people apply for Ayushman
+                cards and thirty-two for eShram cards. One year, recorded in the
+                centre’s own report.
+              </p>
+              <p className="mt-4 max-w-md text-[13px] leading-relaxed text-ink/90">
+                These are 2022–23 figures, not current counts. The report is
+                published here without its final contact and bank-details page.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/impact#chandansar" className="btn btn-dark">
+                  Read the year record
+                </Link>
+                <a
+                  href="/documents/chandansar-report-2022-23.pdf"
+                  download
+                  className="btn btn-outline"
+                >
+                  Download the report
+                </a>
+              </div>
+              <p className="mt-4 text-[10px] uppercase tracking-[0.14em] text-ink/90">
+                PDF · 15 pages · 3.7 MB · English
+              </p>
+            </div>
+
+            <div className="lg:col-span-8">
+              <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {CHANDANSAR.facts.slice(0, 4).map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="border-2 border-ink bg-paper p-4 shadow-[4px_4px_0_var(--color-ink)]"
+                  >
+                    <dt className="sr-only">{fact.label}</dt>
+                    <dd className="font-display text-4xl leading-none tracking-[-0.04em]">
+                      {fact.value}
+                    </dd>
+                    <dd className="mt-2 text-[10px] font-bold uppercase leading-snug tracking-[0.12em]">
+                      {fact.label}
+                    </dd>
+                    <dd className="mt-1 text-[11px] leading-snug text-ink-soft">
+                      {fact.note}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-8 grid grid-cols-12 gap-5 sm:gap-7">
+                <Photo
+                  className="col-span-12 sm:col-span-7"
+                  src={CHANDANSAR.images.preschool.src}
+                  alt={CHANDANSAR.images.preschool.alt}
+                  caption={CHANDANSAR.images.preschool.caption}
+                  index="Fig. 06"
+                  aspect="aspect-[3/2]"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                />
+                <Photo
+                  className="col-span-12 sm:col-span-5"
+                  src={CHANDANSAR.images.republic.src}
+                  alt={CHANDANSAR.images.republic.alt}
+                  caption={CHANDANSAR.images.republic.caption}
+                  index="Fig. 07"
+                  aspect="aspect-[4/3]"
+                  sizes="(min-width: 1024px) 26vw, 100vw"
+                />
               </div>
             </div>
           </div>

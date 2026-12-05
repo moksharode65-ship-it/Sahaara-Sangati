@@ -8,33 +8,45 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-forest text-paper">
+      <div className="h-1.5 bg-flame" aria-hidden="true" />
       <div className="container-page">
-        <div className="stitch-cross pt-10" aria-hidden="true" />
-
         <div className="grid gap-12 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20">
           <div className="lg:col-span-5">
             <div className="flex items-start gap-4">
               <Image
                 src="/images/logo-mark.png"
                 alt=""
-                width={54}
-                height={54}
-                className="h-14 w-14 border border-paper/20 object-cover"
+                width={640}
+                height={665}
+                sizes="64px"
+                className="h-16 w-auto border-2 border-paper/25 bg-cream object-contain"
               />
               <div>
                 <p className="font-display text-3xl tracking-[-0.03em] sm:text-4xl">
-                  Sahaara Sangati
+                  Sahaara{" "}
+                  <span className="text-saffron-light">Sangati</span>
                 </p>
-                <p className="mt-2 font-hindi text-base text-paper/70" lang="hi">
+                <p className="mt-2 font-hindi text-base text-paper/80" lang="hi">
                   {ORG.tagline}
                 </p>
               </div>
             </div>
-            <p className="mt-7 max-w-sm text-sm leading-relaxed text-paper/75">
+            <p className="mt-7 max-w-sm text-sm leading-relaxed text-paper/80">
               A secular, non-governmental organisation working alongside
               families in the Vasai–Virar region since 2002. We dream. We care.
               We share.
             </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/donate" className="btn btn-paper">
+                Give
+              </Link>
+              <Link
+                href="/get-support"
+                className="inline-flex min-h-12 items-center border-b-2 border-paper/40 px-1 text-[10px] font-bold uppercase tracking-[0.16em] text-paper transition-colors hover:border-saffron-light hover:text-saffron-light"
+              >
+                Get support
+              </Link>
+            </div>
             <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
               {ORG.socials.map((social) => (
                 <a

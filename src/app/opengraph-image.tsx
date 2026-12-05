@@ -15,50 +15,71 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#15241c",
-          color: "#f5efe2",
-          padding: "70px 78px",
+          backgroundColor: "#f9f1e4",
+          color: "#14100a",
+          padding: "78px 80px 64px",
+          borderTop: "20px solid #ed780d",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
           <div
             style={{
-              width: "16px",
-              height: "16px",
-              backgroundColor: "#a04c0c",
+              width: "18px",
+              height: "18px",
+              backgroundColor: "#ed780d",
+              border: "2px solid #14100a",
             }}
           />
           <div
             style={{
+              display: "flex",
+              gap: "10px",
               fontSize: "24px",
               letterSpacing: "0.18em",
               textTransform: "uppercase",
-              color: "#e2a465",
+              color: "#14100a",
             }}
           >
-            Sahaara Sangati
+            <span>Sahaara</span>
+            <span style={{ color: "#456800" }}>Sangati</span>
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              fontSize: "84px",
+              fontSize: "86px",
               lineHeight: 1.02,
               letterSpacing: "-0.04em",
-              maxWidth: "940px",
+              maxWidth: "960px",
             }}
           >
             Restoring hope, one family at a time.
           </div>
           <div
             style={{
-              marginTop: "26px",
+              marginTop: "28px",
+              display: "flex",
+              alignItems: "center",
+              gap: "16px",
               fontSize: "28px",
-              color: "#d2c3a7",
+              color: "#5f4e3b",
             }}
           >
-            Vasai–Virar, Maharashtra · since 2002
+            <span
+              style={{
+                display: "flex",
+                backgroundColor: "#649406",
+                color: "#14100a",
+                padding: "6px 14px",
+                fontSize: "22px",
+                fontWeight: 700,
+                letterSpacing: "0.04em",
+              }}
+            >
+              Since 2002
+            </span>
+            <span>Vasai–Virar, Maharashtra</span>
           </div>
         </div>
 
@@ -66,10 +87,10 @@ export default function OpengraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid #4b584e",
+            borderTop: "2px solid #14100a",
             paddingTop: "22px",
             fontSize: "20px",
-            color: "#d2c3a7",
+            color: "#5f4e3b",
           }}
         >
           <span>Registered trust · 80G certified since 2016</span>

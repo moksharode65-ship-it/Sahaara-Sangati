@@ -75,11 +75,7 @@ export function DonationForm() {
                 type="button"
                 onClick={() => setAmount(value)}
                 aria-pressed={amount === value}
-                className={`border px-3 py-1.5 text-[11px] font-semibold tabular-nums transition-colors ${
-                  amount === value
-                    ? "border-saffron bg-saffron text-cream"
-                    : "border-rule bg-cream text-ink-soft hover:border-saffron hover:text-saffron"
-                }`}
+                className="quick-amount"
               >
                 ₹{Number(value).toLocaleString("en-IN")}
               </button>

@@ -67,7 +67,9 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="bg-forest text-paper/75">
+      <div className="h-1 bg-flame" aria-hidden="true" />
+
+      <div className="bg-forest text-paper/80">
         <div className="container-page flex h-8 items-center justify-between gap-4 text-[9px] uppercase tracking-[0.16em]">
           <p className="truncate">Naigaon · Vasai · Nallasopara · Chandansar · Virar</p>
           <p className="hidden shrink-0 sm:block">
@@ -76,7 +78,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="border-b border-rule bg-paper">
+      <div className="border-b-2 border-ink bg-paper">
         <div className="container-page flex h-[72px] items-center justify-between gap-6">
           <Link
             href="/"
@@ -87,13 +89,15 @@ export function SiteHeader() {
             <Image
               src="/images/logo-mark.png"
               alt=""
-              width={44}
-              height={44}
-              className="h-10 w-10 shrink-0 border border-rule/80 object-cover mix-blend-multiply sm:h-11 sm:w-11"
+              width={640}
+              height={665}
+              sizes="(min-width: 640px) 48px, 44px"
+              priority
+              className="h-11 w-auto shrink-0 border-2 border-ink bg-cream object-contain sm:h-12"
             />
             <span className="flex min-w-0 flex-col leading-none">
               <span className="truncate font-display text-[1.3rem] tracking-[-0.02em] sm:text-[1.4rem]">
-                Sahaara Sangati
+                Sahaara <span className="text-leaf">Sangati</span>
               </span>
               <span className="mt-1 hidden text-[8px] uppercase tracking-[0.23em] text-ink-soft sm:block">
                 We dream · we care · we share
@@ -109,9 +113,9 @@ export function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`border-b pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors hover:text-saffron ${
+                  className={`border-b-2 pb-1 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors hover:text-saffron ${
                     active
-                      ? "border-saffron text-saffron"
+                      ? "border-flame text-saffron"
                       : "border-transparent text-ink"
                   }`}
                 >
@@ -136,7 +140,7 @@ export function SiteHeader() {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="inline-flex h-10 w-10 items-center justify-center border border-rule text-ink lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center border-2 border-ink bg-cream text-ink shadow-[3px_3px_0_var(--color-flame)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_var(--color-ink)] lg:hidden"
             >
               <span className="relative block h-3 w-5" aria-hidden="true">
                 <span
@@ -159,7 +163,7 @@ export function SiteHeader() {
         <div
           id="mobile-nav"
           ref={menuRef}
-          className="fixed inset-x-0 bottom-0 top-[104px] z-40 overflow-y-auto border-t border-rule bg-paper lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[110px] z-40 overflow-y-auto border-t-2 border-ink bg-paper lg:hidden"
         >
           <nav aria-label="Mobile" className="container-page py-8">
             <p className="eyebrow text-ink-soft">Menu</p>
@@ -197,7 +201,7 @@ export function SiteHeader() {
             <Link
               href="/get-support"
               onClick={() => setOpen(false)}
-              className="mt-6 flex items-center justify-between gap-4 border border-rule bg-paper-deep/40 px-4 py-3"
+              className="mt-6 flex items-center justify-between gap-4 border-2 border-ink bg-cream px-4 py-3 shadow-[4px_4px_0_var(--color-leaf)]"
             >
               <span>
                 <span className="block text-[9px] uppercase tracking-[0.16em] text-ink-soft">
