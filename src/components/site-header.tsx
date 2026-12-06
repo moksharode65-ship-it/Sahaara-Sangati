@@ -79,7 +79,7 @@ export function SiteHeader() {
       </div>
 
       <div className="border-b-2 border-ink bg-paper">
-        <div className="container-page flex h-[72px] items-center justify-between gap-6">
+        <div className="container-page flex h-[72px] items-center justify-between gap-4 xl:gap-6">
           <Link
             href="/"
             onClick={() => setOpen(false)}
@@ -99,13 +99,16 @@ export function SiteHeader() {
               <span className="truncate font-display text-[1.3rem] tracking-[-0.02em] sm:text-[1.4rem]">
                 Sahaara <span className="text-leaf">Sangati</span>
               </span>
-              <span className="mt-1 hidden text-[8px] uppercase tracking-[0.23em] text-ink-soft sm:block">
+              <span className="mt-1 hidden text-[8px] uppercase tracking-[0.23em] text-ink-soft sm:block lg:hidden xl:block">
                 We dream · we care · we share
               </span>
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-3 lg:flex xl:gap-6"
+          >
             {NAV_LINKS.map((link) => {
               const active = isActive(pathname, link.href);
               return (
@@ -113,7 +116,7 @@ export function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`border-b-2 pb-1 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors hover:text-saffron ${
+                  className={`whitespace-nowrap border-b-2 pb-1 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors hover:text-saffron ${
                     active
                       ? "border-flame text-saffron"
                       : "border-transparent text-ink"

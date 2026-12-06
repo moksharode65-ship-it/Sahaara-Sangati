@@ -41,6 +41,7 @@ export const SITE_URL = (configuredSiteUrl || fallbackSiteUrl).replace(
 );
 
 export const NAV_LINKS = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/programs", label: "Programs" },
   { href: "/impact", label: "Impact" },
