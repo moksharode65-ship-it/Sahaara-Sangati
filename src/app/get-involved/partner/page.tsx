@@ -156,16 +156,16 @@ export default function PartnerPage() {
                 </div>
               </div>
 
-              <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-6">
+              <div className="mt-12 flex flex-wrap items-center gap-3 border-t border-rule pt-6">
                 <Link
                   href="/impact#field-record"
-                  className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                  className="btn btn-sm btn-outline"
                 >
                   Read a field report
                 </Link>
                 <a
                   href={`mailto:${ORG.email}?subject=Partnership%20enquiry%20%E2%80%94%20Sahaara%20Sangati`}
-                  className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                  className="btn btn-sm btn-outline"
                 >
                   Email the team
                 </a>

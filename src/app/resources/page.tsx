@@ -199,7 +199,7 @@ export default function ResourcesPage() {
                 <ArrowLink href="/board">Board and governance</ArrowLink>
                 <Link
                   href="/impact"
-                  className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                  className="btn btn-sm btn-outline"
                 >
                   The verified record
                 </Link>
@@ -290,30 +290,18 @@ export default function ResourcesPage() {
 
       <section>
         <div className="container-page py-12 md:py-16">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-6">
-            <p className="eyebrow text-ink-soft">Also useful</p>
-            <Link
-              href="/privacy"
-              className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
-            >
+          <div className="flex flex-wrap items-center gap-3 border-t border-rule pt-6">
+            <p className="eyebrow mr-1 text-ink-soft">Also useful</p>
+            <Link href="/privacy" className="btn btn-sm btn-outline">
               Privacy
             </Link>
-            <Link
-              href="/accessibility"
-              className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
-            >
+            <Link href="/accessibility" className="btn btn-sm btn-outline">
               Accessibility
             </Link>
-            <Link
-              href="/faq"
-              className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
-            >
+            <Link href="/faq" className="btn btn-sm btn-outline">
               Questions
             </Link>
-            <Link
-              href="/contact"
-              className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
-            >
+            <Link href="/contact" className="btn btn-sm btn-outline">
               Contact
             </Link>
           </div>

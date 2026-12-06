@@ -60,9 +60,9 @@ export default function ContactPage() {
                   href="https://www.openstreetmap.org/search?query=Vasai-Virar%2C%20Maharashtra"
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-4 inline-block text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                  className="btn btn-sm btn-outline btn-external mt-4"
                 >
-                  Vasai–Virar on OpenStreetMap ↗
+                  Vasai–Virar on OpenStreetMap
                 </a>
               </div>
 

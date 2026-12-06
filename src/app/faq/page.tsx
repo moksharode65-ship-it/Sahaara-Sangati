@@ -377,9 +377,9 @@ export default function FaqPage() {
                   </a>
                   <Link
                     href="/contact"
-                    className="mt-4 inline-block text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                    className="btn btn-sm btn-outline mt-4 w-fit"
                   >
-                    Use the contact form ↗
+                    Use the contact form
                   </Link>
                 </div>
               </div>

@@ -69,20 +69,20 @@ export default function NewsPage() {
             {String(FIELD_NOTES.length).padStart(2, "0")} notes · 2022–23 · Two
             public reports
           </p>
-          <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <a
               href="/documents/community-report-2023.pdf"
               download
-              className="inline-flex min-h-11 w-fit items-center text-[10px] font-semibold uppercase tracking-[0.15em] text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+              className="btn btn-sm btn-outline btn-download w-fit"
             >
-              Nallasopara report (PDF) ↓
+              Nallasopara report (PDF)
             </a>
             <a
               href="/documents/chandansar-report-2022-23.pdf"
               download
-              className="inline-flex min-h-11 w-fit items-center text-[10px] font-semibold uppercase tracking-[0.15em] text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+              className="btn btn-sm btn-outline btn-download w-fit"
             >
-              Chandansar report (PDF) ↓
+              Chandansar report (PDF)
             </a>
           </div>
         </div>
@@ -122,20 +122,20 @@ export default function NewsPage() {
                   <p className="mt-2 text-xs leading-relaxed text-ink-soft">
                     Both reports are public and available in full.
                   </p>
-                  <div className="mt-3 flex flex-col gap-1">
+                  <div className="mt-3 flex flex-col gap-2">
                     <a
                       href="/documents/community-report-2023.pdf"
                       download
-                      className="inline-flex min-h-11 items-center text-[11px] font-semibold leading-snug text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                      className="btn btn-sm btn-outline btn-download w-full justify-between text-left"
                     >
-                      Nallasopara, January 2023 (PDF)
+                      Nallasopara, Jan 2023
                     </a>
                     <a
                       href="/documents/chandansar-report-2022-23.pdf"
                       download
-                      className="inline-flex min-h-11 items-center text-[11px] font-semibold leading-snug text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                      className="btn btn-sm btn-outline btn-download w-full justify-between text-left"
                     >
-                      Chandansar, 2022–23 (PDF)
+                      Chandansar, 2022–23
                     </a>
                   </div>
                 </div>
@@ -218,9 +218,9 @@ export default function NewsPage() {
                     <a
                       href={note.source.href}
                       download
-                      className="inline-flex min-h-11 w-fit items-center text-[10px] font-semibold uppercase tracking-[0.16em] text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                      className="btn btn-sm btn-outline btn-download w-fit"
                     >
-                      Open the source (PDF) ↓
+                      Open the source (PDF)
                     </a>
                   </div>
                 </article>

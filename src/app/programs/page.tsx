@@ -120,7 +120,7 @@ export default function ProgramsPage() {
                       </ArrowLink>
                       <Link
                         href="/get-involved"
-                        className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                        className="btn btn-sm btn-outline"
                       >
                         Support this programme
                       </Link>

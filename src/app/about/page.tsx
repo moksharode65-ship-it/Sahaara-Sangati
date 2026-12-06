@@ -301,7 +301,7 @@ export default function AboutPage() {
                 <ArrowLink href="/contact">Contact the team</ArrowLink>
                 <Link
                   href="/board"
-                  className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                  className="btn btn-sm btn-outline"
                 >
                   Meet the board
                 </Link>

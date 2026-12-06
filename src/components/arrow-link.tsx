@@ -8,6 +8,12 @@ type ArrowLinkProps = {
   tone?: "light" | "dark";
 };
 
+/**
+ * A compact secondary call to action. It renders as a real button —
+ * two-pixel outline, flat fill, offset shadow and a pressed state —
+ * rather than an underlined text link, so the affordance is obvious
+ * beside body copy.
+ */
 export function ArrowLink({
   href,
   children,
@@ -19,27 +25,9 @@ export function ArrowLink({
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.17em] transition-colors ${
-        isDark
-          ? "text-paper/75 hover:text-saffron-light"
-          : "text-ink hover:text-saffron"
-      } ${className}`}
+      className={`btn btn-sm ${isDark ? "btn-paper" : "btn-outline"} ${className}`}
     >
-      <span
-        className={`border-b pb-1 transition-colors ${
-          isDark
-            ? "border-paper/25 group-hover:border-saffron-light"
-            : "border-ink/30 group-hover:border-saffron"
-        }`}
-      >
-        {children}
-      </span>
-      <span
-        aria-hidden="true"
-        className="transition-transform duration-200 group-hover:translate-x-1"
-      >
-        →
-      </span>
+      {children}
     </Link>
   );
 }

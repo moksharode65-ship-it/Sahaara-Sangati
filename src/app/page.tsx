@@ -184,7 +184,7 @@ export default function HomePage() {
                     </div>
                     <Link
                       href="/impact"
-                      className="mt-5 inline-flex min-h-8 items-center text-[9px] font-bold uppercase tracking-[0.16em] text-paper underline decoration-paper/40 underline-offset-4 transition-colors hover:text-flame-soft hover:decoration-flame-soft"
+                      className="btn btn-sm btn-paper mt-4 w-full"
                     >
                       The field record
                     </Link>
@@ -481,7 +481,7 @@ export default function HomePage() {
                 <a
                   href="/documents/community-report-2023.pdf"
                   download
-                  className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                  className="btn btn-sm btn-outline btn-download"
                 >
                   Download the report (PDF)
                 </a>

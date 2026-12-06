@@ -266,6 +266,43 @@
     box-shadow: 6px 6px 0 var(--color-flame);
   }
 
+  /* Compact button for secondary actions that sit beside body copy.
+     Still a physical object: 2px outline, flat fill, offset shadow,
+     a 44px touch target and the same lift-and-press behaviour. */
+  .btn-sm {
+    min-height: 44px;
+    padding: 0.62rem 1rem;
+    font-size: 0.625rem;
+    box-shadow: 3px 3px 0 var(--color-ink);
+  }
+
+  .btn-sm:hover {
+    box-shadow: 5px 5px 0 var(--color-ink);
+  }
+
+  .btn-sm:active {
+    box-shadow: 1px 1px 0 var(--color-ink);
+  }
+
+  .btn-sm.btn-paper,
+  .btn-sm.btn-dark {
+    box-shadow: 3px 3px 0 var(--color-flame);
+  }
+
+  .btn-sm.btn-paper:hover,
+  .btn-sm.btn-dark:hover {
+    box-shadow: 5px 5px 0 var(--color-flame);
+  }
+
+  /* Glyphs: a download reads down, an external link reads out. */
+  .btn-download::after {
+    content: "↓" / "";
+  }
+
+  .btn-external::after {
+    content: "↗" / "";
+  }
+
   /* Small, unmistakably clickable amount chips. */
   .quick-amount {
     min-height: 42px;

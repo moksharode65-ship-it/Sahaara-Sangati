@@ -181,17 +181,11 @@ export default function GetSupportPage() {
                 </p>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-paper/15 pt-5">
-                <Link
-                  href="/privacy"
-                  className="text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/70 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-saffron-light"
-                >
+              <div className="mt-8 flex flex-wrap gap-3 border-t border-paper/15 pt-5">
+                <Link href="/privacy" className="btn btn-sm btn-paper">
                   Privacy page
                 </Link>
-                <Link
-                  href="/programs/gaurav"
-                  className="text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/70 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-saffron-light"
-                >
+                <Link href="/programs/gaurav" className="btn btn-sm btn-paper">
                   Sahaara Gaurav
                 </Link>
               </div>
@@ -219,7 +213,7 @@ export default function GetSupportPage() {
                 </Link>
                 <Link
                   href="/faq"
-                  className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                  className="btn btn-sm btn-outline"
                 >
                   Questions
                 </Link>

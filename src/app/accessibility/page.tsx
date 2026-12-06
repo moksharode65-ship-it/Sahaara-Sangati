@@ -150,16 +150,10 @@ export default function AccessibilityPage() {
                 >
                   Email accessibility feedback
                 </a>
-                <Link
-                  href="/privacy"
-                  className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
-                >
+                <Link href="/privacy" className="btn btn-sm btn-outline">
                   Privacy
                 </Link>
-                <Link
-                  href="/faq"
-                  className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
-                >
+                <Link href="/faq" className="btn btn-sm btn-outline">
                   Questions
                 </Link>
               </div>

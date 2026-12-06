@@ -62,11 +62,8 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
             <p className="eyebrow text-saffron">
               Programme {program.number}
             </p>
-            <Link
-              href="/programs"
-              className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
-            >
-              All programmes ↗
+            <Link href="/programs" className="btn btn-sm btn-outline">
+              All programmes
             </Link>
           </div>
 
@@ -166,9 +163,9 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
                 </dl>
                 <Link
                   href="/programs"
-                  className="mt-6 inline-block text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft underline decoration-ink/25 underline-offset-4 transition-colors hover:text-saffron"
+                  className="btn btn-sm btn-outline mt-6"
                 >
-                  All programmes ↗
+                  All programmes
                 </Link>
               </div>
             </aside>
