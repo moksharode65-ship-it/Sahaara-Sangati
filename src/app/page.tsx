@@ -1,6 +1,9 @@
-﻿import Link from "next/link";
+﻿import Image from "next/image";
+import Link from "next/link";
 
 import { ArrowLink } from "@/components/arrow-link";
+import { BloomMotif } from "@/components/brand-motif";
+import { LatestFieldNotes } from "@/components/latest-field-notes";
 import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
 import { CHANDANSAR } from "@/data/chandansar";
@@ -56,10 +59,11 @@ export default function HomePage() {
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────────── */}
-      <section className="border-b border-rule">
-        <div className="container-page pb-14 pt-10 md:pb-20 md:pt-14 lg:pb-24">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7 lg:pr-10">
+      <section className="relative overflow-hidden border-b border-rule">
+        <BloomMotif className="pointer-events-none absolute -right-36 -top-40 h-[38rem] w-[38rem] text-flame opacity-[0.1] lg:h-[46rem] lg:w-[46rem]" />
+        <div className="container-page relative pb-16 pt-10 md:pb-20 md:pt-14 lg:pb-24">
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-6 lg:pr-8">
               <div className="flex items-center gap-4">
                 <span aria-hidden="true" className="h-px w-10 bg-saffron" />
                 <p className="eyebrow text-ink-soft">
@@ -111,57 +115,120 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 lg:pt-14">
-              <Photo
-                src="/images/school-bags.jpg"
-                alt="Children and volunteers holding new school bags distributed by Sahaara Sangati in Nallasopara"
-                caption="School bags for children at Nallasopara, before the academic year. From the organisation’s archive."
-                index="Fig. 01"
-                aspect="aspect-[4/3]"
-                sizes="(min-width: 1024px) 38vw, 100vw"
-                priority
-              />
-              <div className="mt-7 flex items-start gap-4 border-t border-rule pt-5">
-                <span className="font-display text-4xl leading-none text-saffron">
-                  SS
-                </span>
-                <p className="max-w-xs text-xs leading-relaxed text-ink-soft">
-                  A secular, non-governmental organisation. Registered as a
-                  public trust in 2011, with 80G certification since 2016.
-                </p>
+            <div className="lg:col-span-6 lg:pt-6">
+              <figure>
+                <div className="border-2 border-ink bg-cream p-2 shadow-[7px_7px_0_var(--color-ink)]">
+                  <div className="relative aspect-[4/3] overflow-hidden border border-ink bg-paper-deep">
+                    <Image
+                      src="/images/school-bags.jpg"
+                      alt="Children and volunteers holding new school bags distributed by Sahaara Sangati in Nallasopara"
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 46vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+                <figcaption className="mt-3 flex gap-3 text-[11px] leading-relaxed text-ink-soft">
+                  <span className="shrink-0 font-semibold tabular-nums text-saffron">
+                    Fig. 01
+                  </span>
+                  <span>
+                    School bags for children at Nallasopara, before the academic
+                    year. From the organisation’s archive.
+                  </span>
+                </figcaption>
+              </figure>
+
+              <div className="mt-6 grid grid-cols-[1.08fr_1fr] gap-4 sm:gap-5">
+                <figure className="pin self-start border-2 border-ink bg-cream p-2 shadow-[5px_5px_0_var(--color-paper-dark)]">
+                  <div className="relative aspect-[4/5] overflow-hidden border border-ink bg-paper-deep">
+                    <Image
+                      src="/images/field/community-circle.jpg"
+                      alt="Women and children seated in a circle on mats during a community session"
+                      fill
+                      sizes="(min-width: 1024px) 23vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-[9px] font-semibold uppercase leading-snug tracking-[0.13em] text-ink-soft">
+                    A community circle, Nallasopara
+                  </figcaption>
+                </figure>
+
+                <div className="flex flex-col gap-4 sm:gap-5">
+                  <figure className="border-2 border-ink bg-grass p-2 shadow-[5px_5px_0_var(--color-ink)]">
+                    <div className="relative aspect-[4/3] overflow-hidden border border-ink bg-paper-deep">
+                      <Image
+                        src="/images/field/kites.jpg"
+                        alt="Children holding up coloured paper kites made for Makar Sankranti"
+                        fill
+                        sizes="(min-width: 1024px) 22vw, 48vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-[9px] font-semibold uppercase leading-snug tracking-[0.13em] text-ink">
+                      Makar Sankranti · 2023
+                    </figcaption>
+                  </figure>
+
+                  <div className="flex flex-1 flex-col justify-between border-2 border-ink bg-berry p-4 text-paper shadow-[5px_5px_0_var(--color-flame)] sm:p-5">
+                    <div>
+                      <p className="eyebrow text-flame-soft">The record</p>
+                      <p className="mt-3 font-display text-3xl leading-none tracking-[-0.04em]">
+                        150+
+                      </p>
+                      <p className="mt-1 text-[10px] font-semibold uppercase leading-snug tracking-[0.13em] text-paper/80">
+                        People reached, directly or indirectly
+                      </p>
+                    </div>
+                    <Link
+                      href="/impact"
+                      className="mt-5 inline-flex min-h-8 items-center text-[9px] font-bold uppercase tracking-[0.16em] text-paper underline decoration-paper/40 underline-offset-4 transition-colors hover:text-flame-soft hover:decoration-flame-soft"
+                    >
+                      The field record
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
+        <div aria-hidden="true" className="motif-strip" />
       </section>
 
       {/* ── LEDGER ───────────────────────────────────────────── */}
-      <section className="border-b border-rule bg-paper">
-        <div className="container-page py-8 md:py-10">
+      <section className="relative overflow-hidden border-b-2 border-ink bg-flame text-ink">
+        <BloomMotif className="pointer-events-none absolute -bottom-36 -right-24 h-96 w-96 text-ink opacity-[0.08]" />
+        <div className="container-page relative py-8 md:py-10">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <p className="eyebrow text-ink-soft">The record, in brief</p>
-            <p className="text-[10px] uppercase tracking-[0.13em] text-ink-soft">
+            <p className="eyebrow">The record, in brief</p>
+            <p className="text-[10px] uppercase tracking-[0.13em] text-ink/80">
               Taken from the organisation’s own account
             </p>
           </div>
 
-          <dl className="mt-6 grid grid-cols-2 border-t border-rule md:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 border-t-2 border-ink md:grid-cols-4">
             {LEDGER.map((item, index) => (
               <div
                 key={item.label}
                 className={`py-5 md:px-7 md:py-6 ${
                   index % 2 === 0 ? "pr-4" : "pl-4"
-                } ${index < 2 ? "border-b border-rule md:border-b-0" : ""} ${
-                  index !== 3 ? "md:border-r md:border-rule" : ""
+                } ${
+                  index < 2 ? "border-b border-ink/35 md:border-b-0" : ""
+                } ${
+                  index !== 3 ? "md:border-r md:border-ink/35" : ""
                 } ${index === 0 ? "md:pl-0" : ""}`}
               >
-                <dt className="font-display text-4xl leading-none tracking-[-0.04em] sm:text-5xl">
+                <dt className="font-display text-5xl leading-none tracking-[-0.04em]">
                   {item.value}
                 </dt>
-                <dd className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em]">
+                <dd className="mt-2 text-[11px] font-bold uppercase tracking-[0.14em]">
                   {item.label}
                 </dd>
-                <dd className="mt-1 text-[11px] text-ink-soft">{item.note}</dd>
+                <dd className="mt-1 text-[11px] leading-snug text-ink/80">
+                  {item.note}
+                </dd>
               </div>
             ))}
           </dl>
@@ -300,8 +367,9 @@ export default function HomePage() {
       </section>
 
       {/* ── PULL QUOTE ───────────────────────────────────────── */}
-      <section className="bg-forest text-paper">
-        <div className="container-page py-16 md:py-24">
+      <section className="relative overflow-hidden bg-forest text-paper">
+        <BloomMotif className="pointer-events-none absolute -right-24 -top-24 h-[26rem] w-[26rem] text-flame opacity-[0.16] sm:h-[34rem] sm:w-[34rem]" />
+        <div className="container-page relative py-16 md:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-3">
               <SectionHeading
@@ -326,6 +394,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+        <div aria-hidden="true" className="motif-strip" />
       </section>
 
       {/* ── APPROACH ─────────────────────────────────────────── */}
@@ -507,12 +576,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── FIELD NOTES ──────────────────────────────────────── */}
+      <LatestFieldNotes index="05" />
+
       {/* ── GET INVOLVED ─────────────────────────────────────── */}
       <section>
         <div className="container-page py-16 md:py-24">
           <div className="flex flex-wrap items-end justify-between gap-6 border-b border-rule pb-6">
             <div>
-              <SectionHeading index="05" label="Take part" />
+              <SectionHeading index="06" label="Take part" />
               <h2 className="display-md mt-5">
                 There is a place for you here.
               </h2>

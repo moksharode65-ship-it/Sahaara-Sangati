@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { ArrowLink } from "@/components/arrow-link";
 import { PageHero } from "@/components/page-hero";
+import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
 
 export const metadata: Metadata = {
@@ -68,6 +69,43 @@ export default function GetInvolvedPage() {
         title="There is a place for you here."
         intro="Time, skills, resources, or a relationship with an institution — each one has a use. Choose the route that fits, and we will take it from there."
       />
+
+      <section className="border-b border-rule bg-cream">
+        <div className="container-page py-10 md:py-14">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <p className="eyebrow text-saffron">The work you would join</p>
+            <p className="text-[10px] uppercase tracking-[0.14em] text-ink-soft">
+              From the field reports
+            </p>
+          </div>
+          <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            <Photo
+              src="/images/field/teaching.jpg"
+              alt="A Sahaara Sangati teacher speaking to a large group of children seated on mats in the community"
+              caption="A community session with children and families, held beside the settlement where they live."
+              index="Fig. 01"
+              aspect="aspect-[4/3]"
+              sizes="(min-width: 640px) 30vw, 100vw"
+            />
+            <Photo
+              src="/images/field/ration.jpg"
+              alt="Women holding ration packets at a distribution supported by Rise Against Hunger India"
+              caption="Monthly ration distribution, supported by Rise Against Hunger India."
+              index="Fig. 02"
+              aspect="aspect-[4/3]"
+              sizes="(min-width: 640px) 30vw, 100vw"
+            />
+            <Photo
+              src="/images/field/skills.jpg"
+              alt="A circle of adolescent girls in a life-skills session, looking at a phone together"
+              caption="A life-skills session with adolescent girls from the community."
+              index="Fig. 03"
+              aspect="aspect-[4/3]"
+              sizes="(min-width: 640px) 30vw, 100vw"
+            />
+          </div>
+        </div>
+      </section>
 
       <section className="border-b border-rule">
         <div className="container-page">

@@ -38,6 +38,12 @@ const SECTIONS = [
           "Verified numbers, the transparency note and the January 2023 field record.",
       },
       {
+        label: "News",
+        href: "/news",
+        description:
+          "Dated field notes from the Nallasopara and Chandansar reports.",
+      },
+      {
         label: "Board",
         href: "/board",
         description: "The ten board members and the governance facts.",
@@ -128,7 +134,7 @@ const SECTIONS = [
         label: "Resources",
         href: "/resources",
         description:
-          "The January 2023 report, governance facts and document requests.",
+          "Both source reports, governance facts and document requests.",
       },
       {
         label: "Accessibility",

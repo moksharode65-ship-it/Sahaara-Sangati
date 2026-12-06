@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { BloomMotif } from "@/components/brand-motif";
 import { Breadcrumbs, type Crumb } from "@/components/breadcrumbs";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -23,8 +24,17 @@ export function PageHero({
   breadcrumbs,
 }: PageHeroProps) {
   return (
-    <section className="border-b border-rule">
-      <div className="container-page pb-12 pt-12 md:pb-16 md:pt-16 lg:pb-20">
+    <section className="relative overflow-hidden border-b border-rule bg-cream">
+      <BloomMotif className="pointer-events-none absolute -right-28 -top-32 h-[28rem] w-[28rem] text-flame opacity-[0.13] sm:-right-20 sm:-top-40 sm:h-[40rem] sm:w-[40rem]" />
+      {/^\d+$/.test(index) && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-12 right-3 hidden select-none font-display text-[13rem] leading-none tracking-[-0.06em] text-ink/[0.035] lg:block"
+        >
+          {index}
+        </span>
+      )}
+      <div className="container-page relative pb-12 pt-12 md:pb-16 md:pt-16 lg:pb-20">
         {breadcrumbs && (
           <Breadcrumbs items={breadcrumbs} className="mb-8" />
         )}
@@ -45,6 +55,7 @@ export function PageHero({
           )}
         </div>
       </div>
+      <div aria-hidden="true" className="motif-strip" />
     </section>
   );
 }

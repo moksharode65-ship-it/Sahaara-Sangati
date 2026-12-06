@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ArrowLink } from "@/components/arrow-link";
+import { LatestFieldNotes } from "@/components/latest-field-notes";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { CHANDANSAR } from "@/data/chandansar";
@@ -179,11 +180,13 @@ export default function ResourcesPage() {
         </div>
       </section>
 
+      <LatestFieldNotes index="02" variant="compact" />
+
       <section className="border-b border-rule">
         <div className="container-page py-14 md:py-20">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
-              <SectionHeading index="02" label="Governance" />
+              <SectionHeading index="03" label="Governance" />
               <h2 className="display-md mt-6">
                 The facts we can put in writing.
               </h2>
@@ -234,7 +237,7 @@ export default function ResourcesPage() {
 
       <section className="border-b border-rule bg-forest text-paper">
         <div className="container-page py-14 md:py-20">
-          <SectionHeading index="03" label="Request a document" tone="dark" />
+          <SectionHeading index="04" label="Request a document" tone="dark" />
 
           <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4">

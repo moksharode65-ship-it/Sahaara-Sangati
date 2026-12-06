@@ -52,6 +52,7 @@
 
   body {
     background-color: var(--color-paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 16px;
@@ -318,6 +319,46 @@
     border-top: 1px dashed var(--color-rule);
   }
 
+  /* A narrow block-print band, used to bind one section to the next.
+     The pattern is drawn as an inline SVG so it stays crisp and flat. */
+  .motif-strip {
+    height: 11px;
+    background-color: var(--color-flame);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='11' viewBox='0 0 28 11'%3E%3Cpath d='M7 1.2 11.8 5.5 7 9.8 2.2 5.5Zm14 0L25.8 5.5 21 9.8l-4.8-4.3Z' fill='%2314100A'/%3E%3C/svg%3E");
+    background-position: left center;
+    background-repeat: repeat-x;
+    background-size: 28px 11px;
+  }
+
+  /* Photographs on the home noticeboard are pinned, not floated. */
+  .pin {
+    position: relative;
+  }
+
+  .pin::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    z-index: 3;
+    width: 13px;
+    height: 13px;
+    transform: translateX(-50%);
+    border: 2px solid var(--color-ink);
+    border-radius: 9999px;
+    background-color: var(--color-flame);
+    box-shadow: 2px 2px 0 var(--color-ink);
+  }
+
+  .paper-dots {
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-ink) 14%, transparent) 0.8px,
+      transparent 0.9px
+    );
+    background-size: 13px 13px;
+  }
+
   .stitch {
     height: 7px;
     background-image: linear-gradient(
@@ -362,12 +403,12 @@
   }
 
   .portrait-warm img {
-    filter: grayscale(0.88) sepia(0.14) contrast(1.02);
+    filter: grayscale(0.32) sepia(0.05) contrast(1.01);
     transition: filter 500ms ease;
   }
 
   .portrait-warm:hover img {
-    filter: grayscale(0.15) sepia(0.04) contrast(1);
+    filter: grayscale(0) sepia(0) contrast(1);
   }
 
   .drop-cap::first-letter {
@@ -518,6 +559,7 @@
 
   body {
     background: #fff !important;
+    background-image: none !important;
     color: #111 !important;
     font-size: 11pt;
   }
@@ -543,6 +585,14 @@
   }
 
   .stitch {
+    display: none !important;
+  }
+
+  .motif-strip {
+    display: none !important;
+  }
+
+  .pin::before {
     display: none !important;
   }
 

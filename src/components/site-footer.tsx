@@ -8,7 +8,7 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-forest text-paper">
-      <div className="h-1.5 bg-flame" aria-hidden="true" />
+      <div aria-hidden="true" className="motif-strip" />
       <div className="container-page">
         <div className="grid gap-12 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20">
           <div className="lg:col-span-5">

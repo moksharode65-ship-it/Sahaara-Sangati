@@ -30,7 +30,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Home: the record, who we are, programmes, field note, ways to help |
+| `/` | Home: the record, who we are, programmes, field record, field notes, ways to help |
 | `/about` | The full origin story, mission, vision, values and service area |
 | `/programs` | Four programmes in detail, including a privacy-first panel for HIV care |
 | `/programs/community` | Community Development: balwadis, school support, family support |
@@ -38,6 +38,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `/programs/jagruti` | Sahaara Jagruti: health, rights and community awareness |
 | `/programs/kushal` | Sahaara Kushal: training, literacy and livelihood support |
 | `/impact` | Verified numbers, a transparency note, the January 2023 Nallasopara record and the Chandansar 2022–23 year record |
+| `/news` | Eight dated field notes from the two reports, with photographs and source references |
 | `/get-involved` | Hub for volunteering, partnership and giving |
 | `/get-involved/volunteer` | Dedicated volunteer page with its own application form |
 | `/get-involved/partner` | Dedicated CSR and sponsorship page with its own enquiry form |
@@ -69,6 +70,7 @@ This is deliberate: the site has no backend, no database and no third-party form
 
 - All figures come from the organisation's own account: founded 2002, 150+ people reached directly or indirectly, 50 registered for counselling and care, 5 service areas, 10 board members, trust registered 2011, 80G since 2016, Reg. No. E-7295.
 - The field photographs are taken from the organisation's public **Community Development Program, Nallasopara — January 2023** report and the **Chandansar yearly report, 2022–23**. Both PDFs are included under `public/documents/`.
+- The `/news` page collects eight short field notes drawn from those two reports, each with its date, photograph (where one exists), source document and page reference. The same notes are previewed on Home, Impact and Resources.
 - The official logo is redrawn from the supplied `Photo.pdf`: the web mark is `public/images/logo-mark.png` and the full lockup is `public/images/logo-full.png`.
 - The Chandansar material is presented as a **2022–23** centre report, not as current organisation-wide statistics. It covers 25 preschool children, 50 study-class children, 91 Ayushman cards, 32 eShram cards, 6 adolescent girls at Dahisar, 50 students at Independence Day, 50 students at Diwali, 75 children at Republic Day, parents' meetings of 23 then 30, and khichadi packets for 40 families in Jivdani Pada. The web edition of the report is 15 pages and omits the final contact and bank-details page.
 - The HIV care programme deliberately has no photograph, to protect the privacy of families.
@@ -78,6 +80,7 @@ This is deliberate: the site has no backend, no database and no third-party form
 ### Editing content
 
 - Organisation details, programmes, service areas and field-record items: `src/data/site.ts`
+- Field notes from the two reports, including dates and source pages: `src/data/field-notes.ts`
 - Chandansar 2022–23 facts, story and image metadata: `src/data/chandansar.ts`
 - Long-form programme page copy: `src/data/programContent.ts`
 - Board names and portraits: `src/data/boardMembers.ts`
@@ -123,10 +126,12 @@ src/
     site-footer.tsx
     page-hero.tsx      shared editorial page opener
     section-heading.tsx
+    latest-field-notes.tsx  latest three notes, feature and compact layouts
     photo.tsx          matted, captioned field photographs
     arrow-link.tsx
   data/
     site.ts            organisation facts, programmes, field record
+    field-notes.ts     dated notes from the two public reports
     programContent.ts  long-form copy for the four programme pages
     boardMembers.ts
   lib/

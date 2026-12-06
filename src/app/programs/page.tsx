@@ -71,9 +71,15 @@ export default function ProgramsPage() {
             <section
               key={program.slug}
               id={program.slug}
-              className="scroll-mt-32 border-b border-rule"
+              className="relative scroll-mt-32 overflow-hidden border-b border-rule"
             >
-              <div className="container-page py-14 md:py-20 lg:py-24">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-7 right-3 select-none font-display text-[10rem] leading-none tracking-[-0.06em] text-flame opacity-[0.12] sm:right-8 lg:text-[14rem]"
+              >
+                {program.number}
+              </span>
+              <div className="container-page relative py-14 md:py-20 lg:py-24">
                 <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
                   <div
                     className={`lg:col-span-7 ${

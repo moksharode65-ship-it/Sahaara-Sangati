@@ -44,6 +44,7 @@ export const NAV_LINKS = [
   { href: "/about", label: "About" },
   { href: "/programs", label: "Programs" },
   { href: "/impact", label: "Impact" },
+  { href: "/news", label: "News" },
   { href: "/get-involved", label: "Get involved" },
   { href: "/board", label: "Board" },
   { href: "/contact", label: "Contact" },

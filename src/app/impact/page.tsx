@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 
+import { LatestFieldNotes } from "@/components/latest-field-notes";
 import { PageHero } from "@/components/page-hero";
 import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
@@ -407,11 +408,14 @@ export default function ImpactPage() {
         </div>
       </section>
 
+      {/* ── FIELD NOTES ──────────────────────────────────────── */}
+      <LatestFieldNotes index="05" variant="compact" />
+
       <section className="border-b border-rule">
         <div className="container-page py-16 md:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-4 lg:pr-8">
-              <SectionHeading index="05" label="The long arc" />
+              <SectionHeading index="06" label="The long arc" />
               <h2 className="display-md mt-6">
                 From emergency to independence.
               </h2>

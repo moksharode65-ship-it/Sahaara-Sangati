@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ArrowLink } from "@/components/arrow-link";
+import { BloomMotif } from "@/components/brand-motif";
 import { PageHero } from "@/components/page-hero";
 import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
@@ -91,19 +92,24 @@ export default function AboutPage() {
         intro="Sahaara Sangati is a secular, non-governmental organisation working in the Vasai–Virar region. We began with hospital visits and monthly ration. We stayed for the years that followed."
       />
 
-      <section className="border-b border-rule bg-paper-deep/40">
-        <div className="container-page">
+      <section className="relative overflow-hidden border-b-2 border-ink bg-flame text-ink">
+        <BloomMotif className="pointer-events-none absolute -right-28 -top-32 h-80 w-80 text-ink opacity-[0.08]" />
+        <div className="container-page relative">
           <dl className="grid grid-cols-2 md:grid-cols-4">
             {FACTS.map((fact, index) => (
               <div
                 key={fact.label}
                 className={`py-5 md:px-6 md:py-6 ${
                   index % 2 === 0 ? "pr-4" : "pl-4"
-                } ${index < 2 ? "border-b border-rule md:border-b-0" : ""} ${
-                  index !== 3 ? "md:border-r md:border-rule" : ""
+                } ${
+                  index < 2
+                    ? "border-b border-ink/30 md:border-b-0"
+                    : ""
+                } ${
+                  index !== 3 ? "md:border-r md:border-ink/30" : ""
                 } ${index === 0 ? "md:pl-0" : ""}`}
               >
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.15em] text-ink-soft">
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.15em]">
                   {fact.label}
                 </dt>
                 <dd className="mt-1 font-display text-2xl tracking-[-0.02em] sm:text-3xl">
