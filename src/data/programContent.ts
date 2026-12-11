@@ -121,8 +121,8 @@ export const PROGRAM_CONTENT: Record<string, ProgramContent> = {
       "People facing stigma, isolation or poverty after a diagnosis",
     ],
     privacy: {
-      stat: "50",
-      statLabel: "people currently registered for counselling and care",
+      stat: "150",
+      statLabel: "people living with HIV, along with their families",
       note: "No photograph here, by design. Families living with HIV have reason to fear exposure.",
     },
     fieldNote: {

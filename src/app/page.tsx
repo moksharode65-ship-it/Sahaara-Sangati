@@ -13,22 +13,22 @@ const LEDGER = [
   {
     value: "20+",
     label: "years of work",
-    note: "Since 2002",
+    note: "Work began in 2002",
   },
   {
-    value: "150+",
-    label: "people reached",
-    note: "Directly or indirectly",
-  },
-  {
-    value: "50",
-    label: "registered for care",
-    note: "Counselling and support",
+    value: "150",
+    label: "people living with HIV",
+    note: "Along with their families",
   },
   {
     value: "5",
     label: "service areas",
     note: "Naigaon to Virar",
+  },
+  {
+    value: "10",
+    label: "board members",
+    note: "Guiding the trust",
   },
 ];
 
@@ -71,16 +71,25 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <h1 className="display-xl mt-9">
-                The road back is easier with company.
+              <h1 className="display-xl mt-9 uppercase">
+                Sahaara <span className="text-leaf">Sangati</span>
               </h1>
 
-              <p
-                className="mt-7 font-hindi text-xl leading-relaxed text-saffron sm:text-2xl"
-                lang="hi"
-              >
-                {ORG.tagline}
+              <p className="mt-5 font-display text-2xl leading-snug text-ink-soft sm:text-3xl">
+                {ORG.strapline}
               </p>
+
+              <div className="mt-7 border-l-2 border-saffron pl-5">
+                <p className="font-display text-xl uppercase leading-tight tracking-[0.04em] text-ink sm:text-2xl">
+                  {ORG.taglineEnglish}
+                </p>
+                <p
+                  className="mt-2 font-hindi text-xl leading-relaxed text-saffron sm:text-2xl"
+                  lang="hi"
+                >
+                  {ORG.tagline}
+                </p>
+              </div>
 
               <p className="lede mt-5 max-w-xl">
                 Sahaara Sangati walks alongside families in Naigaon, Vasai,
@@ -176,10 +185,10 @@ export default function HomePage() {
                     <div>
                       <p className="eyebrow text-flame-soft">The record</p>
                       <p className="mt-3 font-display text-3xl leading-none tracking-[-0.04em]">
-                        150+
+                        150
                       </p>
                       <p className="mt-1 text-[10px] font-semibold uppercase leading-snug tracking-[0.13em] text-paper/80">
-                        People reached, directly or indirectly
+                        People living with HIV, along with their families
                       </p>
                     </div>
                     <Link
@@ -266,10 +275,10 @@ export default function HomePage() {
                   ration.
                 </p>
                 <p className="text-[15px] leading-relaxed text-ink-soft">
-                  More than two decades later, the work reaches around 150
-                  people directly or indirectly, with 50 registered for
-                  counselling and care. Many who first came for help now sit on
-                  the organisation’s board.
+                  More than two decades later, the organisation supports
+                  around 150 people living with HIV, along with their families,
+                  through continuous care. Many who first came for help now sit
+                  on the organisation’s board.
                 </p>
               </div>
 

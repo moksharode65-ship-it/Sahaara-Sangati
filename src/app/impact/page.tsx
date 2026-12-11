@@ -11,24 +11,24 @@ import { FIELD_RECORD } from "@/data/site";
 export const metadata: Metadata = {
   title: "Impact",
   description:
-    "The verified record of Sahaara Sangati's work: 20+ years, 150+ people reached, 50 registered for counselling and care, the January 2023 Nallasopara field report, and the Chandansar 2022–23 year report.",
+    "The verified record of Sahaara Sangati's work: 20+ years, around 150 people living with HIV, the NGO established in 2012, the January 2023 Nallasopara field report, and the Chandansar 2022–23 year report.",
 };
 
 const NUMBERS = [
   {
     value: "20+",
     label: "years of work",
-    note: "Founded in 2002",
+    note: "Work began in 2002",
   },
   {
-    value: "150+",
-    label: "people reached",
-    note: "Directly or indirectly",
+    value: "150",
+    label: "people living with HIV",
+    note: "Along with their families",
   },
   {
-    value: "50",
-    label: "registered for care",
-    note: "Counselling and support",
+    value: "2012",
+    label: "NGO established",
+    note: "Registered as an NGO",
   },
   {
     value: "5",
@@ -107,10 +107,10 @@ export default function ImpactPage() {
           </dl>
 
           <p className="mt-5 max-w-2xl text-xs leading-relaxed text-ink-soft">
-            The 150+ figure refers to people reached directly or indirectly
-            through the organisation’s work. The 50 refers to people currently
-            registered for counselling and care. Both come from Sahaara
-            Sangati’s own account of its work.
+            The 150 figure refers to people living with HIV supported along with
+            their families, as described in the organisation’s current profile.
+            The work began in 2002, the trust was registered in 2011, and the
+            NGO was established in 2012.
           </p>
         </div>
       </section>
@@ -132,9 +132,9 @@ export default function ImpactPage() {
               <div className="space-y-5 text-sm leading-relaxed text-paper/65">
                 <p>
                   The organisation-wide figures at the top of this page use
-                  definitions we can explain: years of work, people reached,
-                  people registered for care, service areas, board members and
-                  governance milestones.
+                  definitions we can explain: years of work, people living with
+                  HIV, establishment and registration dates, service areas,
+                  board members and governance milestones.
                 </p>
                 <p>
                   The Chandansar year report below is different. It records one

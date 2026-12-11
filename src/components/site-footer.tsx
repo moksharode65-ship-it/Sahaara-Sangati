@@ -33,8 +33,8 @@ export function SiteFooter() {
             </div>
             <p className="mt-7 max-w-sm text-sm leading-relaxed text-paper/80">
               A secular, non-governmental organisation working alongside
-              families in the Vasai–Virar region since 2002. We dream. We care.
-              We share.
+              families in the Vasai–Virar region since 2002.{" "}
+              {ORG.taglineEnglish}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/donate" className="btn btn-paper">

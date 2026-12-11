@@ -1,9 +1,10 @@
 export const ORG = {
   name: "Sahaara Sangati",
+  strapline: "Supporting Communities. Empowering Lives.",
   email: "sahaarasangati@gmail.com",
   registration: "E-7295",
-  founded: 2002,
-  tagline: "साथ संवरना, सपने साकार करना",
+  founded: 2012,
+  tagline: "साथ संवरना सपने साकार करना",
   taglineEnglish: "We dream. We care. We share.",
   areas: ["Naigaon", "Vasai", "Nallasopara", "Chandansar", "Virar"],
   socials: [
@@ -104,7 +105,7 @@ export const PROGRAMS: Program[] = [
       "Medical and emotional support",
       "Monthly ration assistance",
       "Family rehabilitation",
-      "50 people currently registered for care",
+      "Around 150 people living with HIV supported",
     ],
   },
   {

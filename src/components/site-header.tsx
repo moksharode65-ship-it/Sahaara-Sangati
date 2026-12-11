@@ -100,7 +100,7 @@ export function SiteHeader() {
                 Sahaara <span className="text-leaf">Sangati</span>
               </span>
               <span className="mt-1 hidden text-[8px] uppercase tracking-[0.23em] text-ink-soft sm:block lg:hidden xl:block">
-                We dream · we care · we share
+                {ORG.taglineEnglish}
               </span>
             </span>
           </Link>

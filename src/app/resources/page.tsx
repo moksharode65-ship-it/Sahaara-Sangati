@@ -11,7 +11,7 @@ import { ORG } from "@/data/site";
 export const metadata: Metadata = {
   title: "Resources",
   description:
-    "Download the January 2023 Nallasopara field report and the Chandansar 2022–23 year report, check Sahaara Sangati's registration and 80G facts, or request a document from the team.",
+    "Download the January 2023 Nallasopara field report, the Chandansar 2022–23 year report and the organisational profile, check Sahaara Sangati's registration and 80G facts, or request a document from the team.",
 };
 
 const REPORT_CONTENTS = [
@@ -169,6 +169,25 @@ export default function ResourcesPage() {
                 </div>
               </div>
             </article>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-4 border-2 border-ink bg-cream px-5 py-4 shadow-[4px_4px_0_var(--color-paper-dark)] sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-display text-xl tracking-[-0.02em]">
+                Organisational profile
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                A short profile of the trust, its focus and its work. Word
+                document · 13 KB.
+              </p>
+            </div>
+            <a
+              href="/documents/sahaara-sangati-profile.docx"
+              download
+              className="btn btn-sm btn-outline self-start sm:self-auto"
+            >
+              Download the profile
+            </a>
           </div>
 
           <p className="mt-6 max-w-3xl text-xs leading-relaxed text-ink-soft">

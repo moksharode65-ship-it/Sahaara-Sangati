@@ -11,14 +11,23 @@ import { ORG } from "@/data/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The story of Sahaara Sangati: founded in 2002, registered as a trust in 2011, and working alongside families in the Vasai–Virar region ever since.",
+    "The story of Sahaara Sangati: the work began in 2002, the NGO was established in 2012, and it has walked alongside families in the Vasai–Virar region ever since.",
 };
 
 const FACTS = [
-  { label: "Founded", value: "2002" },
-  { label: "Trust registered", value: "2011" },
+  { label: "Work began", value: "2002" },
+  { label: "Established", value: "2012" },
   { label: "80G certified", value: "2016" },
   { label: "Registration", value: ORG.registration },
+];
+
+const PROFILE = [
+  "Sahaara Sangati is a registered non-governmental organisation (NGO), established in 2012, working towards the welfare and upliftment of underprivileged, vulnerable and marginalised communities in the Nallasopara, Vasai and Virar region.",
+  "The organisation primarily focuses on HIV care and support, community development, education, street outreach and assistance to vulnerable individuals and families. Currently, Sahaara Sangati supports around 150 people living with HIV, along with their families, through continuous care and community-based interventions.",
+  "Our HIV care initiatives include regular home visits, hospital visits and medical assistance, need-based ration distribution, and facilitation of ART medication in coordination with MDACS. We also organise awareness programmes, HIV awareness rallies, monthly support meetings, festival celebrations and other activities to promote health, dignity, social acceptance and reduce stigma and discrimination.",
+  "Beyond HIV-related services, Sahaara Sangati extends support to vulnerable families and individuals through essential ration assistance, educational support, medical assistance and hospital visits. The organisation also works with street-connected children by providing need-based support, educational assistance and access to essential services.",
+  "Additionally, we conduct de-addiction awareness and support programmes, street outreach activities and community awareness initiatives to address various social challenges.",
+  "Through these ongoing efforts, Sahaara Sangati strives to reach people in need, strengthen vulnerable communities and create a more inclusive and supportive society.",
 ];
 
 const STORY = [
@@ -123,7 +132,49 @@ export default function AboutPage() {
 
       <section className="border-b border-rule">
         <div className="container-page py-16 md:py-24">
-          <SectionHeading index="02" label="The story" />
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-4">
+              <SectionHeading index="02" label="Organisational profile" />
+              <h2 className="display-md mt-6">
+                The organisation, in its own words.
+              </h2>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">
+                A short profile of the trust, its focus and the people it walks
+                with, supplied by the team.
+              </p>
+              <a
+                href="/documents/sahaara-sangati-profile.docx"
+                download
+                className="btn btn-outline mt-7"
+              >
+                Download the profile
+              </a>
+            </div>
+
+            <div className="lg:col-span-7 lg:col-start-6">
+              <div className="border-t-2 border-ink pt-6">
+                <p className="font-display text-2xl leading-snug tracking-[-0.02em] sm:text-3xl">
+                  {ORG.strapline}
+                </p>
+                <div className="mt-6 space-y-4 text-[15px] leading-[1.75] text-ink-soft">
+                  {PROFILE.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+                <blockquote className="mt-8 border-l-2 border-saffron pl-5 font-display text-xl leading-snug tracking-[-0.02em] text-ink sm:text-2xl">
+                  “Our commitment is to reach the unreached, support the
+                  vulnerable and make a meaningful difference in people’s
+                  lives.”
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-rule">
+        <div className="container-page py-16 md:py-24">
+          <SectionHeading index="03" label="The story" />
 
           <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
@@ -187,7 +238,7 @@ export default function AboutPage() {
 
       <section className="border-b border-rule">
         <div className="container-page py-16 md:py-24">
-          <SectionHeading index="03" label="Mission and vision" />
+          <SectionHeading index="04" label="Mission and vision" />
 
           <div className="mt-10 grid lg:grid-cols-2">
             <div className="bg-forest p-8 text-paper md:p-12">
@@ -225,7 +276,7 @@ export default function AboutPage() {
         <div className="container-page py-16 md:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-3">
-              <SectionHeading index="04" label="What we hold to" />
+              <SectionHeading index="05" label="What we hold to" />
             </div>
             <div className="lg:col-span-8 lg:col-start-5">
               <h2 className="display-md">
@@ -260,7 +311,7 @@ export default function AboutPage() {
         <div className="container-page py-16 md:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-4">
-              <SectionHeading index="05" label="Where we work" />
+              <SectionHeading index="06" label="Where we work" />
               <h2 className="display-md mt-6">
                 Five places we know by name.
               </h2>

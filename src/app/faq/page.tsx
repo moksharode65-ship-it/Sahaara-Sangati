@@ -293,10 +293,11 @@ const SECTIONS: FaqSection[] = [
         question: "Where do the figures on the site come from?",
         answer: (
           <>
-            The 150+ figure refers to people reached directly or indirectly
-            through the organisation&rsquo;s work. The 50 figure refers to people
-            currently registered for counselling and care. Both come from
-            Sahaara Sangati&rsquo;s own account and are explained on the{" "}
+            The 150 figure refers to people living with HIV supported along
+            with their families, as described in the organisation&rsquo;s
+            current profile. The work began in 2002, the trust was registered
+            in 2011, and the NGO was established in 2012. These figures and
+            dates are explained on the{" "}
             <Link
               href="/impact"
               className="text-saffron underline decoration-saffron/35 underline-offset-4"

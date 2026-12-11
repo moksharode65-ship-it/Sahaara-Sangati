@@ -68,13 +68,14 @@ This is deliberate: the site has no backend, no database and no third-party form
 
 ## Content and imagery
 
-- All figures come from the organisation's own account: founded 2002, 150+ people reached directly or indirectly, 50 registered for counselling and care, 5 service areas, 10 board members, trust registered 2011, 80G since 2016, Reg. No. E-7295.
+- All figures come from the organisation's own account and the current organisational profile: work began 2002, NGO established 2012, trust registered 2011, around 150 people living with HIV supported along with their families, 5 service areas, 10 board members, 80G since 2016, Reg. No. E-7295.
 - The field photographs are taken from the organisation's public **Community Development Program, Nallasopara — January 2023** report and the **Chandansar yearly report, 2022–23**. Both PDFs are included under `public/documents/`.
 - The `/news` page collects eight short field notes drawn from those two reports, each with its date, photograph (where one exists), source document and page reference. The same notes are previewed on Home, Impact and Resources.
 - The official logo is redrawn from the supplied `Photo.pdf`: the web mark is `public/images/logo-mark.png` and the full lockup is `public/images/logo-full.png`.
 - The Chandansar material is presented as a **2022–23** centre report, not as current organisation-wide statistics. It covers 25 preschool children, 50 study-class children, 91 Ayushman cards, 32 eShram cards, 6 adolescent girls at Dahisar, 50 students at Independence Day, 50 students at Diwali, 75 children at Republic Day, parents' meetings of 23 then 30, and khichadi packets for 40 families in Jivdani Pada. The web edition of the report is 15 pages and omits the final contact and bank-details page.
 - The HIV care programme deliberately has no photograph, to protect the privacy of families.
-- The Hindi tagline is kept exactly as written: **साथ संवरना, सपने साकार करना**.
+- The tagline follows the official banner: **We dream. We care. We share.** / **साथ संवरना सपने साकार करना**. It is set in the header, the Home hero and the footer.
+- The organisation profile supplied in `new things/Sahaara Profile.docx` is published as `public/documents/sahaara-sangati-profile.docx`, summarised on About and offered on Resources. The profile’s “established 2012” and “around 150 people living with HIV” are treated as current facts; 2002 remains the year the work began.
 - No phone number, bank account, UPI ID or QR code is shown because those details were not verified. The donate page requests them by email instead.
 
 ### Editing content
