@@ -3,8 +3,9 @@ import Link from "next/link";
 
 import { ArrowLink } from "@/components/arrow-link";
 import { PageHero } from "@/components/page-hero";
-import { Photo } from "@/components/photo";
+import { PhotoGroup } from "@/components/photo-group";
 import { SectionHeading } from "@/components/section-heading";
+import { GALLERY } from "@/data/gallery";
 
 export const metadata: Metadata = {
   title: "Get involved",
@@ -56,7 +57,7 @@ const PATHWAYS = [
       "Training and stipends",
     ],
     href: "/donate",
-    cta: "Request giving details",
+    cta: "See giving details",
   },
 ];
 
@@ -78,32 +79,34 @@ export default function GetInvolvedPage() {
               From the field reports
             </p>
           </div>
-          <div className="mt-6 grid gap-5 sm:grid-cols-3">
-            <Photo
-              src="/images/field/teaching.jpg"
-              alt="A Sahaara Sangati teacher speaking to a large group of children seated on mats in the community"
-              caption="A community session with children and families, held beside the settlement where they live."
-              index="Fig. 01"
-              aspect="aspect-[4/3]"
-              sizes="(min-width: 640px) 30vw, 100vw"
-            />
-            <Photo
-              src="/images/field/ration.jpg"
-              alt="Women holding ration packets at a distribution supported by Rise Against Hunger India"
-              caption="Monthly ration distribution, supported by Rise Against Hunger India."
-              index="Fig. 02"
-              aspect="aspect-[4/3]"
-              sizes="(min-width: 640px) 30vw, 100vw"
-            />
-            <Photo
-              src="/images/field/skills.jpg"
-              alt="A circle of adolescent girls in a life-skills session, looking at a phone together"
-              caption="A life-skills session with adolescent girls from the community."
-              index="Fig. 03"
-              aspect="aspect-[4/3]"
-              sizes="(min-width: 640px) 30vw, 100vw"
-            />
-          </div>
+          <PhotoGroup
+            className="mt-6"
+            index="Fig. 01"
+            caption="A community session, ration distribution and a life-skills session."
+            photos={[
+              {
+                src: "/images/field/teaching.jpg",
+                alt: "A Sahaara Sangati teacher speaking to a large group of children seated on mats in the community",
+                aspect: "aspect-[4/3]",
+                className: "col-span-2 sm:col-span-2",
+                sizes: "(min-width: 640px) 30vw, 100vw",
+              },
+              {
+                src: GALLERY.ration2.src,
+                alt: GALLERY.ration2.alt,
+                aspect: "aspect-[4/3]",
+                className: "col-span-1 sm:col-span-2",
+                sizes: "(min-width: 640px) 30vw, 50vw",
+              },
+              {
+                src: "/images/field/skills.jpg",
+                alt: "A circle of adolescent girls in a life-skills session, looking at a phone together",
+                aspect: "aspect-[4/3]",
+                className: "col-span-1 sm:col-span-2",
+                sizes: "(min-width: 640px) 30vw, 50vw",
+              },
+            ]}
+          />
         </div>
       </section>
 

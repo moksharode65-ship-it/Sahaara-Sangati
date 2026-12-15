@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
-import { DonationForm } from "@/components/forms/donation-form";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
-import { ORG } from "@/data/site";
+import { BANK_DETAILS, ORG } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Donate",
   description:
-    "Support Sahaara Sangati's work in the Vasai–Virar region. Request verified bank details and 80G receipt information by email.",
+    "Support Sahaara Sangati's work in the Vasai–Virar region. Give by UPI QR code or bank transfer, and ask for an 80G receipt.",
 };
 
 const USES = [
@@ -38,24 +38,27 @@ const USES = [
 const STEPS = [
   {
     number: "01",
-    title: "Write to us",
-    body: "Use the form to tell us the amount and what you would like to support.",
+    title: "Scan or transfer",
+    body: "Use the UPI QR code or the bank details on this page to send your gift.",
   },
   {
     number: "02",
-    title: "We reply",
-    body: "We send the trust’s verified bank details and the information needed for your receipt.",
+    title: "Share the reference",
+    body: "Email us the transaction reference so we can thank you and prepare your receipt.",
   },
   {
     number: "03",
-    title: "You transfer",
-    body: "Make the transfer through your bank, then share the reference with us by email.",
-  },
-  {
-    number: "04",
     title: "Receipt",
-    body: "Ask for an 80G receipt and we will send one for your records.",
+    body: "Ask for an 80G receipt with the name and address it should be made out to.",
   },
+];
+
+const BANK_LINES = [
+  BANK_DETAILS.accountName,
+  `A/c - ${BANK_DETAILS.accountNumber}`,
+  BANK_DETAILS.bank,
+  `IFSC: ${BANK_DETAILS.ifsc}`,
+  BANK_DETAILS.branch,
 ];
 
 export default function DonatePage() {
@@ -129,24 +132,12 @@ export default function DonatePage() {
                 </div>
               </div>
 
-              <div className="mt-12 border-l-2 border-saffron pl-5">
-                <h2 className="font-display text-2xl leading-snug tracking-[-0.02em]">
-                  Why we do not publish bank details here.
-                </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">
-                  A public page is easy to copy. To prevent misdirection, we
-                  send the trust’s verified transfer details directly in reply
-                  to your enquiry. You will always be writing to a real person
-                  at {ORG.email}.
-                </p>
-              </div>
-
               <div className="mt-12 flex flex-wrap items-center gap-3 border-t border-rule pt-6">
                 <Link href="/impact" className="btn btn-sm btn-outline">
                   See the record
                 </Link>
                 <a
-                  href={`mailto:${ORG.email}?subject=Donation%20enquiry%20%E2%80%94%20Sahaara%20Sangati`}
+                  href={`mailto:${ORG.email}?subject=Donation%20receipt%20%E2%80%94%20Sahaara%20Sangati`}
                   className="btn btn-sm btn-outline"
                 >
                   Email the team
@@ -156,7 +147,56 @@ export default function DonatePage() {
 
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-32">
-                <DonationForm />
+                <div className="border border-rule border-l-4 border-l-saffron bg-paper-deep p-6 sm:p-8">
+                  <p className="eyebrow text-saffron">Give directly</p>
+                  <h2 className="mt-4 font-display text-3xl tracking-[-0.02em] sm:text-4xl">
+                    Payment details.
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                    Scan the UPI QR code or use the bank details below. After
+                    you give, email us the transaction reference so we can send
+                    your 80G receipt.
+                  </p>
+
+                  <div className="mx-auto mt-6 max-w-[18rem] border-2 border-ink bg-paper p-2 shadow-[5px_5px_0_var(--color-paper-dark)]">
+                    <Image
+                      src={BANK_DETAILS.qr}
+                      alt="Kotak Mahindra Bank UPI QR code to pay Sahaara Sangati"
+                      width={1080}
+                      height={1600}
+                      sizes="(min-width: 1024px) 18rem, 70vw"
+                      className="h-auto w-full"
+                    />
+                  </div>
+
+                  <ul className="mt-7 border-t border-rule">
+                    {BANK_LINES.map((line) => (
+                      <li
+                        key={line}
+                        className="border-b border-rule py-2.5 text-sm font-medium text-ink"
+                      >
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <a
+                    href={`mailto:${ORG.email}?subject=Donation%20receipt%20%E2%80%94%20Sahaara%20Sangati`}
+                    className="btn btn-solid mt-6 w-full"
+                  >
+                    Email payment reference
+                  </a>
+
+                  <p className="mt-4 text-xs leading-relaxed text-ink-soft">
+                    Prefer email?{" "}
+                    <a
+                      href={`mailto:${ORG.email}`}
+                      className="break-words text-saffron underline decoration-saffron/35 underline-offset-4"
+                    >
+                      {ORG.email}
+                    </a>
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -171,6 +211,9 @@ export default function DonatePage() {
               <h2 className="display-md mt-3">Time and partnership matter too.</h2>
             </div>
             <div className="flex flex-wrap gap-3">
+              <Link href="/" className="btn btn-outline">
+                Back to home page
+              </Link>
               <Link href="/get-involved/volunteer" className="btn btn-outline">
                 Volunteer
               </Link>

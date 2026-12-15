@@ -106,7 +106,7 @@ const SECTIONS = [
         label: "Donate",
         href: "/donate",
         description:
-          "How to request verified transfer details and an 80G receipt.",
+          "UPI QR code, bank details and how to get an 80G receipt.",
       },
     ],
   },

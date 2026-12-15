@@ -158,9 +158,9 @@ export default function ProgramsPage() {
                           </p>
                           <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/70">
                             Families living with HIV have reason to fear
-                            exposure. A photograph can identify a person,
-                            a household, a child’s school. So we do not publish
-                            one. Their dignity comes before our documentation.
+                            exposure. We do not publish names or identifying
+                            details, and faces in our photographs are blurred.
+                            Their dignity comes before our documentation.
                           </p>
                         </div>
 

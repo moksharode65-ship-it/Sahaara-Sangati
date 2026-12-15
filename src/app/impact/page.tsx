@@ -3,9 +3,10 @@ import Link from "next/link";
 
 import { LatestFieldNotes } from "@/components/latest-field-notes";
 import { PageHero } from "@/components/page-hero";
-import { Photo } from "@/components/photo";
+import { PhotoGroup } from "@/components/photo-group";
 import { SectionHeading } from "@/components/section-heading";
 import { CHANDANSAR } from "@/data/chandansar";
+import { GALLERY } from "@/data/gallery";
 import { FIELD_RECORD } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -162,36 +163,57 @@ export default function ImpactPage() {
         <div className="container-page py-16 md:py-24">
           <SectionHeading index="04" label="Field record" />
 
-          <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-7">
-              <Photo
-                src="/images/field/balwadi.jpg"
-                alt="Children writing in notebooks on a mat during an outdoor balwadi session"
-                caption="Balwadi session at Dumping Ground, with the Sahaara Sangati banner behind."
-                index="Fig. 01"
-                aspect="aspect-[3/2]"
-                sizes="(min-width: 1024px) 55vw, 100vw"
-              />
-              <div className="mt-7 grid gap-7 sm:grid-cols-2">
-                <Photo
-                  src="/images/field/kites.jpg"
-                  alt="Children holding coloured paper kites made for Makar Sankranti"
-                  caption="Makar Sankranti kites, made and held up by the children."
-                  index="Fig. 02"
-                  aspect="aspect-[4/3]"
-                  sizes="(min-width: 640px) 27vw, 100vw"
-                />
-                <Photo
-                  src="/images/field/skills.jpg"
-                  alt="Adolescent girls gathered in a circle during a life-skills session"
-                  caption="A life-skills session with adolescent girls from the community."
-                  index="Fig. 03"
-                  aspect="aspect-[4/3]"
-                  sizes="(min-width: 640px) 27vw, 100vw"
-                />
-              </div>
-            </div>
+          <PhotoGroup
+            className="mt-10"
+            index="Fig. 01"
+            caption={GALLERY.ration4.caption}
+            photos={[
+              {
+                src: GALLERY.ration4.src,
+                alt: GALLERY.ration4.alt,
+                aspect: "aspect-[16/9]",
+                className: "col-span-2 sm:col-span-6",
+                sizes: "(min-width: 1280px) 1200px, 100vw",
+              },
+              {
+                src: GALLERY.ration2.src,
+                alt: GALLERY.ration2.alt,
+                aspect: "aspect-[4/3]",
+                className: "col-span-1 sm:col-span-3",
+                sizes: "(min-width: 640px) 45vw, 50vw",
+              },
+              {
+                src: GALLERY.ration3.src,
+                alt: GALLERY.ration3.alt,
+                aspect: "aspect-[4/3]",
+                className: "col-span-1 sm:col-span-3",
+                sizes: "(min-width: 640px) 45vw, 50vw",
+              },
+              {
+                src: GALLERY.ration1.src,
+                alt: GALLERY.ration1.alt,
+                aspect: "aspect-[3/4]",
+                className: "col-span-1 sm:col-span-2",
+                sizes: "(min-width: 640px) 30vw, 50vw",
+              },
+              {
+                src: GALLERY.ration5.src,
+                alt: GALLERY.ration5.alt,
+                aspect: "aspect-[3/4]",
+                className: "col-span-1 sm:col-span-2",
+                sizes: "(min-width: 640px) 30vw, 50vw",
+              },
+              {
+                src: GALLERY.ration6.src,
+                alt: GALLERY.ration6.alt,
+                aspect: "aspect-[3/4]",
+                className: "col-span-1 sm:col-span-2",
+                sizes: "(min-width: 640px) 30vw, 50vw",
+              },
+            ]}
+          />
 
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
               <p className="eyebrow text-saffron">January 2023</p>
               <h2 className="display-md mt-4">
@@ -202,8 +224,10 @@ export default function ImpactPage() {
                 ordinary and specific: a class on a mat, a kite, a meeting, a
                 bag of ration.
               </p>
+            </div>
 
-              <ol className="mt-8 border-t border-rule">
+            <div className="lg:col-span-6 lg:col-start-7">
+              <ol className="border-t border-rule">
                 {FIELD_RECORD.map((item) => (
                   <li
                     key={item.number}
@@ -228,40 +252,13 @@ export default function ImpactPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-7 md:grid-cols-3">
-            <Photo
-              src="/images/field/ration.jpg"
-              alt="Women holding ration packets at a distribution supported by Rise Against Hunger India"
-              caption="Monthly ration distribution, supported by Rise Against Hunger India."
-              index="Fig. 04"
-              aspect="aspect-[4/3]"
-              sizes="(min-width: 768px) 30vw, 100vw"
-            />
-            <Photo
-              src="/images/field/awareness.jpg"
-              alt="A large community gathering addressed by a volunteer with a microphone"
-              caption="A community awareness gathering addressed by a Sahaara Sangati volunteer."
-              index="Fig. 05"
-              aspect="aspect-[4/3]"
-              sizes="(min-width: 768px) 30vw, 100vw"
-            />
-            <Photo
-              src="/images/field/women-safety.jpg"
-              alt="Participants at a women's safety stakeholders' meeting in Vasai"
-              caption="Women’s safety stakeholders’ meeting, Vasai, 31 January 2023."
-              index="Fig. 06"
-              aspect="aspect-[4/3]"
-              sizes="(min-width: 768px) 30vw, 100vw"
-            />
-          </div>
-
           <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-rule pt-6 sm:flex-row sm:items-end">
             <div>
               <p className="eyebrow text-ink-soft">Source document</p>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">
                 Community Development Program, Nallasopara — report for January
-                2023. The photographs on this page are taken from that public
-                report.
+                2023. The photographs on this page are from Sahaara Sangati’s
+                own archive.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -277,6 +274,69 @@ export default function ImpactPage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section
+        id="world-aids-day"
+        className="scroll-mt-32 border-b border-rule bg-cream"
+      >
+        <div className="container-page py-16 md:py-20">
+          <SectionHeading index="—" label="World AIDS Day" />
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <h2 className="display-md lg:col-span-7">
+              A rally and a street play, 1 December 2022.
+            </h2>
+            <p className="text-sm leading-relaxed text-ink-soft lg:col-span-5">
+              On World AIDS Day, the team walked through Virar and Nalasopara
+              with placards and performed a street play. The photographs below
+              are from the day.
+            </p>
+          </div>
+
+          <PhotoGroup
+            className="mt-10"
+            index="Fig. 02"
+            caption={GALLERY.rally1.caption}
+            photos={[
+              {
+                src: GALLERY.rally1.src,
+                alt: GALLERY.rally1.alt,
+                aspect: "aspect-[16/9]",
+                className: "col-span-2 sm:col-span-6",
+                sizes: "(min-width: 1280px) 1200px, 100vw",
+              },
+              {
+                src: GALLERY.rally2.src,
+                alt: GALLERY.rally2.alt,
+                aspect: "aspect-[4/3]",
+                className: "col-span-1 sm:col-span-2",
+                sizes: "(min-width: 640px) 30vw, 50vw",
+              },
+              {
+                src: GALLERY.rally3.src,
+                alt: GALLERY.rally3.alt,
+                aspect: "aspect-[4/3]",
+                className: "col-span-1 sm:col-span-2",
+                sizes: "(min-width: 640px) 30vw, 50vw",
+              },
+              {
+                src: GALLERY.rally4.src,
+                alt: GALLERY.rally4.alt,
+                aspect: "aspect-[4/3]",
+                className: "col-span-1 sm:col-span-2",
+                sizes: "(min-width: 640px) 30vw, 50vw",
+              },
+              {
+                src: GALLERY.rally5.src,
+                alt: GALLERY.rally5.alt,
+                aspect: "aspect-[16/7]",
+                className: "col-span-2 sm:col-span-6",
+                sizes: "(min-width: 1280px) 1200px, 100vw",
+              },
+            ]}
+          />
         </div>
       </section>
 
@@ -327,36 +387,7 @@ export default function ImpactPage() {
           </p>
 
           <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-7">
-              <Photo
-                src={CHANDANSAR.images.study.src}
-                alt={CHANDANSAR.images.study.alt}
-                caption={CHANDANSAR.images.study.caption}
-                index="Fig. 07"
-                aspect="aspect-[3/2]"
-                sizes="(min-width: 1024px) 55vw, 100vw"
-              />
-              <div className="mt-7 grid gap-7 sm:grid-cols-2">
-                <Photo
-                  src={CHANDANSAR.images.health.src}
-                  alt={CHANDANSAR.images.health.alt}
-                  caption={CHANDANSAR.images.health.caption}
-                  index="Fig. 08"
-                  aspect="aspect-[4/3]"
-                  sizes="(min-width: 640px) 27vw, 100vw"
-                />
-                <Photo
-                  src={CHANDANSAR.images.independence.src}
-                  alt={CHANDANSAR.images.independence.alt}
-                  caption={CHANDANSAR.images.independence.caption}
-                  index="Fig. 09"
-                  aspect="aspect-[4/3]"
-                  sizes="(min-width: 640px) 27vw, 100vw"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-8">
               <h3 className="font-display text-3xl tracking-[-0.03em]">
                 What the year contained.
               </h3>

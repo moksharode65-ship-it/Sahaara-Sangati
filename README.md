@@ -2,7 +2,7 @@
 
 A complete redesign of the Sahaara Sangati website — a secular, non-governmental organisation working alongside families in the Vasai–Virar region since 2002.
 
-The design is built as a **field journal** using the official logo palette — cream paper, near-black ink, vivid orange, leaf green and a blue-violet accent — with editorial typography, numbered sections, hairline rules, flat colour panels, outlined offset-shadow buttons and the organisation's own photographs. No stock imagery, no invented statistics, no placeholder payment details.
+The design is built as a **field journal** using the official logo palette — cream paper, near-black ink, vivid orange, leaf green and a blue-violet accent — with editorial typography, numbered sections, hairline rules, flat colour panels, outlined offset-shadow buttons and the organisation's own photographs. No stock imagery, no invented statistics; payment details come directly from the organisation, and faces in photographs are blurred.
 
 ## Run it locally (Windows)
 
@@ -76,7 +76,7 @@ This is deliberate: the site has no backend, no database and no third-party form
 - The HIV care programme deliberately has no photograph, to protect the privacy of families.
 - The tagline follows the official banner: **We dream. We care. We share.** / **साथ संवरना सपने साकार करना**. It is set in the header, the Home hero and the footer.
 - The organisation profile supplied in `new things/Sahaara Profile.docx` is published as `public/documents/sahaara-sangati-profile.docx`, summarised on About and offered on Resources. The profile’s “established 2012” and “around 150 people living with HIV” are treated as current facts; 2002 remains the year the work began.
-- No phone number, bank account, UPI ID or QR code is shown because those details were not verified. The donate page requests them by email instead.
+- No phone number is shown. The donate page displays the trust's Kotak Mahindra Bank account details and UPI QR code from the supplied card, and asks donors to email their transaction reference for an 80G receipt.
 
 ### Editing content
 

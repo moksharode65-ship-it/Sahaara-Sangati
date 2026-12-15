@@ -47,7 +47,7 @@ export const PROGRAM_CONTENT: Record<string, ProgramContent> = {
       },
       {
         title: "Family support",
-        body: "Monthly ration and grocery support for households in crisis, including a distribution supported by Rise Against Hunger India.",
+        body: "Monthly ration and grocery support for households in crisis, including distributions supported by Rise Against Hunger India and Seven Islands Shipping Company.",
       },
       {
         title: "Days that belong to the community",
@@ -128,7 +128,7 @@ export const PROGRAM_CONTENT: Record<string, ProgramContent> = {
     fieldNote: {
       label: "Privacy first",
       title: "Dignity before documentation.",
-      body: "A photograph can identify a person, a household, a child’s school. We do not publish names, faces or identifying details of the people we walk with. Their dignity comes before our documentation.",
+      body: "We do not publish names or identifying details of the people we walk with, and faces in photographs are blurred. Their dignity comes before our documentation.",
     },
     help: [
       {

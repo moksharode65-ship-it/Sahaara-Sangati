@@ -30,7 +30,7 @@ const SECTIONS = [
     id: "photographs",
     title: "Photographs and consent",
     paragraphs: [
-      "Photographs on this site come from Sahaara Sangati’s public field report or its own archive. This site does not name children in programme photographs.",
+      "Photographs on this site come from Sahaara Sangati’s own archive, with faces blurred. This site does not name children in programme photographs.",
       "If you appear in a photograph and want it removed, write to us with the page and a description of the image. We will remove it or explain what we can do.",
     ],
   },
@@ -38,7 +38,7 @@ const SECTIONS = [
     id: "donations",
     title: "Donations",
     paragraphs: [
-      "We do not collect card, UPI or bank details on this website. If you enquire about giving, we reply by email with the trust’s verified transfer details.",
+      "The giving page shows the trust’s UPI QR code and bank details so you can give directly through your own payment app. We do not process payments or collect card, UPI or bank details on this website.",
       "Donation records are kept so that we can issue an 80G receipt and account for the funds. Ask us if you need to know what we hold about your gift.",
     ],
   },

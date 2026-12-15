@@ -19,7 +19,7 @@ const REPORT_CONTENTS = [
   "Life-skills sessions with adolescent girls",
   "Makar Sankranti and Republic Day celebrations",
   "Women’s safety stakeholders’ meeting, Vasai",
-  "Grocery support, including Rise Against Hunger India",
+  "Grocery support, including Rise Against Hunger India and Seven Islands Shipping Company",
   "Gujarat mission, 5–8 January 2023",
 ];
 
@@ -44,7 +44,7 @@ const GOVERNANCE = [
 const REQUESTS = [
   {
     title: "For donors",
-    body: "Ask for verified transfer details, an 80G receipt, or the trust’s registration information.",
+    body: "Find our UPI QR code and bank details on the giving page, or ask for an 80G receipt and the trust’s registration information.",
     subject: "Donor document request",
     action: "Request donor information",
   },
@@ -93,8 +93,8 @@ export default function ResourcesPage() {
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft">
                   The organisation’s public report for the month: a balwadi, a
-                  kite, a meeting, a bag of ration. Several photographs on this
-                  site come from it.
+                  kite, a meeting, a bag of ration. The Impact page carries the
+                  same record in text.
                 </p>
 
                 <ul className="mt-5 grid flex-1 gap-x-6 gap-y-2 border-t border-rule pt-4 sm:grid-cols-2">
@@ -246,8 +246,9 @@ export default function ResourcesPage() {
                 ))}
               </dl>
               <p className="mt-4 text-xs leading-relaxed text-ink-soft">
-                We do not publish beneficiary names, faces or identifying
-                details. Requests for those will be declined.
+                We do not publish beneficiary names or identifying details,
+                and faces in photographs are blurred. Requests for identifying
+                details will be declined.
               </p>
             </div>
           </div>

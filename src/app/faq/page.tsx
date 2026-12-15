@@ -46,10 +46,10 @@ const FAQ_SCHEMA = {
     },
     {
       "@type": "Question",
-      name: "Why are bank details not published on the website?",
+      name: "Where can I find the bank details for giving?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A public page is easy to copy. To prevent misdirection, we send the trust's verified transfer details directly in reply to your enquiry.",
+        text: "The giving page shows the trust's UPI QR code and bank details directly: Sahaara Sangati, A/c 5311569437, Kotak Mahindra Bank, IFSC KKBK0000957, Mumbai - 400001.",
       },
     },
     {
@@ -57,7 +57,7 @@ const FAQ_SCHEMA = {
       name: "Will I get an 80G receipt?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Sahaara Sangati has had 80G certification since 2016. Ask for a receipt in your donation email and include the name and address you want it made out to.",
+        text: "Sahaara Sangati has had 80G certification since 2016. After you give, email your transaction reference with the name and address you want the receipt made out to.",
       },
     },
     {
@@ -65,7 +65,7 @@ const FAQ_SCHEMA = {
       name: "Do you collect card, UPI or bank details on this site?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. The website does not collect payment details. The donation form opens your email app; nothing you type is stored by this website.",
+        text: "No. The website shows the trust's UPI QR code and bank details but does not process payments or collect payment details. Your transfer happens in your own UPI or banking app.",
       },
     },
     {
@@ -158,19 +158,26 @@ const SECTIONS: FaqSection[] = [
     intro: "The practical questions that come before a transfer.",
     items: [
       {
-        question: "Why are bank details not published on the website?",
+        question: "Where can I find the bank details for giving?",
         answer: (
           <>
-            A public page is easy to copy. To prevent misdirection, we send the
-            trust&rsquo;s verified transfer details directly in reply to your
-            enquiry. You will always be writing to a real person at{" "}
+            The{" "}
+            <Link
+              href="/donate"
+              className="text-saffron underline decoration-saffron/35 underline-offset-4"
+            >
+              giving page
+            </Link>{" "}
+            shows our UPI QR code and bank details directly: Sahaara Sangati,
+            A/c 5311569437, Kotak Mahindra Bank, IFSC KKBK0000957, Mumbai -
+            400001. You pay through your own UPI or banking app and can email{" "}
             <a
               href={`mailto:${ORG.email}`}
               className="text-saffron underline decoration-saffron/35 underline-offset-4"
             >
               {ORG.email}
-            </a>
-            .
+            </a>{" "}
+            with any questions.
           </>
         ),
       },
@@ -178,9 +185,10 @@ const SECTIONS: FaqSection[] = [
         question: "Will I get an 80G receipt?",
         answer: (
           <>
-            Sahaara Sangati has had 80G certification since 2016. Ask for a
-            receipt in your donation email and include the name and address you
-            want it made out to. We will confirm what we need. See the{" "}
+            Sahaara Sangati has had 80G certification since 2016. After you
+            give, email your transaction reference and include the name and
+            address you want the receipt made out to. We will confirm what we
+            need. See the{" "}
             <Link
               href="/donate"
               className="text-saffron underline decoration-saffron/35 underline-offset-4"
@@ -194,7 +202,7 @@ const SECTIONS: FaqSection[] = [
       {
         question: "Do you collect card, UPI or bank details on this site?",
         answer:
-          "No. The website does not collect payment details. The donation form opens your email app; nothing you type is stored by this website.",
+          "No. The website shows the trust's UPI QR code and bank details but does not process payments or collect payment details. Your transfer happens in your own UPI or banking app.",
       },
       {
         question: "Where does the money go?",

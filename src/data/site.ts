@@ -1,3 +1,12 @@
+export const BANK_DETAILS = {
+  accountName: "Sahaara Sangati",
+  accountNumber: "5311569437",
+  bank: "Kotak Mahindra Bank",
+  ifsc: "KKBK0000957",
+  branch: "Mumbai - 400001",
+  qr: "/images/payment-qr.jpeg",
+} as const;
+
 export const ORG = {
   name: "Sahaara Sangati",
   strapline: "Supporting Communities. Empowering Lives.",
@@ -191,7 +200,7 @@ export const FIELD_RECORD = [
     number: "06",
     title: "Grocery support",
     description:
-      "Monthly ration distribution for families in crisis, including a distribution supported by Rise Against Hunger India.",
+      "Monthly ration distribution for families in crisis, including distributions supported by Rise Against Hunger India and Seven Islands Shipping Company.",
   },
   {
     number: "07",

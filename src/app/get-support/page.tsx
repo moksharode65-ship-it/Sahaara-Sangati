@@ -169,10 +169,9 @@ export default function GetSupportPage() {
                   email goes from your own mail app to the team’s inbox.
                 </p>
                 <p>
-                  We do not publish names, faces or identifying details of the
-                  people we walk with. A photograph can identify a person, a
-                  household, a child’s school. Their dignity comes before our
-                  documentation.
+                  We do not publish names or identifying details of the people
+                  we walk with, and faces in photographs are blurred. Their
+                  dignity comes before our documentation.
                 </p>
                 <p>
                   If you are writing about someone else, ask their permission

@@ -1,3 +1,5 @@
+import { GALLERY } from "@/data/gallery";
+
 export type FieldNoteKind =
   | "Community"
   | "Celebration"
@@ -51,13 +53,6 @@ export const FIELD_NOTES: FieldNote[] = [
       "On 31 January 2023, Sahaara Sangati took part in a women’s safety stakeholders’ meeting in Vasai. The meeting brought together people working on the issue across the region.",
       "It was one of several points of contact with women and girls that month, alongside life-skills sessions with adolescent girls in the community.",
     ],
-    image: {
-      src: "/images/field/women-safety.jpg",
-      alt: "Participants seated at a women’s safety stakeholders’ meeting in Vasai",
-      caption:
-        "Women’s safety stakeholders’ meeting, Vasai, 31 January 2023.",
-      aspect: "aspect-[16/9]",
-    },
     source: {
       document: "Community Development Program, Nallasopara — January 2023",
       pages: "p. 8",
@@ -76,13 +71,6 @@ export const FIELD_NOTES: FieldNote[] = [
       "Seventy-five children took part in the Republic Day programme at Chandansar with their teachers and volunteers. The report records that the children participated in batches.",
       "It was one of three celebrations recorded in the centre’s year, alongside Independence Day in August and Diwali later in the year.",
     ],
-    image: {
-      src: "/images/field/chandansar-republic-group.jpg",
-      alt: "Children seated on mats with Indian flags at the Chandansar Republic Day programme",
-      caption:
-        "Republic Day at Chandansar, 26 January 2023. Seventy-five children took part in batches.",
-      aspect: "aspect-[4/3]",
-    },
     source: {
       document: "Chandansar yearly report, 2022–23",
       pages: "p. 10",
@@ -100,12 +88,6 @@ export const FIELD_NOTES: FieldNote[] = [
       "The January 2023 Nallasopara report records Makar Sankranti celebrations at both balwadis: Dumping Ground and Ekta Nagar.",
       "The children made paper kites for the festival. The photographs show them holding the kites up together.",
     ],
-    image: {
-      src: "/images/field/kites.jpg",
-      alt: "Children holding up coloured paper kites made for Makar Sankranti",
-      caption: "Makar Sankranti kites made by the children, January 2023.",
-      aspect: "aspect-[2/1]",
-    },
     source: {
       document: "Community Development Program, Nallasopara — January 2023",
       pages: "pp. 6–7",
@@ -125,11 +107,10 @@ export const FIELD_NOTES: FieldNote[] = [
       "The day sits within the organisation’s wider awareness work on health and HIV, alongside counselling and care for people living with HIV and affected families.",
     ],
     image: {
-      src: "/images/field/chandansar-rally.jpg",
-      alt: "Sahaara Sangati staff and volunteers walking in a World AIDS Day rally with a banner and red ribbons",
-      caption:
-        "World AIDS Day awareness rally, Virar and Nalasopara, 1 December 2022.",
-      aspect: "aspect-[3/2]",
+      src: GALLERY.rally4.src,
+      alt: GALLERY.rally4.alt,
+      caption: GALLERY.rally4.caption,
+      aspect: GALLERY.rally4.aspect,
     },
     source: {
       document: "Chandansar yearly report, 2022–23",
@@ -148,12 +129,6 @@ export const FIELD_NOTES: FieldNote[] = [
       "The centre held a camp to help people from the community apply for Ayushman cards and register for eShram cards. Ninety-one people were helped with Ayushman applications; thirty-two registered for eShram.",
       "The figures describe the 2022–23 year at Chandansar. They are not current counts and are not added to the organisation-wide totals.",
     ],
-    image: {
-      src: "/images/field/chandansar-health-camp.jpg",
-      alt: "People seated at desks at the Chandansar health-entitlement camp",
-      caption: "The Ayushman and eShram camp at Chandansar, 2022–23.",
-      aspect: "aspect-[2/1]",
-    },
     source: {
       document: "Chandansar yearly report, 2022–23",
       pages: "p. 6",
@@ -172,13 +147,6 @@ export const FIELD_NOTES: FieldNote[] = [
       "The report records that parents were encouraged to support their children’s studies, and that they were happy the children were studying regularly instead of roaming. The social worker also counselled parents and children.",
       "Six girls from Chandansar attended a meeting for adolescent girls at Dahisar with Suchita Banerjee.",
     ],
-    image: {
-      src: "/images/field/chandansar-parents-meeting.jpg",
-      alt: "Parents seated in rows at a Chandansar parents’ meeting",
-      caption:
-        "A parents’ meeting at Chandansar. Twenty-three parents came first; thirty came the next time.",
-      aspect: "aspect-[2/1]",
-    },
     source: {
       document: "Chandansar yearly report, 2022–23",
       pages: "pp. 7, 11–12",
@@ -196,13 +164,6 @@ export const FIELD_NOTES: FieldNote[] = [
       "Forty families in Jivdani Pada received khichadi packets through Rise Against Hunger. Jivdani Pada is a new area in Virar East.",
       "The team surveyed the neighbourhood during the year for a new preschool and study class. The report does not record a start date for the new classes.",
     ],
-    image: {
-      src: "/images/field/chandansar-khichdi.jpg",
-      alt: "Women gathered around khichadi distribution packets in Jivdani Pada",
-      caption:
-        "Khichadi packets for forty families in Jivdani Pada, through Rise Against Hunger.",
-      aspect: "aspect-[4/3]",
-    },
     source: {
       document: "Chandansar yearly report, 2022–23",
       pages: "pp. 14–15",

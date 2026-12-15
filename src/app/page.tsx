@@ -5,8 +5,10 @@ import { ArrowLink } from "@/components/arrow-link";
 import { BloomMotif } from "@/components/brand-motif";
 import { LatestFieldNotes } from "@/components/latest-field-notes";
 import { Photo } from "@/components/photo";
+import { PhotoGroup } from "@/components/photo-group";
 import { SectionHeading } from "@/components/section-heading";
 import { CHANDANSAR } from "@/data/chandansar";
+import { GALLERY } from "@/data/gallery";
 import { ORG, PROGRAMS } from "@/data/site";
 
 const LEDGER = [
@@ -129,8 +131,8 @@ export default function HomePage() {
                 <div className="border-2 border-ink bg-cream p-2 shadow-[7px_7px_0_var(--color-ink)]">
                   <div className="relative aspect-[4/3] overflow-hidden border border-ink bg-paper-deep">
                     <Image
-                      src="/images/school-bags.jpg"
-                      alt="Children and volunteers holding new school bags distributed by Sahaara Sangati in Nallasopara"
+                      src={GALLERY.ration4.src}
+                      alt={GALLERY.ration4.alt}
                       fill
                       priority
                       sizes="(min-width: 1024px) 46vw, 100vw"
@@ -142,10 +144,7 @@ export default function HomePage() {
                   <span className="shrink-0 font-semibold tabular-nums text-saffron">
                     Fig. 01
                   </span>
-                  <span>
-                    School bags for children at Nallasopara, before the academic
-                    year. From the organisation’s archive.
-                  </span>
+                  <span>{GALLERY.ration4.caption}</span>
                 </figcaption>
               </figure>
 
@@ -153,15 +152,15 @@ export default function HomePage() {
                 <figure className="pin self-start border-2 border-ink bg-cream p-2 shadow-[5px_5px_0_var(--color-paper-dark)]">
                   <div className="relative aspect-[4/5] overflow-hidden border border-ink bg-paper-deep">
                     <Image
-                      src="/images/field/community-circle.jpg"
-                      alt="Women and children seated in a circle on mats during a community session"
+                      src={GALLERY.ration5.src}
+                      alt={GALLERY.ration5.alt}
                       fill
                       sizes="(min-width: 1024px) 23vw, 50vw"
                       className="object-cover"
                     />
                   </div>
                   <figcaption className="mt-2 text-[9px] font-semibold uppercase leading-snug tracking-[0.13em] text-ink-soft">
-                    A community circle, Nallasopara
+                    Ration distribution, Sahaara Sangati centre
                   </figcaption>
                 </figure>
 
@@ -169,15 +168,15 @@ export default function HomePage() {
                   <figure className="border-2 border-ink bg-grass p-2 shadow-[5px_5px_0_var(--color-ink)]">
                     <div className="relative aspect-[4/3] overflow-hidden border border-ink bg-paper-deep">
                       <Image
-                        src="/images/field/kites.jpg"
-                        alt="Children holding up coloured paper kites made for Makar Sankranti"
+                        src="/images/field/balwadi.jpg"
+                        alt="Children writing in notebooks on a mat during an outdoor balwadi session"
                         fill
                         sizes="(min-width: 1024px) 22vw, 48vw"
                         className="object-cover"
                       />
                     </div>
                     <figcaption className="mt-2 text-[9px] font-semibold uppercase leading-snug tracking-[0.13em] text-ink">
-                      Makar Sankranti · 2023
+                      Balwadi session · Dumping Ground
                     </figcaption>
                   </figure>
 
@@ -343,35 +342,34 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-12">
-            <Photo
-              className="sm:col-span-5"
-              src="/images/field/balwadi.jpg"
-              alt="Children writing in notebooks during an outdoor balwadi session"
-              caption="A balwadi session on a mat beside the community, with the Sahaara Sangati banner behind."
-              index="Fig. 02"
-              aspect="aspect-[4/3]"
-              sizes="(min-width: 640px) 40vw, 100vw"
-            />
-            <Photo
-              className="sm:col-span-4 sm:mt-12"
-              src="/images/field/kites.jpg"
-              alt="Children holding up coloured paper kites made for Makar Sankranti"
-              caption="Makar Sankranti kites made by children, January 2023."
-              index="Fig. 03"
-              aspect="aspect-[4/3]"
-              sizes="(min-width: 640px) 30vw, 100vw"
-            />
-            <Photo
-              className="sm:col-span-3 sm:mt-24"
-              src="/images/field/ration.jpg"
-              alt="Women holding ration packets at a distribution supported by Rise Against Hunger India"
-              caption="Monthly ration distribution, supported by Rise Against Hunger India."
-              index="Fig. 04"
-              aspect="aspect-[4/3]"
-              sizes="(min-width: 640px) 24vw, 100vw"
-            />
-          </div>
+          <PhotoGroup
+            className="mt-14"
+            index="Fig. 02"
+            caption="Community sessions, awareness work and life-skills sessions across the region."
+            photos={[
+              {
+                src: "/images/field/teaching.jpg",
+                alt: "A Sahaara Sangati teacher speaking to a large group of children seated on mats in the community",
+                aspect: "aspect-[4/3]",
+                className: "col-span-2 sm:col-span-2",
+                sizes: "(min-width: 640px) 28vw, 100vw",
+              },
+              {
+                src: "/images/field/awareness.jpg",
+                alt: "A Sahaara Sangati volunteer addressing a large community gathering in a hall",
+                aspect: "aspect-[4/3]",
+                className: "col-span-1 sm:col-span-2",
+                sizes: "(min-width: 640px) 28vw, 50vw",
+              },
+              {
+                src: "/images/field/skills.jpg",
+                alt: "A circle of adolescent girls in a life-skills session, looking at a phone together",
+                aspect: "aspect-[4/3]",
+                className: "col-span-1 sm:col-span-2",
+                sizes: "(min-width: 640px) 28vw, 50vw",
+              },
+            ]}
+          />
         </div>
       </section>
 
@@ -449,8 +447,8 @@ export default function HomePage() {
               <Photo
                 src="/images/field/women-safety.jpg"
                 alt="Participants at a women's safety stakeholders' meeting in Vasai, January 2023"
-                caption="Stakeholders’ meeting on women’s safety, Vasai, 31 January 2023."
-                index="Fig. 05"
+                caption="Stakeholders' meeting on women's safety, Vasai, 31 January 2023."
+                index="Fig. 03"
                 aspect="aspect-[4/3]"
                 sizes="(min-width: 1024px) 48vw, 100vw"
               />
@@ -560,26 +558,6 @@ export default function HomePage() {
                 ))}
               </dl>
 
-              <div className="mt-8 grid grid-cols-12 gap-5 sm:gap-7">
-                <Photo
-                  className="col-span-12 sm:col-span-7"
-                  src={CHANDANSAR.images.preschool.src}
-                  alt={CHANDANSAR.images.preschool.alt}
-                  caption={CHANDANSAR.images.preschool.caption}
-                  index="Fig. 06"
-                  aspect="aspect-[3/2]"
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                />
-                <Photo
-                  className="col-span-12 sm:col-span-5"
-                  src={CHANDANSAR.images.republic.src}
-                  alt={CHANDANSAR.images.republic.alt}
-                  caption={CHANDANSAR.images.republic.caption}
-                  index="Fig. 07"
-                  aspect="aspect-[4/3]"
-                  sizes="(min-width: 1024px) 26vw, 100vw"
-                />
-              </div>
             </div>
           </div>
         </div>
@@ -622,7 +600,7 @@ export default function HomePage() {
                 title: "Give",
                 body: "Fund the ordinary costs: ration, medicine, school materials and training.",
                 href: "/donate",
-                cta: "Request giving details",
+                cta: "See giving details",
               },
             ].map((item, index) => (
               <Link

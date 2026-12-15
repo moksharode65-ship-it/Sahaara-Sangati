@@ -4,13 +4,6 @@ export type ChandansarFact = {
   note: string;
 };
 
-export type ChandansarImage = {
-  src: string;
-  alt: string;
-  caption: string;
-  aspect: string;
-};
-
 /**
  * Verified from the Chandansar yearly report, 2022–23 (15 public pages,
  * excluding the final contact and bank-details page).
@@ -92,76 +85,4 @@ export const CHANDANSAR = {
       body: "On 1 December, World AIDS Day, the team held an awareness rally and street play in Virar and Nalasopara. A computer donated by retired inspector Suresh Ingle, in memory of his late wife Kamal, made free computer-training classes possible; rice, oil, dal and papad came from Mr Chandrakant Ghodse in December 2022 for the Sahaara Kiran project.",
     },
   ],
-  images: {
-    preschool: {
-      src: "/images/field/chandansar-preschool.jpg",
-      alt: "Young children at low tables in the Chandansar preschool room",
-      caption:
-        "The Chandansar preschool: twenty-five children enrolled in 2022–23.",
-      aspect: "aspect-[3/2]",
-    },
-    study: {
-      src: "/images/field/chandansar-study-class.jpg",
-      alt: "Children writing in notebooks at tables during the Chandansar study class",
-      caption:
-        "The study class: fifty children, daily support after school.",
-      aspect: "aspect-[4/3]",
-    },
-    health: {
-      src: "/images/field/chandansar-health-camp.jpg",
-      alt: "People seated at desks at a health-entitlement camp in Chandansar",
-      caption:
-        "A camp for Ayushman and eShram cards. Ninety-one and thirty-two people were helped.",
-      aspect: "aspect-[16/9]",
-    },
-    independence: {
-      src: "/images/field/chandansar-independence.jpg",
-      alt: "Children in tricolour clothes holding flags at the Independence Day gathering",
-      caption:
-        "Independence Day, 15 August: a rally with fifty students.",
-      aspect: "aspect-[4/3]",
-    },
-    girls: {
-      src: "/images/field/chandansar-girls-meeting.jpg",
-      alt: "Adolescent girls seated around a table with a visitor at a meeting in Dahisar",
-      caption:
-        "Six girls from Chandansar at the adolescent girls’ meeting, Dahisar.",
-      aspect: "aspect-[4/3]",
-    },
-    republic: {
-      src: "/images/field/chandansar-republic.jpg",
-      alt: "Two children wearing tricolour clothes and holding the Indian flag",
-      caption:
-        "Republic Day: seventy-five children took part in batches.",
-      aspect: "aspect-[4/3]",
-    },
-    parents: {
-      src: "/images/field/chandansar-parents-meeting.jpg",
-      alt: "Parents seated in rows at a Chandansar parents’ meeting",
-      caption:
-        "Parents’ meeting: twenty-three parents first, thirty the next time.",
-      aspect: "aspect-[2/1]",
-    },
-    khichdi: {
-      src: "/images/field/chandansar-khichdi.jpg",
-      alt: "Women gathered around khichadi distribution packets in Jivdani Pada",
-      caption:
-        "Khichadi packets for forty families in Jivdani Pada, through Rise Against Hunger.",
-      aspect: "aspect-[4/3]",
-    },
-    diwali: {
-      src: "/images/field/chandansar-diwali.jpg",
-      alt: "Two women handing over clothes at the Chandansar Diwali celebration",
-      caption:
-        "Diwali: clothes and sweets for fifty students.",
-      aspect: "aspect-[2/1]",
-    },
-    rally: {
-      src: "/images/field/chandansar-rally.jpg",
-      alt: "World AIDS Day awareness rally with a Sahaara Sangati banner in the street",
-      caption:
-        "World AIDS Day, 1 December: an awareness rally in Virar and Nalasopara.",
-      aspect: "aspect-[3/2]",
-    },
-  } satisfies Record<string, ChandansarImage>,
 } as const;
