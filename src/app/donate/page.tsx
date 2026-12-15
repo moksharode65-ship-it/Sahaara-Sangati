@@ -43,8 +43,8 @@ const STEPS = [
   },
   {
     number: "02",
-    title: "Share the reference",
-    body: "Email us the transaction reference so we can thank you and prepare your receipt.",
+    title: "Send the screenshot",
+    body: "Email us a screenshot or image of your payment, along with the transaction reference, so we can thank you and prepare your receipt.",
   },
   {
     number: "03",
@@ -154,8 +154,9 @@ export default function DonatePage() {
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-ink-soft">
                     Scan the UPI QR code or use the bank details below. After
-                    you give, email us the transaction reference so we can send
-                    your 80G receipt.
+                    you give, email us a screenshot or image of the payment
+                    along with the transaction reference so we can send your
+                    80G receipt.
                   </p>
 
                   <div className="mx-auto mt-6 max-w-[18rem] border-2 border-ink bg-paper p-2 shadow-[5px_5px_0_var(--color-paper-dark)]">
@@ -184,8 +185,13 @@ export default function DonatePage() {
                     href={`mailto:${ORG.email}?subject=Donation%20receipt%20%E2%80%94%20Sahaara%20Sangati`}
                     className="btn btn-solid mt-6 w-full"
                   >
-                    Email payment reference
+                    Email payment screenshot
                   </a>
+
+                  <p className="mt-3 text-xs leading-relaxed text-ink-soft">
+                    Please attach the screenshot or image of your payment to the
+                    email.
+                  </p>
 
                   <p className="mt-4 text-xs leading-relaxed text-ink-soft">
                     Prefer email?{" "}
