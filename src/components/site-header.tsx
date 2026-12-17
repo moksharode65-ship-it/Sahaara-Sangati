@@ -71,7 +71,7 @@ export function SiteHeader() {
 
       <div className="bg-forest text-paper/80">
         <div className="container-page flex h-8 items-center justify-between gap-4 text-[9px] uppercase tracking-[0.16em]">
-          <p className="truncate">Naigaon · Vasai · Nallasopara · Chandansar · Virar</p>
+          <p className="truncate">Virar · Nallasopara · Vasai · Naigaon</p>
           <p className="hidden shrink-0 sm:block">
             Reg. No. {ORG.registration} · 80G since 2016
           </p>
