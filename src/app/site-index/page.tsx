@@ -46,7 +46,7 @@ const SECTIONS = [
       {
         label: "Board",
         href: "/board",
-        description: "The ten board members and the governance facts.",
+        description: "The five board members and the governance facts.",
       },
       {
         label: "Contact",

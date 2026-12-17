@@ -37,7 +37,7 @@ const GOVERNANCE = [
   { label: "Registration", value: ORG.registration },
   { label: "Trust registered", value: "2011" },
   { label: "80G certified", value: "Since 2016" },
-  { label: "Board", value: "10 members" },
+  { label: "Board", value: "5 members" },
   { label: "Service area", value: "5 areas, Vasai–Virar" },
 ];
 

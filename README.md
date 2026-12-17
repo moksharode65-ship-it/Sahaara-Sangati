@@ -45,7 +45,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `/get-support` | How families can ask for counselling, medical help, ration or school support |
 | `/donate` | Honest giving page with a donation enquiry form and 80G note |
 | `/contact` | Contact details and a dedicated message form |
-| `/board` | The ten board members, governance facts and the field report |
+| `/board` | The five board members, governance facts and the field report |
 | `/faq` | Practical answers about volunteering, giving, privacy and the website |
 | `/resources` | Both report downloads, governance facts and document requests |
 | `/accessibility` | What is in place, known limitations and how to report a barrier |
@@ -68,7 +68,7 @@ This is deliberate: the site has no backend, no database and no third-party form
 
 ## Content and imagery
 
-- All figures come from the organisation's own account and the current organisational profile: work began 2002, NGO established 2012, trust registered 2011, around 150 people living with HIV supported along with their families, 5 service areas, 10 board members, 80G since 2016, Reg. No. E-7295.
+- All figures come from the organisation's own account and the current organisational profile: work began 2002, NGO established 2012, trust registered 2011, around 150 people living with HIV supported along with their families, 5 service areas, 5 board members, 80G since 2016, Reg. No. E-7295.
 - The field photographs are taken from the organisation's public **Community Development Program, Nallasopara — January 2023** report and the **Chandansar yearly report, 2022–23**. Both PDFs are included under `public/documents/`.
 - The `/news` page collects eight short field notes drawn from those two reports, each with its date, photograph (where one exists), source document and page reference. The same notes are previewed on Home, Impact and Resources.
 - The official logo is redrawn from the supplied `Photo.pdf`: the web mark is `public/images/logo-mark.png` and the full lockup is `public/images/logo-full.png`.

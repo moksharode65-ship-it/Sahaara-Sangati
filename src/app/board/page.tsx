@@ -12,7 +12,7 @@ import { ORG } from "@/data/site";
 export const metadata: Metadata = {
   title: "Board",
   description:
-    "The ten members who guide Sahaara Sangati, a registered public trust working in the Vasai–Virar region since 2002.",
+    "The five members who guide Sahaara Sangati, a registered public trust working in the Vasai–Virar region since 2002.",
 };
 
 const TAG_TONES = [
@@ -54,7 +54,7 @@ function BoardPortrait({
             {member.name}
           </span>
           <span className="mt-0.5 block text-[8px] font-semibold uppercase tracking-[0.15em] text-ink-soft">
-            Board member
+            {member.role}
           </span>
         </figcaption>
       </div>
@@ -66,7 +66,7 @@ const GOVERNANCE_FACTS = [
   { label: "Registered trust", value: "2011" },
   { label: "80G certified", value: "2016" },
   { label: "Registration", value: ORG.registration },
-  { label: "Board members", value: "10" },
+  { label: "Board members", value: "5" },
 ];
 
 export default function BoardPage() {
@@ -76,11 +76,11 @@ export default function BoardPage() {
         index="06"
         label="Governance"
         title="The people who hold the trust."
-        intro="Sahaara Sangati is guided by a ten-member board. Some members first came to the organisation as beneficiaries — the trust was built with the people it serves."
+        intro="Sahaara Sangati is guided by a five-member board. Some members first came to the organisation as beneficiaries — the trust was built with the people it serves."
       >
         <div className="mt-7 flex flex-wrap gap-3">
           <div className="flex items-baseline gap-2 border-2 border-ink bg-flame px-4 py-3 shadow-[4px_4px_0_var(--color-ink)]">
-            <span className="font-display text-4xl leading-none">10</span>
+            <span className="font-display text-4xl leading-none">5</span>
             <span className="max-w-[5.5rem] text-[9px] font-bold uppercase leading-snug tracking-[0.13em]">
               Members on the board
             </span>
@@ -106,7 +106,7 @@ export default function BoardPage() {
               className="flex-1"
             />
             <p className="text-[10px] uppercase tracking-[0.14em] text-ink-soft">
-              Ten members · One trust
+              Five members · One trust
             </p>
           </div>
 
@@ -165,7 +165,7 @@ export default function BoardPage() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="eyebrow text-saffron">Portraits</p>
-                <h2 className="display-md mt-2">Ten people, ten faces.</h2>
+                <h2 className="display-md mt-2">Five people, five faces.</h2>
               </div>
               <p className="max-w-xs text-xs leading-relaxed text-ink-soft">
                 The board meets to guide the trust, review the work and keep the

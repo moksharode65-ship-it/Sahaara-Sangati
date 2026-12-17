@@ -37,7 +37,7 @@ const NUMBERS = [
     note: "Naigaon to Virar",
   },
   {
-    value: "10",
+    value: "5",
     label: "board members",
     note: "Guiding the trust",
   },
