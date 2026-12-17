@@ -48,6 +48,12 @@ export const GALLERY = {
     caption: RATION_CAPTION,
     aspect: "aspect-[3/4]",
   },
+  ration7: {
+    src: "/images/gallery/ration-distribution-7.jpg",
+    alt: "Women and a child holding packets of rice distributed for khichdi in front of the Sahaara Sangati banner, with faces blurred",
+    caption: RATION_CAPTION,
+    aspect: "aspect-[16/7]",
+  },
   rally1: {
     src: "/images/gallery/aids-rally-street-play.jpg",
     alt: "A street play performed in front of a crowd beside a Sahaara Sangati banner",

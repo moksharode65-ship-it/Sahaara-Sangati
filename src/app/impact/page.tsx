@@ -210,6 +210,13 @@ export default function ImpactPage() {
                 className: "col-span-1 sm:col-span-2",
                 sizes: "(min-width: 640px) 30vw, 50vw",
               },
+              {
+                src: GALLERY.ration7.src,
+                alt: GALLERY.ration7.alt,
+                aspect: "aspect-[16/7]",
+                className: "col-span-2 sm:col-span-6",
+                sizes: "(min-width: 1280px) 1200px, 100vw",
+              },
             ]}
           />
 
