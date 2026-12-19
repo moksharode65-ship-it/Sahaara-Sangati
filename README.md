@@ -100,13 +100,13 @@ The production build uses `sharp` for image optimisation. No environment variabl
 
 ### Production URL
 
-Set one optional variable when deploying to a custom domain:
+The production site uses `https://sahaarasangati.org` by default. Optionally override it:
 
 ```bat
 set NEXT_PUBLIC_SITE_URL=https://your-domain.example
 ```
 
-It is used for self-referencing canonical URLs, Open Graph metadata, breadcrumb structured data and the generated social preview image. Vercel builds use `VERCEL_PROJECT_PRODUCTION_URL` automatically when the variable is unset, and local development falls back to `http://localhost:3000`. Set the variable explicitly for a custom domain, or canonicals will point at the `*.vercel.app` address instead.
+It is used for self-referencing canonical URLs, Open Graph metadata, breadcrumb structured data and the generated social preview image. Local development falls back to `http://localhost:3000`. On Vercel, add `sahaarasangati.org` as the project's production domain so the deployed site answers on it.
 
 The build also generates `/manifest.webmanifest` with 192px and 512px icons and a 180px Apple touch icon, `/robots.txt` and a 1200×630 Open Graph image. Every page sets its own title, description, canonical URL and Open Graph/Twitter text. The layout also includes a styled error boundary, breadcrumbs on deep pages and a print stylesheet.
 

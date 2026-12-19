@@ -35,15 +35,16 @@ export const ORG = {
 /**
  * Canonical base for metadata, social previews and structured data.
  *
- * 1. NEXT_PUBLIC_SITE_URL wins, for a custom domain.
- * 2. Vercel builds fall back to their production domain automatically.
+ * 1. NEXT_PUBLIC_SITE_URL wins, for preview or alternate domains.
+ * 2. Production builds use the custom domain sahaarasangati.org.
  * 3. Local development falls back to localhost.
  */
+const PRODUCTION_SITE_URL = "https://sahaarasangati.org";
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-const vercelSiteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-const fallbackSiteUrl = vercelSiteUrl
-  ? `https://${vercelSiteUrl}`
-  : "http://localhost:3000";
+const fallbackSiteUrl =
+  process.env.NODE_ENV === "development"
+    ? "http://localhost:3000"
+    : PRODUCTION_SITE_URL;
 
 export const SITE_URL = (configuredSiteUrl || fallbackSiteUrl).replace(
   /\/+$/,
