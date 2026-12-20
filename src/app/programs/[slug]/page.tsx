@@ -156,7 +156,7 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
                   <div className="border-b border-rule py-4">
                     <dt className="eyebrow text-ink-soft">Part of</dt>
                     <dd className="mt-2 text-sm leading-relaxed text-ink-soft">
-                      One of four programmes working across the Vasai–Virar
+                      One of two programmes working across the Vasai–Virar
                       region.
                     </dd>
                   </div>

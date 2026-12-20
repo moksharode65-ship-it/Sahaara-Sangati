@@ -269,11 +269,11 @@ export default function HomePage() {
             <div className="lg:col-span-4 lg:pr-8">
               <SectionHeading index="02" label="What we do" />
               <h2 className="display-md mt-6">
-                Four ways we stay alongside.
+                Two ways we stay alongside.
               </h2>
               <p className="lede mt-4 max-w-sm">
                 Each programme answers a different part of the same problem:
-                health, learning, confidence and income.
+                health, awareness and dignity.
               </p>
               <div className="mt-7">
                 <ArrowLink href="/programs">See the programmes</ArrowLink>

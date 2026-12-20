@@ -17,7 +17,7 @@ const SECTIONS = [
         label: "Home",
         href: "/",
         description:
-          "The organisation at a glance, the four programmes and the first step.",
+          "The organisation at a glance, the two programmes and the first step.",
       },
       {
         label: "About",
@@ -29,7 +29,7 @@ const SECTIONS = [
         label: "Programmes",
         href: "/programs",
         description:
-          "Community development, HIV care, awareness and training.",
+          "HIV care, counselling and awareness programmes.",
       },
       {
         label: "Impact",
@@ -57,14 +57,8 @@ const SECTIONS = [
     ],
   },
   {
-    title: "The four programmes",
+    title: "The programmes",
     items: [
-      {
-        label: "Community Development",
-        href: "/programs/community",
-        description:
-          "Balwadis, tuition and family support in Nallasopara.",
-      },
       {
         label: "Sahaara Gaurav",
         href: "/programs/gaurav",
@@ -75,11 +69,6 @@ const SECTIONS = [
         label: "Sahaara Jagruti",
         href: "/programs/jagruti",
         description: "Health, rights and community awareness programmes.",
-      },
-      {
-        label: "Sahaara Kushal",
-        href: "/programs/kushal",
-        description: "Training, literacy and livelihood support.",
       },
     ],
   },

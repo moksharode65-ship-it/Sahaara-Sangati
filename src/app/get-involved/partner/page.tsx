@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const OPTIONS = [
   {
     title: "CSR programme support",
-    body: "Fund a defined programme — community development, HIV care, awareness or training — with a scope and budget agreed in advance.",
+    body: "Fund a defined programme — HIV care or awareness — with a scope and budget agreed in advance.",
   },
   {
     title: "Sponsor a balwadi",

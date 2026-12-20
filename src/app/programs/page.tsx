@@ -10,7 +10,7 @@ import { PROGRAMS } from "@/data/site";
 export const metadata: Metadata = {
   title: "Programs",
   description:
-    "Community development, HIV care and counselling, awareness programmes, and training for self-reliance across the Vasai–Virar region.",
+    "HIV care and counselling, and awareness programmes across the Vasai–Virar region.",
 };
 
 const EVERYDAY_WORK = [
@@ -31,22 +31,18 @@ export default function ProgramsPage() {
         index="02"
         label="Programs"
         title="What we do, and how."
-        intro="Four programmes, one approach: meet the family where it is, provide what is missing, and keep walking until the support is no longer needed."
+        intro="Two programmes, one approach: meet the family where it is, provide what is missing, and keep walking until the support is no longer needed."
       />
 
       <nav aria-label="Programmes" className="border-b border-rule">
-        <div className="container-page grid sm:grid-cols-2 lg:grid-cols-4">
+        <div className="container-page grid sm:grid-cols-2">
           {PROGRAMS.map((program, index) => (
             <a
               key={program.slug}
               href={`#${program.slug}`}
-              className={`group flex items-baseline justify-between gap-3 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors hover:text-saffron sm:px-5 lg:py-5 ${
-                index < 2 ? "border-b border-rule lg:border-b-0" : ""
-              } ${
-                index % 2 === 0 ? "sm:border-r sm:border-rule" : ""
-              } ${index < 3 ? "lg:border-r lg:border-rule" : ""} ${
-                index === 0 ? "sm:pl-0 lg:pl-0" : ""
-              } ${index === 3 ? "lg:pr-0" : ""}`}
+              className={`group flex items-baseline justify-between gap-3 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors hover:text-saffron sm:px-5 sm:first:pl-0 sm:last:pr-0 lg:py-5 ${
+                index === 0 ? "sm:border-r sm:border-rule" : ""
+              }`}
             >
               <span className="flex items-baseline gap-3">
                 <span className="text-saffron">{program.number}</span>
@@ -181,13 +177,13 @@ export default function ProgramsPage() {
         <div className="container-page py-16 md:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-4">
-              <SectionHeading index="05" label="Also part of the week" />
+              <SectionHeading index="03" label="Also part of the week" />
               <h2 className="display-md mt-6">
                 The work between the programmes.
               </h2>
               <p className="lede mt-4 max-w-sm">
                 These are not side projects. They are the daily texture of the
-                four programmes above.
+                two programmes above.
               </p>
             </div>
 

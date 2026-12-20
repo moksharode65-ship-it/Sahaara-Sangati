@@ -80,30 +80,8 @@ export type Program = {
 
 export const PROGRAMS: Program[] = [
   {
-    slug: "community",
-    number: "01",
-    name: "Community Development",
-    subtitle: "Balwadis, tuition and family support",
-    location: "Nallasopara",
-    description:
-      "Comprehensive support focusing on family welfare and social development, delivered where families already live.",
-    points: [
-      "Community welfare",
-      "Family support",
-      "Health assistance",
-      "Social development activities",
-    ],
-    image: {
-      src: "/images/field/teaching.jpg",
-      alt: "A Sahaara Sangati teacher speaking to a large group of children seated on mats in the community",
-      caption:
-        "A community session with children and families, held beside the settlement where they live.",
-      aspect: "aspect-[4/3]",
-    },
-  },
-  {
     slug: "gaurav",
-    number: "02",
+    number: "01",
     name: "Sahaara Gaurav",
     subtitle: "HIV care and counselling",
     location: "Vasai–Virar region",
@@ -119,7 +97,7 @@ export const PROGRAMS: Program[] = [
   },
   {
     slug: "jagruti",
-    number: "03",
+    number: "02",
     name: "Sahaara Jagruti",
     subtitle: "Awareness programmes",
     location: "Various communities",
@@ -138,29 +116,6 @@ export const PROGRAMS: Program[] = [
       caption:
         "A community awareness gathering addressed by a Sahaara Sangati volunteer.",
       aspect: "aspect-[4/3]",
-    },
-  },
-  {
-    slug: "kushal",
-    number: "04",
-    name: "Sahaara Kushal",
-    subtitle: "Training and livelihood",
-    location: "Training centres and community spaces",
-    description:
-      "Skill-building initiatives designed to create self-reliance and financial independence, especially for women and young people.",
-    points: [
-      "Job placement support",
-      "Vocational training",
-      "Adult literacy programmes",
-      "Women's empowerment workshops",
-      "Teen life-skills sessions",
-    ],
-    image: {
-      src: "/images/field/skills.jpg",
-      alt: "A circle of adolescent girls in a life-skills session, looking at a phone together",
-      caption:
-        "A life-skills session with adolescent girls from the community.",
-      aspect: "aspect-[16/10]",
     },
   },
 ];

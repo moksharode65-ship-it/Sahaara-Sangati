@@ -32,11 +32,9 @@ Then open [http://localhost:3000](http://localhost:3000).
 | --- | --- |
 | `/` | Home: the record, who we are, programmes, field record, field notes, ways to help |
 | `/about` | The full origin story, mission, vision, values and service area |
-| `/programs` | Four programmes in detail, including a privacy-first panel for HIV care |
-| `/programs/community` | Community Development: balwadis, school support, family support |
+| `/programs` | Two programmes in detail, including a privacy-first panel for HIV care |
 | `/programs/gaurav` | Sahaara Gaurav: HIV counselling, medical support and privacy-first care |
 | `/programs/jagruti` | Sahaara Jagruti: health, rights and community awareness |
-| `/programs/kushal` | Sahaara Kushal: training, literacy and livelihood support |
 | `/impact` | Verified numbers, a transparency note and the January 2023 Nallasopara record |
 | `/news` | Two dated field notes from the report, with source references |
 | `/get-involved` | Hub for volunteering, partnership and giving |
@@ -131,7 +129,7 @@ src/
   data/
     site.ts            organisation facts, programmes, field record
     field-notes.ts     dated notes from the public report
-    programContent.ts  long-form copy for the four programme pages
+    programContent.ts  long-form copy for the two programme pages
     boardMembers.ts
   lib/
     forms.ts           mailto builder shared by the forms
