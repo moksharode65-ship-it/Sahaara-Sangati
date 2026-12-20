@@ -9,7 +9,7 @@ import { FIELD_NOTES } from "@/data/field-notes";
 export const metadata: Metadata = {
   title: "News from the field",
   description:
-    "Short, dated notes from Sahaara Sangati’s January 2023 Nallasopara field report and the Chandansar 2022–23 year report, with photographs and source references.",
+    "Short, dated notes from Sahaara Sangati’s January 2023 Nallasopara field report, with photographs and source references.",
   alternates: {
     canonical: "/news",
   },
@@ -60,14 +60,14 @@ export default function NewsPage() {
         index="13"
         label="News"
         title="Notes from the field."
-        intro="Dated records from the January 2023 Nallasopara report and the Chandansar 2022–23 year report. This is an archive, not a live feed."
+        intro="Dated records from the January 2023 Nallasopara report. This is an archive, not a live feed."
       />
 
       <div className="border-b-2 border-ink bg-paper-deep/40">
         <div className="container-page flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft">
-            {String(FIELD_NOTES.length).padStart(2, "0")} notes · 2022–23 · Two
-            public reports
+            {String(FIELD_NOTES.length).padStart(2, "0")} notes · January 2023 ·
+            One public report
           </p>
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <a
@@ -76,13 +76,6 @@ export default function NewsPage() {
               className="btn btn-sm btn-outline btn-download w-fit"
             >
               Nallasopara report (PDF)
-            </a>
-            <a
-              href="/documents/chandansar-report-2022-23.pdf"
-              download
-              className="btn btn-sm btn-outline btn-download w-fit"
-            >
-              Chandansar report (PDF)
             </a>
           </div>
         </div>
@@ -118,9 +111,9 @@ export default function NewsPage() {
                 <NoteIndex />
 
                 <div className="mt-7 border-2 border-ink bg-cream p-4 shadow-[4px_4px_0_var(--color-paper-dark)]">
-                  <p className="eyebrow">Source documents</p>
+                  <p className="eyebrow">Source document</p>
                   <p className="mt-2 text-xs leading-relaxed text-ink-soft">
-                    Both reports are public and available in full.
+                    The report is public and available in full.
                   </p>
                   <div className="mt-3 flex flex-col gap-2">
                     <a
@@ -129,13 +122,6 @@ export default function NewsPage() {
                       className="btn btn-sm btn-outline btn-download w-full justify-between text-left"
                     >
                       Nallasopara, Jan 2023
-                    </a>
-                    <a
-                      href="/documents/chandansar-report-2022-23.pdf"
-                      download
-                      className="btn btn-sm btn-outline btn-download w-full justify-between text-left"
-                    >
-                      Chandansar, 2022–23
                     </a>
                   </div>
                 </div>
@@ -236,7 +222,7 @@ export default function NewsPage() {
             <div className="lg:col-span-7">
               <SectionHeading index="—" label="The source" tone="dark" />
               <h2 className="display-md mt-5">
-                Two public reports, in full.
+                The public report, in full.
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper/70">
                 Read the source documents, or write to us if something needs

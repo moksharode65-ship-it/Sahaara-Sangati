@@ -5,7 +5,7 @@ import { ArrowLink } from "@/components/arrow-link";
 import { SectionHeading } from "@/components/section-heading";
 import { FIELD_NOTES, type FieldNote } from "@/data/field-notes";
 
-const FEATURED_SLUG = "republic-day-chandansar";
+const FEATURED_SLUG = "women-safety-vasai";
 
 type LatestFieldNotesProps = {
   index: string;
@@ -56,8 +56,8 @@ export function LatestFieldNotes({
                 Notes from the reports.
               </h2>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-soft">
-                Short records from the Nallasopara field report and the
-                Chandansar year report. Archive notes, not a live feed.
+                Short records from the January 2023 Nallasopara field
+                report. Archive notes, not a live feed.
               </p>
               <div className="mt-5">
                 <ArrowLink href="/news">All field notes</ArrowLink>
@@ -124,8 +124,8 @@ export function LatestFieldNotes({
           </div>
           <div className="lg:col-span-4 lg:col-start-9">
             <p className="text-sm leading-relaxed text-ink-soft">
-              Short records from the Nallasopara field report and the
-              Chandansar year report. Archive notes, not a live feed.
+              Short records from the January 2023 Nallasopara field
+              report. Archive notes, not a live feed.
             </p>
             <div className="mt-5">
               <ArrowLink href="/news">All field notes</ArrowLink>

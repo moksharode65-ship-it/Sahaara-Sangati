@@ -57,7 +57,7 @@ const FAQ_SCHEMA = {
       name: "Will I get an 80G receipt?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Sahaara Sangati has had 80G certification since 2016. After you give, email your transaction reference with the name and address you want the receipt made out to.",
+        text: "Sahaara Sangati has had 80G certification since 2021. After you give, email your transaction reference with the name and address you want the receipt made out to.",
       },
     },
     {
@@ -185,7 +185,7 @@ const SECTIONS: FaqSection[] = [
         question: "Will I get an 80G receipt?",
         answer: (
           <>
-            Sahaara Sangati has had 80G certification since 2016. After you
+            Sahaara Sangati has had 80G certification since 2021. After you
             give, email your transaction reference and include the name and
             address you want the receipt made out to. We will confirm what we
             need. See the{" "}
@@ -209,9 +209,9 @@ const SECTIONS: FaqSection[] = [
         answer: (
           <>
             Giving supports the work described on the giving page: monthly
-            ration, medical support, balwadi materials, school materials,
-            training and stipends. If you want to know what a particular gift
-            will cover, say so in your donation email and we will reply.
+            ration, medical support and school materials. If you want to know
+            what a particular gift will cover, say so in your donation email and
+            we will reply.
           </>
         ),
       },
@@ -301,7 +301,7 @@ const SECTIONS: FaqSection[] = [
         question: "Where do the figures on the site come from?",
         answer: (
           <>
-            The 150 figure refers to people living with HIV supported along
+            The 100+ figure refers to people living with HIV supported along
             with their families, as described in the organisation&rsquo;s
             current profile. The work began in 2002, the trust was registered
             in 2011, and the NGO was established in 2012. These figures and

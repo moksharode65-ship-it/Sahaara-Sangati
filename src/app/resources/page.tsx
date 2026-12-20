@@ -5,13 +5,12 @@ import { ArrowLink } from "@/components/arrow-link";
 import { LatestFieldNotes } from "@/components/latest-field-notes";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
-import { CHANDANSAR } from "@/data/chandansar";
 import { ORG } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Resources",
   description:
-    "Download the January 2023 Nallasopara field report, the Chandansar 2022–23 year report and the organisational profile, check Sahaara Sangati's registration and 80G facts, or request a document from the team.",
+    "Download the January 2023 Nallasopara field report and the organisational profile, check Sahaara Sangati's registration and 80G facts, or request a document from the team.",
 };
 
 const REPORT_CONTENTS = [
@@ -23,22 +22,13 @@ const REPORT_CONTENTS = [
   "Gujarat mission, 5–8 January 2023",
 ];
 
-const CHANDANSAR_CONTENTS = [
-  "Preschool and study class, with 25 and 50 children",
-  "Ayushman and eShram camp, 91 and 32 people",
-  "Independence Day, Diwali and Republic Day",
-  "Parents’ meetings and one-to-one counselling",
-  "World AIDS Day rally and street play",
-  "Jivdani Pada survey and khichadi distribution",
-];
-
 const GOVERNANCE = [
   { label: "Legal form", value: "Registered public trust" },
   { label: "Registration", value: ORG.registration },
   { label: "Trust registered", value: "2011" },
-  { label: "80G certified", value: "Since 2016" },
+  { label: "80G certified", value: "Since 2021" },
   { label: "Board", value: "5 members" },
-  { label: "Service area", value: "5 areas, Vasai–Virar" },
+  { label: "Service area", value: "4 areas, Vasai–Virar" },
 ];
 
 const REQUESTS = [
@@ -69,7 +59,7 @@ export default function ResourcesPage() {
         index="09"
         label="Resources"
         title="The paper trail."
-        intro="Two source reports, the registration facts, and how to ask for anything else. We would rather send you the document than describe it from memory."
+        intro="One source report, the registration facts, and how to ask for anything else. We would rather send you the document than describe it from memory."
       />
 
       <section className="border-b-2 border-ink bg-paper-deep/40">
@@ -123,52 +113,6 @@ export default function ResourcesPage() {
               </div>
             </article>
 
-            <article className="flex flex-col border-2 border-ink bg-cream shadow-[6px_6px_0_var(--color-ink)]">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink bg-grass px-5 py-3">
-                <p className="font-display text-2xl tracking-[-0.03em]">
-                  {CHANDANSAR.year}
-                </p>
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em]">
-                  15 pages · 3.7 MB
-                </p>
-              </div>
-
-              <div className="flex flex-1 flex-col p-5 sm:p-6">
-                <h2 className="font-display text-2xl leading-tight tracking-[-0.025em] sm:text-3xl">
-                  Chandansar yearly report.
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                  A full year at the second centre: the preschool and study
-                  class, the Ayushman and eShram camp, celebrations, parents’
-                  meetings, a World AIDS Day rally, and the survey of Jivdani
-                  Pada.
-                </p>
-
-                <ul className="mt-5 grid flex-1 gap-x-6 gap-y-2 border-t border-rule pt-4 sm:grid-cols-2">
-                  {CHANDANSAR_CONTENTS.map((item) => (
-                    <li
-                      key={item}
-                      className="text-xs leading-relaxed text-ink-soft"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a
-                    href="/documents/chandansar-report-2022-23.pdf"
-                    download
-                    className="btn btn-solid"
-                  >
-                    Download
-                  </a>
-                  <Link href="/impact#chandansar" className="btn btn-outline">
-                    Read the record
-                  </Link>
-                </div>
-              </div>
-            </article>
           </div>
 
           <div className="mt-6 flex flex-col gap-4 border-2 border-ink bg-cream px-5 py-4 shadow-[4px_4px_0_var(--color-paper-dark)] sm:flex-row sm:items-center sm:justify-between">
@@ -191,10 +135,8 @@ export default function ResourcesPage() {
           </div>
 
           <p className="mt-6 max-w-3xl text-xs leading-relaxed text-ink-soft">
-            Both PDFs are the source documents. The Impact page carries the same
-            records in text, with photographs and captions. The Chandansar web
-            edition leaves out the report’s final contact and bank-details page,
-            and its figures describe 2022–23 only.
+            The PDF is the source document. The Impact page carries the same
+            record in text, with photographs and captions.
           </p>
         </div>
       </section>

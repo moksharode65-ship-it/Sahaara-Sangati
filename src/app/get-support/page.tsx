@@ -8,7 +8,7 @@ import { ORG } from "@/data/site";
 export const metadata: Metadata = {
   title: "Get support",
   description:
-    "How to ask Sahaara Sangati for support in the Vasai–Virar region: counselling and HIV care, medical help, monthly ration, children’s education and training.",
+    "How to ask Sahaara Sangati for support in the Vasai–Virar region: counselling and HIV care, medical help, monthly ration and training.",
 };
 
 const SUPPORT = [
@@ -23,10 +23,6 @@ const SUPPORT = [
   {
     title: "Monthly ration",
     body: "Food support for a household in crisis, including families living with HIV.",
-  },
-  {
-    title: "Children’s education",
-    body: "Balwadi, school materials and tuition for children who would otherwise lose the year.",
   },
   {
     title: "Training and work",
@@ -45,7 +41,7 @@ const STEPS = [
   },
   {
     title: "Say where you are",
-    body: "Tell us your name, the area you live in — Naigaon, Vasai, Nallasopara, Chandansar or Virar — and what kind of support you need.",
+    body: "Tell us your name, the area you live in — Virar, Vasai, Nallasopara or Naigaon — and what kind of support you need.",
   },
   {
     title: "Leave out documents for now",
@@ -64,7 +60,7 @@ export default function GetSupportPage() {
         index="11"
         label="Get support"
         title="If you need someone to walk with."
-        intro="Sahaara Sangati works alongside families in Naigaon, Vasai, Nallasopara, Chandansar and Virar. If you are living with HIV, caring for a child, or holding a household together after a crisis, write to the team."
+        intro="Sahaara Sangati works alongside families in Virar, Vasai, Nallasopara and Naigaon. If you are living with HIV, caring for a child, or holding a household together after a crisis, write to the team."
       />
 
       <section className="border-b border-rule">
@@ -221,9 +217,9 @@ export default function GetSupportPage() {
 
             <div className="lg:col-span-4 lg:col-start-9 lg:text-right">
               <p className="text-[10px] uppercase leading-relaxed tracking-[0.16em] text-ink-soft">
-                Naigaon · Vasai · Nallasopara
+                Virar · Vasai
                 <br />
-                Chandansar · Virar
+                Nallasopara · Naigaon
               </p>
             </div>
           </div>

@@ -17,15 +17,15 @@ export const metadata: Metadata = {
 const FACTS = [
   { label: "Work began", value: "2002" },
   { label: "Established", value: "2012" },
-  { label: "80G certified", value: "2016" },
+  { label: "80G certified", value: "2021" },
   { label: "Registration", value: ORG.registration },
 ];
 
 const PROFILE = [
-  "Sahaara Sangati is a registered non-governmental organisation (NGO), established in 2012, working towards the welfare and upliftment of underprivileged, vulnerable and marginalised communities in the Nallasopara, Vasai and Virar region.",
-  "The organisation primarily focuses on HIV care and support, community development, education, street outreach and assistance to vulnerable individuals and families. Currently, Sahaara Sangati supports around 150 people living with HIV, along with their families, through continuous care and community-based interventions.",
+  "Sahaara Sangati is a registered non-governmental organisation (NGO), established in 2012, working towards the welfare and upliftment of underprivileged, vulnerable and marginalised communities in the Virar, Vasai, Nallasopara and Naigaon region.",
+  "The organisation primarily focuses on HIV care and support, community development, street outreach and assistance to vulnerable individuals and families. Currently, Sahaara Sangati supports around 100 people living with HIV, along with their families, through continuous care and community-based interventions.",
   "Our HIV care initiatives include regular home visits, hospital visits and medical assistance, need-based ration distribution, and facilitation of ART medication in coordination with MDACS. We also organise awareness programmes, HIV awareness rallies, monthly support meetings, festival celebrations and other activities to promote health, dignity, social acceptance and reduce stigma and discrimination.",
-  "Beyond HIV-related services, Sahaara Sangati extends support to vulnerable families and individuals through essential ration assistance, educational support, medical assistance and hospital visits. The organisation also works with street-connected children by providing need-based support, educational assistance and access to essential services.",
+  "Beyond HIV-related services, Sahaara Sangati extends support to vulnerable families and individuals through essential ration assistance, medical assistance and hospital visits. The organisation also works with street-connected children by providing need-based support and access to essential services.",
   "Additionally, we conduct de-addiction awareness and support programmes, street outreach activities and community awareness initiatives to address various social challenges.",
   "Through these ongoing efforts, Sahaara Sangati strives to reach people in need, strengthen vulnerable communities and create a more inclusive and supportive society.",
 ];
@@ -33,18 +33,10 @@ const PROFILE = [
 const STORY = [
   {
     year: "2002",
-    title: "A hospital visit, then another.",
+    title: "A home visit, then another.",
     paragraphs: [
       "Sahaara Sangati’s origin was initiated by Mr. Vinny Varghese and Mrs. Mini Varghese. During their social meetings, they thought about the problems in and around their neighbourhood: people living with HIV, and elderly or sick people abandoned by their families, living in nearby slums without medical care.",
       "They started by taking people to hospital and collecting medicines from government hospitals. It became clear that many families were financially very weak and often had no food at home. Sahaara Sangati began supplying monthly ration.",
-    ],
-  },
-  {
-    year: "The first turn",
-    title: "Support that made itself unnecessary.",
-    paragraphs: [
-      "The counsel and timely help in kind supported whole families. Slowly, elder family members started working and earning. They were able to fight the disease, the stigma and the poverty, and to educate their children.",
-      "As families became independent, the monthly ration moved to other people who needed it. That has remained the pattern: support is meant to be outgrown.",
     ],
   },
   {
@@ -56,10 +48,10 @@ const STORY = [
     ],
   },
   {
-    year: "2016",
+    year: "2021",
     title: "80G certification.",
     paragraphs: [
-      "In 2016 the trust received 80G certification, allowing donors to claim deduction under Section 80G of the Income Tax Act. The organisation remains a registered public trust, Reg. No. E-7295.",
+      "In 2021 the trust received 80G certification, allowing donors to claim deduction under Section 80G of the Income Tax Act. The organisation remains a registered public trust, Reg. No. E-7295.",
     ],
   },
   {
@@ -74,21 +66,9 @@ const STORY = [
     year: "Today",
     title: "The same work, at a larger scale.",
     paragraphs: [
-      "Sahaara Sangati runs Balwadis, tuition classes, adult literacy, women’s empowerment, teenager’s life-skills sessions, job placements, medical support and awareness programmes.",
-      "Our dream is to provide shelter, education, strength and a family atmosphere; to teach dignity and develop skills so that people can stand on their own feet. We are reaching a generation that has lost hope and challenging it to start afresh.",
+      "Our dream is to provide shelter, strength and a family atmosphere; to teach dignity and develop skills so that people can stand on their own feet. We are reaching a generation that has lost hope and challenging it to start afresh.",
     ],
   },
-];
-
-const VALUES = [
-  { name: "Compassion", note: "Begin with the person in front of you." },
-  { name: "Human dignity", note: "No one is reduced to a diagnosis or a circumstance." },
-  { name: "Community empowerment", note: "Families set the direction; we support it." },
-  { name: "Education", note: "Learning is the most reliable route out." },
-  { name: "Healthcare access", note: "Navigation, medicine and follow-up." },
-  { name: "Self-reliance", note: "The goal is to no longer be needed." },
-  { name: "Inclusion", note: "Secular, and open regardless of background." },
-  { name: "Social justice", note: "The right to live with dignity." },
 ];
 
 export default function AboutPage() {
@@ -97,7 +77,7 @@ export default function AboutPage() {
       <PageHero
         index="01"
         label="About"
-        title="Twenty years of showing up."
+        title="Fifteen years of showing up."
         intro="Sahaara Sangati is a secular, non-governmental organisation working in the Vasai–Virar region. We began with hospital visits and monthly ration. We stayed for the years that followed."
       />
 
@@ -272,48 +252,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-rule">
-        <div className="container-page py-16 md:py-24">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-3">
-              <SectionHeading index="05" label="What we hold to" />
-            </div>
-            <div className="lg:col-span-8 lg:col-start-5">
-              <h2 className="display-md">
-                Eight principles, in plain language.
-              </h2>
-              <div className="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2">
-                {VALUES.map((value, index) => (
-                  <div
-                    key={value.name}
-                    className="border-t border-rule pt-4"
-                  >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="font-display text-xl tracking-[-0.02em]">
-                        {value.name}
-                      </h3>
-                      <span className="text-[10px] font-semibold tabular-nums text-saffron">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                      {value.note}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="border-b border-rule bg-paper-deep/40">
         <div className="container-page py-16 md:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-4">
-              <SectionHeading index="06" label="Where we work" />
+              <SectionHeading index="05" label="Where we work" />
               <h2 className="display-md mt-6">
-                Five places we know by name.
+                Four places we know by name.
               </h2>
               <p className="lede mt-4 max-w-sm">
                 Our work is place-based. These are the communities where

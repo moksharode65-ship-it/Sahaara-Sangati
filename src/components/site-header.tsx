@@ -73,7 +73,7 @@ export function SiteHeader() {
         <div className="container-page flex h-8 items-center justify-between gap-4 text-[9px] uppercase tracking-[0.16em]">
           <p className="truncate">Virar · Nallasopara · Vasai · Naigaon</p>
           <p className="hidden shrink-0 sm:block">
-            Reg. No. {ORG.registration} · 80G since 2016
+            Reg. No. {ORG.registration} · 80G since 2021
           </p>
         </div>
       </div>
@@ -236,7 +236,7 @@ export function SiteHeader() {
             </div>
 
             <p className="mt-10 text-[10px] uppercase tracking-[0.16em] text-ink-soft">
-              Reg. No. {ORG.registration} · Trust registered 2011 · 80G since 2016
+              Reg. No. {ORG.registration} · Trust registered 2011 · 80G since 2021
             </p>
           </nav>
         </div>

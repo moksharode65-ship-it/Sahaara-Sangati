@@ -93,7 +93,7 @@ export default function OpengraphImage() {
             color: "#5f4e3b",
           }}
         >
-          <span>Registered trust · 80G certified since 2016</span>
+          <span>Registered trust · 80G certified since 2021</span>
           <span>sahaarasangati@gmail.com</span>
         </div>
       </div>

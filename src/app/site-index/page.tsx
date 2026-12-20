@@ -41,7 +41,7 @@ const SECTIONS = [
         label: "News",
         href: "/news",
         description:
-          "Dated field notes from the Nallasopara and Chandansar reports.",
+          "Dated field notes from the January 2023 Nallasopara report.",
       },
       {
         label: "Board",
@@ -63,7 +63,7 @@ const SECTIONS = [
         label: "Community Development",
         href: "/programs/community",
         description:
-          "Balwadis, tuition and family support in Nallasopara and Chandansar.",
+          "Balwadis, tuition and family support in Nallasopara.",
       },
       {
         label: "Sahaara Gaurav",
@@ -117,7 +117,7 @@ const SECTIONS = [
         label: "Get support",
         href: "/get-support",
         description:
-          "How families can ask for counselling, medical help, ration or school support.",
+          "How families can ask for counselling, medical help, ration or training.",
       },
       {
         label: "Questions",
@@ -134,7 +134,7 @@ const SECTIONS = [
         label: "Resources",
         href: "/resources",
         description:
-          "Both source reports, governance facts and document requests.",
+          "The source report, governance facts and document requests.",
       },
       {
         label: "Accessibility",

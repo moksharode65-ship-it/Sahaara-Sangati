@@ -37,17 +37,17 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `/programs/gaurav` | Sahaara Gaurav: HIV counselling, medical support and privacy-first care |
 | `/programs/jagruti` | Sahaara Jagruti: health, rights and community awareness |
 | `/programs/kushal` | Sahaara Kushal: training, literacy and livelihood support |
-| `/impact` | Verified numbers, a transparency note, the January 2023 Nallasopara record and the Chandansar 2022–23 year record |
-| `/news` | Eight dated field notes from the two reports, with photographs and source references |
+| `/impact` | Verified numbers, a transparency note and the January 2023 Nallasopara record |
+| `/news` | Two dated field notes from the report, with source references |
 | `/get-involved` | Hub for volunteering, partnership and giving |
 | `/get-involved/volunteer` | Dedicated volunteer page with its own application form |
 | `/get-involved/partner` | Dedicated CSR and sponsorship page with its own enquiry form |
-| `/get-support` | How families can ask for counselling, medical help, ration or school support |
+| `/get-support` | How families can ask for counselling, medical help, ration or training |
 | `/donate` | Honest giving page with a donation enquiry form and 80G note |
 | `/contact` | Contact details and a dedicated message form |
 | `/board` | The five board members, governance facts and the field report |
 | `/faq` | Practical answers about volunteering, giving, privacy and the website |
-| `/resources` | Both report downloads, governance facts and document requests |
+| `/resources` | The report download, governance facts and document requests |
 | `/accessibility` | What is in place, known limitations and how to report a barrier |
 | `/privacy` | Plain-language privacy policy |
 | `/site-index` | Every page in one place, grouped by purpose |
@@ -68,21 +68,19 @@ This is deliberate: the site has no backend, no database and no third-party form
 
 ## Content and imagery
 
-- All figures come from the organisation's own account and the current organisational profile: work began 2002, NGO established 2012, trust registered 2011, around 150 people living with HIV supported along with their families, 5 service areas, 5 board members, 80G since 2016, Reg. No. E-7295.
-- The field photographs are taken from the organisation's public **Community Development Program, Nallasopara — January 2023** report and the **Chandansar yearly report, 2022–23**. Both PDFs are included under `public/documents/`.
-- The `/news` page collects eight short field notes drawn from those two reports, each with its date, photograph (where one exists), source document and page reference. The same notes are previewed on Home, Impact and Resources.
+- All figures come from the organisation's own account and the current organisational profile: work began 2002, NGO established 2012, trust registered 2011, around 100+ people living with HIV supported along with their families, 4 service areas, 5 board members, 80G since 2021, Reg. No. E-7295.
+- The field photographs are taken from the organisation's public **Community Development Program, Nallasopara — January 2023** report, which is included under `public/documents/`.
+- The `/news` page collects the short field notes drawn from that report, each with its date, source document and page reference. The same notes are previewed on Impact and Resources.
 - The official logo is redrawn from the supplied `Photo.pdf`: the web mark is `public/images/logo-mark.png` and the full lockup is `public/images/logo-full.png`.
-- The Chandansar material is presented as a **2022–23** centre report, not as current organisation-wide statistics. It covers 25 preschool children, 50 study-class children, 91 Ayushman cards, 32 eShram cards, 6 adolescent girls at Dahisar, 50 students at Independence Day, 50 students at Diwali, 75 children at Republic Day, parents' meetings of 23 then 30, and khichadi packets for 40 families in Jivdani Pada. The web edition of the report is 15 pages and omits the final contact and bank-details page.
 - The HIV care programme deliberately has no photograph, to protect the privacy of families.
 - The tagline follows the official banner: **We dream. We care. We share.** / **साथ संवरना सपने साकार करना**. It is set in the header, the Home hero and the footer.
-- The organisation profile supplied in `new things/Sahaara Profile.docx` is published as `public/documents/sahaara-sangati-profile.docx`, summarised on About and offered on Resources. The profile’s “established 2012” and “around 150 people living with HIV” are treated as current facts; 2002 remains the year the work began.
+- The organisation profile supplied in `new things/Sahaara Profile.docx` is published as `public/documents/sahaara-sangati-profile.docx`, summarised on About and offered on Resources. The profile’s “established 2012” and “around 100+ people living with HIV” are treated as current facts; 2002 remains the year the work began.
 - No phone number is shown. The donate page displays the trust's Kotak Mahindra Bank account details and UPI QR code from the supplied card, and asks donors to email their transaction reference for an 80G receipt.
 
 ### Editing content
 
 - Organisation details, programmes, service areas and field-record items: `src/data/site.ts`
-- Field notes from the two reports, including dates and source pages: `src/data/field-notes.ts`
-- Chandansar 2022–23 facts, story and image metadata: `src/data/chandansar.ts`
+- Field notes from the report, including dates and source pages: `src/data/field-notes.ts`
 - Long-form programme page copy: `src/data/programContent.ts`
 - Board names and portraits: `src/data/boardMembers.ts`
 - Page copy: the relevant `src/app/**/page.tsx` file
@@ -132,13 +130,13 @@ src/
     arrow-link.tsx
   data/
     site.ts            organisation facts, programmes, field record
-    field-notes.ts     dated notes from the two public reports
+    field-notes.ts     dated notes from the public report
     programContent.ts  long-form copy for the four programme pages
     boardMembers.ts
   lib/
     forms.ts           mailto builder shared by the forms
 public/
-  documents/           January 2023 and Chandansar 2022–23 field reports
+  documents/           January 2023 field report and profile
   images/              archive and field photographs, board portraits
 ```
 

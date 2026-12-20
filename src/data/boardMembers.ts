@@ -17,7 +17,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
   },
   {
     name: "Nayan Mali",
-    role: "Secretary",
+    role: "Member",
     img: "/images/board/nayan-mali.jpg",
   },
   {
@@ -27,7 +27,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
   },
   {
     name: "Swapnil Mohite",
-    role: "Secretary",
+    role: "Member",
     img: "/images/board/swapnil-mohite.jpg",
   },
 ];

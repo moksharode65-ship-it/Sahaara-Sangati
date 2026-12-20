@@ -22,16 +22,8 @@ const USES = [
     body: "Hospital visits, medicine collection and follow-up for people without support.",
   },
   {
-    title: "Balwadi materials",
-    body: "Books, notebooks, mats, stationery and the everyday costs of a learning space.",
-  },
-  {
     title: "School materials",
     body: "Bags, uniforms, books and fees that keep a child in school for another year.",
-  },
-  {
-    title: "Training and stipends",
-    body: "Life-skills sessions, adult literacy, vocational training and job placement support.",
   },
 ];
 
@@ -99,7 +91,7 @@ export default function DonatePage() {
               <div className="mt-10 bg-forest p-7 text-paper sm:p-9">
                 <p className="eyebrow text-saffron-light">Tax exemption</p>
                 <p className="mt-4 font-display text-2xl leading-snug tracking-[-0.02em] sm:text-3xl">
-                  80G certified since 2016.
+                  80G certified since 2021.
                 </p>
                 <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper/70">
                   Donations to Sahaara Sangati are eligible for deduction under
@@ -133,9 +125,6 @@ export default function DonatePage() {
               </div>
 
               <div className="mt-12 flex flex-wrap items-center gap-3 border-t border-rule pt-6">
-                <Link href="/impact" className="btn btn-sm btn-outline">
-                  See the record
-                </Link>
                 <a
                   href={`mailto:${ORG.email}?subject=Donation%20receipt%20%E2%80%94%20Sahaara%20Sangati`}
                   className="btn btn-sm btn-outline"

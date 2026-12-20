@@ -15,7 +15,7 @@ export const ORG = {
   founded: 2012,
   tagline: "साथ संवरना सपने साकार करना",
   taglineEnglish: "We dream. We care. We share.",
-  areas: ["Naigaon", "Vasai", "Nallasopara", "Chandansar", "Virar"],
+  areas: ["Virar", "Vasai", "Nallasopara", "Naigaon"],
   socials: [
     {
       label: "Facebook",
@@ -84,13 +84,12 @@ export const PROGRAMS: Program[] = [
     number: "01",
     name: "Community Development",
     subtitle: "Balwadis, tuition and family support",
-    location: "Nallasopara and Chandansar",
+    location: "Nallasopara",
     description:
       "Comprehensive support focusing on family welfare and social development, delivered where families already live.",
     points: [
       "Community welfare",
       "Family support",
-      "Education initiatives",
       "Health assistance",
       "Social development activities",
     ],
@@ -115,7 +114,7 @@ export const PROGRAMS: Program[] = [
       "Medical and emotional support",
       "Monthly ration assistance",
       "Family rehabilitation",
-      "Around 150 people living with HIV supported",
+      "Around 100+ people living with HIV supported",
     ],
   },
   {
@@ -125,12 +124,12 @@ export const PROGRAMS: Program[] = [
     subtitle: "Awareness programmes",
     location: "Various communities",
     description:
-      "Educational programmes that spread vital awareness on health, rights and the social issues that shape daily life.",
+      "Programmes that spread vital awareness on health, rights and the social issues that shape daily life.",
     points: [
       "Health and HIV awareness",
       "Social issues",
       "Women's rights",
-      "Community education",
+      "Community awareness",
       "Youth development",
     ],
     image: {

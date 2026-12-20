@@ -104,7 +104,7 @@ export default function PartnerPage() {
                   <ul className="mt-4 border-t border-rule">
                     {[
                       "A registered public trust, Reg. No. E-7295",
-                      "80G certification since 2016",
+                      "80G certification since 2021",
                       "A named programme and budget",
                       "A report on what was spent",
                       "A named contact for the partnership",

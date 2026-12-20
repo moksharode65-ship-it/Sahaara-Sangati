@@ -121,7 +121,7 @@ export const PROGRAM_CONTENT: Record<string, ProgramContent> = {
       "People facing stigma, isolation or poverty after a diagnosis",
     ],
     privacy: {
-      stat: "150",
+      stat: "100+",
       statLabel: "people living with HIV, along with their families",
       note: "No photograph here, by design. Families living with HIV have reason to fear exposure.",
     },
@@ -166,7 +166,7 @@ export const PROGRAM_CONTENT: Record<string, ProgramContent> = {
         body: "Conversations about safety, entitlement and the local systems that are supposed to respond.",
       },
       {
-        title: "Community education",
+        title: "Community awareness",
         body: "Awareness gatherings addressed by Sahaara Sangati volunteers and local speakers.",
       },
       {
@@ -248,7 +248,7 @@ export const PROGRAM_CONTENT: Record<string, ProgramContent> = {
     serves: [
       "Women seeking work or independence",
       "Young people preparing for work",
-      "Adults returning to education",
+      "Adults building literacy and numeracy skills",
     ],
     heroImage: {
       src: "/images/field/skills.jpg",

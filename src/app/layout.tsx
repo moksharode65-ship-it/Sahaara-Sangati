@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s — Sahaara Sangati",
   },
   description:
-    "Sahaara Sangati is a secular non-governmental organisation working alongside HIV-affected families, children, women and the elderly in Naigaon, Vasai, Nallasopara, Chandansar and Virar.",
+    "Sahaara Sangati is a secular non-governmental organisation working alongside HIV-affected families, children, women and the elderly in Virar, Vasai, Nallasopara and Naigaon.",
   applicationName: "Sahaara Sangati",
   keywords: [
     "Sahaara Sangati",

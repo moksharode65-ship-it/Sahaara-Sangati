@@ -119,14 +119,14 @@ export function SiteFooter() {
               {ORG.email}
             </a>
             <p className="mt-5 text-sm leading-relaxed text-paper/70">
-              Naigaon, Vasai, Nallasopara, Chandansar and Virar.
+              Virar, Vasai, Nallasopara and Naigaon.
               <br />
               Maharashtra, India.
             </p>
             <p className="mt-5 text-[10px] uppercase leading-relaxed tracking-[0.14em] text-paper/70">
               Trust registered 2011
               <br />
-              80G certified since 2016
+              80G certified since 2021
             </p>
           </div>
         </div>

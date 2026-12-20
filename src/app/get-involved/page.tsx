@@ -10,7 +10,7 @@ import { GALLERY } from "@/data/gallery";
 export const metadata: Metadata = {
   title: "Get involved",
   description:
-    "Volunteer your time, partner with Sahaara Sangati through CSR or sponsorship, or give towards ration, medicine, education and training.",
+    "Volunteer your time, partner with Sahaara Sangati through CSR or sponsorship, or give towards ration, medicine and school materials.",
 };
 
 const PATHWAYS = [
@@ -49,12 +49,11 @@ const PATHWAYS = [
     title: "Give",
     subtitle: "Fund the ordinary costs",
     description:
-      "Ration, medicine, school materials and training are not glamorous. They are what keeps a family steady long enough to become independent.",
+      "Ration, medicine and school materials are not glamorous. They are what keeps a family steady long enough to become independent.",
     details: [
       "Monthly ration",
       "Medical support",
       "School materials",
-      "Training and stipends",
     ],
     href: "/donate",
     cta: "See giving details",
@@ -180,7 +179,7 @@ export default function GetInvolvedPage() {
                 },
                 {
                   title: "Local knowledge is welcome",
-                  body: "If you live in Naigaon, Vasai, Nallasopara, Chandansar or Virar, you already know something useful about the place.",
+                  body: "If you live in Virar, Vasai, Nallasopara or Naigaon, you already know something useful about the place.",
                 },
                 {
                   title: "There is no fee to help",

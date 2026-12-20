@@ -64,7 +64,7 @@ function BoardPortrait({
 
 const GOVERNANCE_FACTS = [
   { label: "Registered trust", value: "2011" },
-  { label: "80G certified", value: "2016" },
+  { label: "80G certified", value: "2021" },
   { label: "Registration", value: ORG.registration },
   { label: "Board members", value: "5" },
 ];
@@ -144,11 +144,6 @@ export default function BoardPage() {
                 without food and medicine. Many of the people the organisation
                 walked with later took on responsibility for governing it.
               </p>
-              <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
-                That is not a marketing line. Some board members first came to
-                Sahaara Sangati as beneficiaries, and the organisation remains
-                accountable to the communities it serves.
-              </p>
 
               <div className="mt-8 border-l-2 border-flame pl-5">
                 <p className="font-display text-2xl leading-snug tracking-[-0.02em]">
@@ -202,11 +197,6 @@ export default function BoardPage() {
               <h2 className="mt-6 font-display text-3xl leading-[1.1] tracking-[-0.025em] sm:text-4xl">
                 A registered trust, with a public record.
               </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-paper/85">
-                Sahaara Sangati was registered as a public trust in 2011 and
-                received 80G certification in 2016. The January 2023 field
-                report is available to read or download.
-              </p>
               <a
                 href="/documents/community-report-2023.pdf"
                 download

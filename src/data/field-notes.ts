@@ -1,5 +1,3 @@
-import { GALLERY } from "@/data/gallery";
-
 export type FieldNoteKind =
   | "Community"
   | "Celebration"
@@ -31,13 +29,8 @@ export type FieldNote = {
 };
 
 /**
- * Verified notes from two public reports:
- *
- * 1. Community Development Program, Nallasopara — January 2023.
- * 2. Sahaara Sangati — Chandansar yearly report, 2022–23.
- *
- * Ordered newest first, where the source gives a date. Entries the report
- * records only by year follow the dated entries. Nothing here is a current
+ * Verified notes from the Community Development Program, Nallasopara —
+ * January 2023 report. Ordered newest first. Nothing here is a current
  * count, a live update or a quotation that is not in the source.
  */
 export const FIELD_NOTES: FieldNote[] = [
@@ -60,24 +53,6 @@ export const FIELD_NOTES: FieldNote[] = [
     },
   },
   {
-    slug: "republic-day-chandansar",
-    kind: "Celebration",
-    date: "26 January 2023",
-    dateTime: "2023-01-26",
-    title: "Seventy-five children at Republic Day.",
-    summary:
-      "The Chandansar centre marked the day in batches, with teachers and volunteers.",
-    body: [
-      "Seventy-five children took part in the Republic Day programme at Chandansar with their teachers and volunteers. The report records that the children participated in batches.",
-      "It was one of three celebrations recorded in the centre’s year, alongside Independence Day in August and Diwali later in the year.",
-    ],
-    source: {
-      document: "Chandansar yearly report, 2022–23",
-      pages: "p. 10",
-      href: "/documents/chandansar-report-2022-23.pdf",
-    },
-  },
-  {
     slug: "makar-sankranti-kites",
     kind: "Celebration",
     date: "January 2023",
@@ -92,100 +67,6 @@ export const FIELD_NOTES: FieldNote[] = [
       document: "Community Development Program, Nallasopara — January 2023",
       pages: "pp. 6–7",
       href: "/documents/community-report-2023.pdf",
-    },
-  },
-  {
-    slug: "world-aids-day-virar",
-    kind: "Awareness",
-    date: "1 December 2022",
-    dateTime: "2022-12-01",
-    title: "An awareness rally for World AIDS Day.",
-    summary:
-      "The team walked through Virar and Nalasopara, and performed a street play.",
-    body: [
-      "On 1 December 2022, Sahaara Sangati held an awareness rally in Virar and Nalasopara for World AIDS Day. The team also performed a street play.",
-      "The day sits within the organisation’s wider awareness work on health and HIV, alongside counselling and care for people living with HIV and affected families.",
-    ],
-    image: {
-      src: GALLERY.rally4.src,
-      alt: GALLERY.rally4.alt,
-      caption: GALLERY.rally4.caption,
-      aspect: GALLERY.rally4.aspect,
-    },
-    source: {
-      document: "Chandansar yearly report, 2022–23",
-      pages: "p. 13",
-      href: "/documents/chandansar-report-2022-23.pdf",
-    },
-  },
-  {
-    slug: "ayushman-esahram-camp",
-    kind: "Health",
-    date: "2022–23",
-    title: "Ninety-one Ayushman cards, thirty-two eShram cards.",
-    summary:
-      "A camp at Chandansar helped people apply for health entitlements and worker registration.",
-    body: [
-      "The centre held a camp to help people from the community apply for Ayushman cards and register for eShram cards. Ninety-one people were helped with Ayushman applications; thirty-two registered for eShram.",
-      "The figures describe the 2022–23 year at Chandansar. They are not current counts and are not added to the organisation-wide totals.",
-    ],
-    source: {
-      document: "Chandansar yearly report, 2022–23",
-      pages: "p. 6",
-      href: "/documents/chandansar-report-2022-23.pdf",
-    },
-  },
-  {
-    slug: "parents-meetings-chandansar",
-    kind: "Community",
-    date: "2022–23",
-    title: "Twenty-three parents, then thirty.",
-    summary:
-      "Two parents’ meetings at Chandansar, and counselling for parents and children.",
-    body: [
-      "Two parents’ meetings were held during the year. Twenty-three parents came to the first; thirty came to the second.",
-      "The report records that parents were encouraged to support their children’s studies, and that they were happy the children were studying regularly instead of roaming. The social worker also counselled parents and children.",
-      "Six girls from Chandansar attended a meeting for adolescent girls at Dahisar with Suchita Banerjee.",
-    ],
-    source: {
-      document: "Chandansar yearly report, 2022–23",
-      pages: "pp. 7, 11–12",
-      href: "/documents/chandansar-report-2022-23.pdf",
-    },
-  },
-  {
-    slug: "khichadi-jivdani-pada",
-    kind: "Nutrition",
-    date: "2022–23",
-    title: "Khichadi for forty families in Jivdani Pada.",
-    summary:
-      "Rise Against Hunger supplied the packets; the team also surveyed the neighbourhood for a new preschool and study class.",
-    body: [
-      "Forty families in Jivdani Pada received khichadi packets through Rise Against Hunger. Jivdani Pada is a new area in Virar East.",
-      "The team surveyed the neighbourhood during the year for a new preschool and study class. The report does not record a start date for the new classes.",
-    ],
-    source: {
-      document: "Chandansar yearly report, 2022–23",
-      pages: "pp. 14–15",
-      href: "/documents/chandansar-report-2022-23.pdf",
-    },
-  },
-  {
-    slug: "computer-donation-chandansar",
-    kind: "Support",
-    date: "2022–23",
-    title: "A computer, and free classes to go with it.",
-    summary:
-      "Retired inspector Suresh Ingle donated a computer in memory of his late wife, Kamal. It made free computer-training classes possible.",
-    body: [
-      "Retired inspector Suresh Ingle donated a computer to the Chandansar centre.",
-      "The donation made free computer-training classes possible. The report records the gift as being in memory of his late wife, Kamal Suresh Ingle.",
-    ],
-    highlight: "In memory of Kamal Suresh Ingle.",
-    source: {
-      document: "Chandansar yearly report, 2022–23",
-      pages: "p. 8",
-      href: "/documents/chandansar-report-2022-23.pdf",
     },
   },
 ];
