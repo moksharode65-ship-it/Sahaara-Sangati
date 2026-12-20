@@ -235,7 +235,7 @@ export default function HomePage() {
 
             <div className="lg:col-span-8 lg:col-start-5">
               <h2 className="display-md">
-                We began with hospital visits. We stayed for the long recovery.
+                We began with home visits. We stayed for the long recovery.
               </h2>
 
               <div className="mt-8 grid gap-7 sm:grid-cols-2">
