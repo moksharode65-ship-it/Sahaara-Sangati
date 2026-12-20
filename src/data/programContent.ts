@@ -62,12 +62,12 @@ export const PROGRAM_CONTENT: Record<string, ProgramContent> = {
     privacy: {
       stat: "100+",
       statLabel: "people living with HIV, along with their families",
-      note: "No photograph here, by design. Families living with HIV have reason to fear exposure.",
+      note: "No photo here — to protect people’s privacy. Families living with HIV can face stigma if they are identified.",
     },
     fieldNote: {
-      label: "Privacy first",
-      title: "Dignity before documentation.",
-      body: "We do not publish names or identifying details of the people we walk with, and faces in photographs are blurred. Their dignity comes before our documentation.",
+      label: "Why no photo",
+      title: "Privacy comes first.",
+      body: "We do not publish names or identifying details of the people we walk with, and faces in photographs are blurred. Protecting people’s privacy matters more than showing a photo.",
     },
     help: [
       {

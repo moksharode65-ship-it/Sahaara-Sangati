@@ -105,7 +105,7 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
               ) : content.privacy ? (
                 <div className="flex h-full min-h-[420px] flex-col justify-between bg-forest p-7 text-paper sm:p-9">
                   <div className="flex items-start justify-between gap-6">
-                    <p className="eyebrow text-saffron-light">Privacy first</p>
+                    <p className="eyebrow text-saffron-light">Why no photo</p>
                     <span className="flex h-12 w-12 items-center justify-center border border-paper/25 font-display text-lg text-paper/80">
                       SS
                     </span>

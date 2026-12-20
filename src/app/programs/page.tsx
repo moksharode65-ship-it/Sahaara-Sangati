@@ -13,17 +13,6 @@ export const metadata: Metadata = {
     "HIV care and counselling, and awareness programmes across the Vasai–Virar region.",
 };
 
-const EVERYDAY_WORK = [
-  "Balwadis",
-  "Tuition classes",
-  "Adult literacy",
-  "Women’s empowerment",
-  "Teenager’s life-skills sessions",
-  "Job placements",
-  "Medical support",
-  "Awareness programmes",
-];
-
 export default function ProgramsPage() {
   return (
     <>
@@ -141,7 +130,7 @@ export default function ProgramsPage() {
                       <div className="flex min-h-[420px] flex-col justify-between bg-forest p-8 text-paper sm:p-10">
                         <div className="flex items-start justify-between gap-6">
                           <p className="eyebrow text-saffron-light">
-                            Privacy first
+                            Why no photo
                           </p>
                           <span className="flex h-14 w-14 items-center justify-center border border-paper/25 font-display text-xl text-paper/80">
                             SS
@@ -150,18 +139,18 @@ export default function ProgramsPage() {
 
                         <div className="my-10">
                           <p className="font-display text-3xl leading-[1.1] tracking-[-0.025em] sm:text-4xl">
-                            No photograph here, by design.
+                            No photo here — to protect people’s privacy.
                           </p>
                           <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/70">
-                            Families living with HIV have reason to fear
-                            exposure. We do not publish names or identifying
-                            details, and faces in our photographs are blurred.
-                            Their dignity comes before our documentation.
+                            People living with HIV can face stigma and harm if
+                            they are identified. So we do not show their faces
+                            or publish their names. In all our photographs,
+                            faces are blurred.
                           </p>
                         </div>
 
                         <p className="border-t border-paper/15 pt-4 text-[10px] uppercase tracking-[0.15em] text-paper/70">
-                          Dignity before documentation
+                          Privacy comes first
                         </p>
                       </div>
                     )}
@@ -172,43 +161,6 @@ export default function ProgramsPage() {
           );
         })}
       </div>
-
-      <section className="border-b border-rule bg-paper-deep/40">
-        <div className="container-page py-16 md:py-24">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-4">
-              <SectionHeading index="03" label="Also part of the week" />
-              <h2 className="display-md mt-6">
-                The work between the programmes.
-              </h2>
-              <p className="lede mt-4 max-w-sm">
-                These are not side projects. They are the daily texture of the
-                two programmes above.
-              </p>
-            </div>
-
-            <div className="lg:col-span-7 lg:col-start-6">
-              <ul className="border-t border-rule">
-                {EVERYDAY_WORK.map((item, index) => (
-                  <li
-                    key={item}
-                    className="flex items-baseline justify-between gap-4 border-b border-rule py-4"
-                  >
-                    <span className="flex items-baseline gap-4">
-                      <span className="text-[10px] font-semibold tabular-nums text-saffron">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="font-display text-xl tracking-[-0.02em] sm:text-2xl">
-                        {item}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section>
         <div className="container-page py-16 md:py-20">
