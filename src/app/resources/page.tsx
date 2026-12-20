@@ -10,17 +10,8 @@ import { ORG } from "@/data/site";
 export const metadata: Metadata = {
   title: "Resources",
   description:
-    "Download the January 2023 Nallasopara field report and the organisational profile, check Sahaara Sangati's registration and 80G facts, or request a document from the team.",
+    "Sahaara Sangati's registration and 80G facts, short field notes, and how to request a document from the team.",
 };
-
-const REPORT_CONTENTS = [
-  "Balwadi sessions at Dumping Ground and Ekta Nagar",
-  "Life-skills sessions with adolescent girls",
-  "Makar Sankranti and Republic Day celebrations",
-  "Women’s safety stakeholders’ meeting, Vasai",
-  "Grocery support, including Rise Against Hunger India and Seven Islands Shipping Company",
-  "Gujarat mission, 5–8 January 2023",
-];
 
 const GOVERNANCE = [
   { label: "Legal form", value: "Registered public trust" },
@@ -59,95 +50,16 @@ export default function ResourcesPage() {
         index="09"
         label="Resources"
         title="The paper trail."
-        intro="One source report, the registration facts, and how to ask for anything else. We would rather send you the document than describe it from memory."
+        intro="Registration facts, field notes, and how to ask for anything else. We would rather send you a document than describe it from memory."
       />
 
-      <section className="border-b-2 border-ink bg-paper-deep/40">
-        <div className="container-page py-14 md:py-20">
-          <SectionHeading index="01" label="Source documents" />
-
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <article className="flex flex-col border-2 border-ink bg-cream shadow-[6px_6px_0_var(--color-ink)]">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink bg-flame px-5 py-3">
-                <p className="font-display text-2xl tracking-[-0.03em]">
-                  January 2023
-                </p>
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em]">
-                  12 pages · 2.5 MB
-                </p>
-              </div>
-
-              <div className="flex flex-1 flex-col p-5 sm:p-6">
-                <h2 className="font-display text-2xl leading-tight tracking-[-0.025em] sm:text-3xl">
-                  Community Development Program, Nallasopara.
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                  The organisation’s public report for the month: a balwadi, a
-                  kite, a meeting, a bag of ration. The Impact page carries the
-                  same record in text.
-                </p>
-
-                <ul className="mt-5 grid flex-1 gap-x-6 gap-y-2 border-t border-rule pt-4 sm:grid-cols-2">
-                  {REPORT_CONTENTS.map((item) => (
-                    <li
-                      key={item}
-                      className="text-xs leading-relaxed text-ink-soft"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a
-                    href="/documents/community-report-2023.pdf"
-                    download
-                    className="btn btn-solid"
-                  >
-                    Download
-                  </a>
-                  <Link href="/impact#field-record" className="btn btn-outline">
-                    Read the record
-                  </Link>
-                </div>
-              </div>
-            </article>
-
-          </div>
-
-          <div className="mt-6 flex flex-col gap-4 border-2 border-ink bg-cream px-5 py-4 shadow-[4px_4px_0_var(--color-paper-dark)] sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="font-display text-xl tracking-[-0.02em]">
-                Organisational profile
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                A short profile of the trust, its focus and its work. Word
-                document · 13 KB.
-              </p>
-            </div>
-            <a
-              href="/documents/sahaara-sangati-profile.docx"
-              download
-              className="btn btn-sm btn-outline self-start sm:self-auto"
-            >
-              Download the profile
-            </a>
-          </div>
-
-          <p className="mt-6 max-w-3xl text-xs leading-relaxed text-ink-soft">
-            The PDF is the source document. The Impact page carries the same
-            record in text, with photographs and captions.
-          </p>
-        </div>
-      </section>
-
-      <LatestFieldNotes index="02" variant="compact" />
+      <LatestFieldNotes index="01" variant="compact" />
 
       <section className="border-b border-rule">
         <div className="container-page py-14 md:py-20">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
-              <SectionHeading index="03" label="Governance" />
+              <SectionHeading index="02" label="Governance" />
               <h2 className="display-md mt-6">
                 The facts we can put in writing.
               </h2>
@@ -199,7 +111,7 @@ export default function ResourcesPage() {
 
       <section className="border-b border-rule bg-forest text-paper">
         <div className="container-page py-14 md:py-20">
-          <SectionHeading index="04" label="Request a document" tone="dark" />
+          <SectionHeading index="03" label="Request a document" tone="dark" />
 
           <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4">

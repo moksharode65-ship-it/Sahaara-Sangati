@@ -45,9 +45,9 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `/get-support` | How families can ask for counselling, medical help, ration or training |
 | `/donate` | Honest giving page with a donation enquiry form and 80G note |
 | `/contact` | Contact details and a dedicated message form |
-| `/board` | The five board members, governance facts and the field report |
+| `/board` | The five board members and governance facts |
 | `/faq` | Practical answers about volunteering, giving, privacy and the website |
-| `/resources` | The report download, governance facts and document requests |
+| `/resources` | Governance facts, field notes and document requests |
 | `/accessibility` | What is in place, known limitations and how to report a barrier |
 | `/privacy` | Plain-language privacy policy |
 | `/site-index` | Every page in one place, grouped by purpose |
@@ -69,12 +69,12 @@ This is deliberate: the site has no backend, no database and no third-party form
 ## Content and imagery
 
 - All figures come from the organisation's own account and the current organisational profile: work began 2002, NGO established 2012, trust registered 2011, around 100+ people living with HIV supported along with their families, 4 service areas, 5 board members, 80G since 2021, Reg. No. E-7295.
-- The field photographs are taken from the organisation's public **Community Development Program, Nallasopara — January 2023** report, which is included under `public/documents/`.
+- The field photographs are taken from the organisation's public **Community Development Program, Nallasopara — January 2023** report. The report itself is not published on the site.
 - The `/news` page collects the short field notes drawn from that report, each with its date, source document and page reference. The same notes are previewed on Impact and Resources.
 - The official logo is redrawn from the supplied `Photo.pdf`: the web mark is `public/images/logo-mark.png` and the full lockup is `public/images/logo-full.png`.
 - The HIV care programme deliberately has no photograph, to protect the privacy of families.
 - The tagline follows the official banner: **We dream. We care. We share.** / **साथ संवरना सपने साकार करना**. It is set in the header, the Home hero and the footer.
-- The organisation profile supplied in `new things/Sahaara Profile.docx` is published as `public/documents/sahaara-sangati-profile.docx`, summarised on About and offered on Resources. The profile’s “established 2012” and “around 100+ people living with HIV” are treated as current facts; 2002 remains the year the work began.
+- The organisation profile is summarised on About; no downloadable documents are hosted on the site. The profile’s “established 2012” and “around 100+ people living with HIV” are treated as current facts; 2002 remains the year the work began.
 - No phone number is shown. The donate page displays the trust's Kotak Mahindra Bank account details and UPI QR code from the supplied card, and asks donors to email their transaction reference for an 80G receipt.
 
 ### Editing content
@@ -136,7 +136,6 @@ src/
   lib/
     forms.ts           mailto builder shared by the forms
 public/
-  documents/           January 2023 field report and profile
   images/              archive and field photographs, board portraits
 ```
 

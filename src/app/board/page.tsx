@@ -197,13 +197,6 @@ export default function BoardPage() {
               <h2 className="mt-6 font-display text-3xl leading-[1.1] tracking-[-0.025em] sm:text-4xl">
                 A registered trust, with a public record.
               </h2>
-              <a
-                href="/documents/community-report-2023.pdf"
-                download
-                className="btn btn-paper mt-7"
-              >
-                Download the field report (PDF)
-              </a>
             </div>
 
             <div className="lg:col-span-6 lg:col-start-7">

@@ -122,13 +122,6 @@ export default function AboutPage() {
                 A short profile of the trust, its focus and the people it walks
                 with, supplied by the team.
               </p>
-              <a
-                href="/documents/sahaara-sangati-profile.docx"
-                download
-                className="btn btn-outline mt-7"
-              >
-                Download the profile
-              </a>
             </div>
 
             <div className="lg:col-span-7 lg:col-start-6">

@@ -64,20 +64,10 @@ export default function NewsPage() {
       />
 
       <div className="border-b-2 border-ink bg-paper-deep/40">
-        <div className="container-page flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page py-5">
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft">
-            {String(FIELD_NOTES.length).padStart(2, "0")} notes · January 2023 ·
-            One public report
+            {String(FIELD_NOTES.length).padStart(2, "0")} notes · January 2023
           </p>
-          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-            <a
-              href="/documents/community-report-2023.pdf"
-              download
-              className="btn btn-sm btn-outline btn-download w-fit"
-            >
-              Nallasopara report (PDF)
-            </a>
-          </div>
         </div>
       </div>
 
@@ -109,22 +99,6 @@ export default function NewsPage() {
                 </div>
 
                 <NoteIndex />
-
-                <div className="mt-7 border-2 border-ink bg-cream p-4 shadow-[4px_4px_0_var(--color-paper-dark)]">
-                  <p className="eyebrow">Source document</p>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-soft">
-                    The report is public and available in full.
-                  </p>
-                  <div className="mt-3 flex flex-col gap-2">
-                    <a
-                      href="/documents/community-report-2023.pdf"
-                      download
-                      className="btn btn-sm btn-outline btn-download w-full justify-between text-left"
-                    >
-                      Nallasopara, Jan 2023
-                    </a>
-                  </div>
-                </div>
               </div>
             </aside>
 
@@ -197,17 +171,10 @@ export default function NewsPage() {
                     </div>
                   )}
 
-                  <div className="mt-6 flex flex-col gap-3 border-t border-rule pt-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="mt-6 border-t border-rule pt-4">
                     <p className="max-w-lg text-[11px] leading-relaxed text-ink-soft">
                       Source: {note.source.document} · {note.source.pages}
                     </p>
-                    <a
-                      href={note.source.href}
-                      download
-                      className="btn btn-sm btn-outline btn-download w-fit"
-                    >
-                      Open the source (PDF)
-                    </a>
                   </div>
                 </article>
               ))}
@@ -222,17 +189,18 @@ export default function NewsPage() {
             <div className="lg:col-span-7">
               <SectionHeading index="—" label="The source" tone="dark" />
               <h2 className="display-md mt-5">
-                The public report, in full.
+                From the report.
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper/70">
-                Read the source documents, or write to us if something needs
-                correcting. Children and families are not named. Donor names
-                appear only where the report already names them.
+                These notes are drawn from the January 2023 Nallasopara report.
+                Write to us if something needs correcting. Children and families
+                are not named. Donor names appear only where the report already
+                names them.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:col-span-4 lg:col-start-9 lg:justify-end">
               <Link href="/resources" className="btn btn-paper">
-                All documents
+                Resources
               </Link>
               <Link href="/contact" className="btn btn-outline">
                 Ask a question

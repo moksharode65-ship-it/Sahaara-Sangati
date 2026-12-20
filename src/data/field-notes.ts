@@ -24,7 +24,6 @@ export type FieldNote = {
   source: {
     document: string;
     pages: string;
-    href: string;
   };
 };
 
@@ -49,7 +48,6 @@ export const FIELD_NOTES: FieldNote[] = [
     source: {
       document: "Community Development Program, Nallasopara — January 2023",
       pages: "p. 8",
-      href: "/documents/community-report-2023.pdf",
     },
   },
   {
@@ -66,7 +64,6 @@ export const FIELD_NOTES: FieldNote[] = [
     source: {
       document: "Community Development Program, Nallasopara — January 2023",
       pages: "pp. 6–7",
-      href: "/documents/community-report-2023.pdf",
     },
   },
 ];

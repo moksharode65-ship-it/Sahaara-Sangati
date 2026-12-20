@@ -261,18 +261,9 @@ export default function ImpactPage() {
                 own archive.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="/documents/community-report-2023.pdf"
-                download
-                className="btn btn-outline"
-              >
-                Download the report (PDF)
-              </a>
-              <Link href="/resources" className="btn btn-outline">
-                Governance and documents
-              </Link>
-            </div>
+            <Link href="/resources" className="btn btn-outline">
+              Resources
+            </Link>
           </div>
         </div>
       </section>

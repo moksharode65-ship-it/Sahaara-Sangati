@@ -134,7 +134,7 @@ const SECTIONS = [
         label: "Resources",
         href: "/resources",
         description:
-          "The source report, governance facts and document requests.",
+          "Governance facts, field notes and how to request a document.",
       },
       {
         label: "Accessibility",
