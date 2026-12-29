@@ -51,7 +51,7 @@ const STORY = [
     year: "2021",
     title: "80G certification.",
     paragraphs: [
-      "In 2021 the trust received 80G certification, allowing donors to claim deduction under Section 80G of the Income Tax Act. The organisation remains a registered public trust, Reg. No. E-7295.",
+      "In 2021 the trust received 80G certification, allowing donors to claim deduction under Section 80G of the Income Tax Act. The organisation remains a registered public trust, Reg. No. E-1038 (Palghar).",
     ],
   },
   {

@@ -11,7 +11,7 @@ export const ORG = {
   name: "Sahaara Sangati",
   strapline: "Supporting Communities. Empowering Lives.",
   email: "sahaarasangati@gmail.com",
-  registration: "E-7295",
+  registration: "E-1038 (Palghar)",
   founded: 2012,
   tagline: "साथ संवरना सपने साकार करना",
   taglineEnglish: "We dream. We care. We share.",

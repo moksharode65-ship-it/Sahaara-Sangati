@@ -140,7 +140,7 @@ export default function ImpactPage() {
               </div>
               <div className="mt-8 border-t border-paper/15 pt-5">
                 <p className="text-[10px] uppercase tracking-[0.16em] text-paper/70">
-                  Registration {`E-7295`} · Trust registered 2011 · 80G since
+                  Registration E-1038 (Palghar) · Trust registered 2011 · 80G since
                   2021
                 </p>
               </div>

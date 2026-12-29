@@ -103,7 +103,7 @@ export default function PartnerPage() {
                   </h2>
                   <ul className="mt-4 border-t border-rule">
                     {[
-                      "A registered public trust, Reg. No. E-7295",
+                      "A registered public trust, Reg. No. E-1038 (Palghar)",
                       "80G certification since 2021",
                       "A named programme and budget",
                       "A report on what was spent",

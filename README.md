@@ -66,7 +66,7 @@ This is deliberate: the site has no backend, no database and no third-party form
 
 ## Content and imagery
 
-- All figures come from the organisation's own account and the current organisational profile: work began 2002, NGO established 2012, trust registered 2011, around 100+ people living with HIV supported along with their families, 4 service areas, 5 board members, 80G since 2021, Reg. No. E-7295.
+- All figures come from the organisation's own account and the current organisational profile: work began 2002, NGO established 2012, trust registered 2011, around 100+ people living with HIV supported along with their families, 4 service areas, 5 board members, 80G since 2021, Reg. No. E-1038 (Palghar).
 - The field photographs are taken from the organisation's public **Community Development Program, Nallasopara — January 2023** report. The report itself is not published on the site.
 - The `/news` page collects the short field notes drawn from that report, each with its date, source document and page reference. The same notes are previewed on Impact and Resources.
 - The official logo is redrawn from the supplied `Photo.pdf`: the web mark is `public/images/logo-mark.png` and the full lockup is `public/images/logo-full.png`.
